@@ -43,7 +43,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 | Done | Step | What we confirm | Section | Research | Result |
 |---|---|---|---|---|---|
 | | **Stage 1: agree and check the ground** | | | | |
-| [ ] | P00 | Papers with similar frameworks and retrieval frameworks | S00, S05 | - | - |
+| [ ] | P00 | Papers and GitHub projects with similar frameworks and retrieval frameworks | S00, S05 | - | [Findings](sections/S00-similar-work.md), waiting for OPEN-09 |
 | [ ] | P01 | Main objective, first field, size of Version 1 | S01 | - | - |
 | [ ] | P02 | Reality check: papers, full texts, free AI limits | S02, S10 | - | - |
 | [ ] | P03 | Answer key and scoring rules | S22 | R1 | - |
@@ -78,10 +78,10 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 
 ### Stage 1: agree and check the ground
 
-**P00. Papers with similar frameworks and retrieval frameworks**
+**P00. Papers and GitHub projects with similar frameworks and retrieval frameworks**
 - **Find out:** who has already built something close to Evidence Atlas, how it works, how it was tested, and where it failed. Also how strong retrieval systems for papers are built.
 - **Done when:** the closest papers are read in full, and each lesson points to the step it changes
-- **Closes:** Q-091
+- **Closes:** Q-091, Q-092 · OPEN-09 · RISK-39, RISK-41
 
 **P01. Main objective, first field, size of Version 1**
 - **Settle:** which field we test in, and how deep the research goes
@@ -99,7 +99,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **To save your time:** use published review papers as a start. Their reference list shows the right papers, and their headings show themes chosen by experts. We still check these by hand.
 - **Public tests beside it:** LitSearch for finding papers, SciFact for checking claims. SciFact uses biomedical papers, so a good score there does not prove it works in our field.
 - **Done when:** the marking rules are written, a first topic is marked, and the pass marks are agreed
-- **Closes:** Q-022, Q-084, Q-085 · ASK-28, ASK-44, ASK-47, ASK-48 · RISK-01, RISK-30, RISK-31, RISK-32, RISK-36, RISK-37, RISK-38
+- **Closes:** Q-022, Q-084, Q-085 · ASK-28, ASK-44, ASK-47, ASK-48 · RISK-01, RISK-30, RISK-31, RISK-32, RISK-36, RISK-37, RISK-38, RISK-40
 
 **P04. Simple version of the whole chain**
 - **Build:** the plainest choice at every step. You type a question in the terminal and get themes and evidence back.
@@ -234,10 +234,11 @@ Not started until P20 is done. Everything stays logged, so nothing gets lost.
 | Exports | S18 | Q-065 to Q-069 · ASK-33, ASK-40 to ASK-42 · RISK-25, RISK-26, RISK-27 |
 | Privacy, putting it online, README | S21, S23, S24 | - |
 
-**Not tied to a step:** ASK-43 (were old results used anywhere?) can be answered at any time. RISK-34 (copying old mistakes) applies to every step.
+**Not tied to a step:** ASK-43 (were old results used anywhere?) and ASK-51 (the product name) can be answered at any time. RISK-34 (copying old mistakes) applies to every step.
 
 ## Change history
 | Date | Change |
 |---|---|
 | 2026-12-22 | Created as a proposal, from batch 5 |
 | 2026-12-22 | Plan and main objective approved. P00 added at the start (DEC-037). |
+| 2026-12-22 | P00 now covers GitHub projects (DEC-038). Findings written, changes to later steps suggested in OPEN-09. |

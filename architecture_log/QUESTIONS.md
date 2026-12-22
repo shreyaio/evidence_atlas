@@ -101,6 +101,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-089 | Idea | Router file | S00 | Answered | DEC-033 |
 | Q-090 | Requirement | Final architecture document | S24 (also S00) | New | DEC-033 |
 | Q-091 | Requirement | Research papers with similar frameworks first | S00 (also S05) | Discussing | DEC-037 |
+| Q-092 | Requirement | Search GitHub projects too | S00 (also S05) | Discussing | DEC-038 |
 
 ---
 
@@ -971,8 +972,17 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "i need you to also research for paper having very similiar frameworks and retrieval frameworks as well in start"
 - **What I understood:** Before the other steps, find papers that built something very similar to Evidence Atlas, and papers on retrieval frameworks, and learn from them.
 - **Status:** Discussing
-- **Answer:** Added to the plan as step P00.
+- **Answer:** Added to the plan as step P00. Findings are in [S00-similar-work](sections/S00-similar-work.md): every part of the idea exists somewhere, but we did not find one project that does all of it with a score for each step. Suggested plan changes wait for you in OPEN-09.
 - **Decision:** DEC-037
+
+#### Q-092: Search GitHub projects too
+- **Type:** Requirement
+- **Section:** S00 (also S05)
+- **In your words:** "also search for github repos"
+- **What I understood:** In P00, look for open projects on GitHub as well as papers.
+- **Status:** Discussing
+- **Answer:** Done as part of P00. The closest one is RSCE. See [S00-similar-work](sections/S00-similar-work.md).
+- **Decision:** DEC-038
 
 ---
 
@@ -1032,6 +1042,7 @@ Logged only. No need to answer now. The ones marked "Yes" shape the rest, so the
 | ASK-48 | Marking before looking | Are you willing to write down the themes and evidence you expect before you see the app's answer? | Q-083, Q-085 | Yes | Waiting |
 | ASK-49 | Codes | In the old project, "codes" were short labels on passages. The spec uses claims and themes instead. Do these replace codes, or do you want codes as a separate layer? | Q-082 | Yes | Waiting |
 | ASK-50 | Where the tests run | On your own computer, or in Claude's cloud session? On 2026-12-22 the cloud session could not reach OpenAlex, DOAJ, Hugging Face, Groq or OpenRouter. You would have to allow them first. | Q-083 | Yes | Waiting |
+| ASK-51 | Product name | MIT Media Lab has a similar tool called "Atlas of Human-AI Interaction". Do you want to keep the name "Evidence Atlas"? | Q-091 | No | Waiting |
 
 ---
 
@@ -1079,6 +1090,9 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-36 | Learning the test by heart | If we keep adjusting until our own test questions score well, the score stops meaning anything. Some questions must stay locked away. | Q-085 |
 | RISK-37 | The app's answer influences the person checking it | Themes that look reasonable are easy to accept. Marking has to happen before looking. | Q-083 |
 | RISK-38 | One score can look good and still mislead | Accuracy is high when most answers are "no link". F1 does not show whether themes were missed or invented. | Q-085 |
+| RISK-39 | Similar tools already exist | A map with quotes is no longer special by itself. What must set us apart is disagreement that is really found, and scores anyone can check. | Q-091 |
+| RISK-40 | Test questions that copy the paper's words | They make word search look better than it is. Questions must be written in our own words, before looking at the passages. | Q-091 |
+| RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. | Q-092 |
 
 ---
 
@@ -1122,3 +1136,7 @@ My question was: "Do you approve the carry-over list and the research plan?"
 My question was: "Do you approve the 20-step plan and the main objective?"
 
 > approve both, but i need you to also research for paper having very similiar frameworks and retrieval frameworks as well in start
+
+While that research was running:
+
+> also search for github repos

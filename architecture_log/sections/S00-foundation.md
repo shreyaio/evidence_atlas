@@ -4,7 +4,9 @@
 
 This section comes before all others. It answers three things: is the old framework good enough, where do we build, and what must we research before choosing our tools?
 
-**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-091 · **Decisions:** DEC-027 to DEC-031, DEC-033, DEC-035, DEC-037
+**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-092 · **Decisions:** DEC-027 to DEC-031, DEC-033, DEC-035, DEC-037, DEC-038
+
+**Similar papers and GitHub projects:** see [S00-similar-work](S00-similar-work.md)
 
 ---
 
@@ -123,3 +125,4 @@ This was a **first look, not full research**. Most points come from summaries of
 | 2026-12-22 | Files moved to the new repository |
 | 2026-12-22 | Linked to the new plan. The base comes before the screens (DEC-031). |
 | 2026-12-22 | Plan approved. Similar papers are researched first (DEC-037). |
+| 2026-12-22 | Similar work written up in its own file |
