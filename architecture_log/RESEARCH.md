@@ -105,9 +105,9 @@ A **protocol** is the written set of rules for one AI job.
 | P12.1 | **What a good protocol contains.** Role, task, exact definitions, rules, do's, don'ts, examples, answer form, and a clear way to say "not sure" *(Q-048)* | ⬜ |
 | P12.2 | **Examples.** How many, which ones, in which order. Do examples of *wrong* answers help? Does the AI copy the examples too closely? | 🟨 |
 | P12.3 | **Wording and order.** Short or detailed, one large job or several small ones, and where to place the paper text | 🟨 |
-| P12.4 | **Reason first, or answer first?** Does copying the quote *before* judging it give better judgements? | ⬜ |
+| P12.4 | **Reason first, or answer first?** Does copying the quote *before* judging it give better judgements? *([first look](#findings-p11-the-checker))* | 🟨 |
 | P12.5 | **Fixed answer forms.** Do strict forms reduce quality? What do we do when an answer breaks the form? | ⬜ |
-| P12.6 | **Same answer each time.** Settings, repeating the question, and voting. Is it worth the extra calls? | ⬜ |
+| P12.6 | **Same answer each time.** Settings, repeating the question, and voting. Is it worth the extra calls? *([first look](#findings-p11-the-checker))* | 🟨 |
 | P12.7 | **Which model for which job.** The best protocol for one model may be poor for another. | 🟨 |
 | P12.8 | **Improving a protocol.** By hand, or with tools such as GEPA and DSPy? How many marked examples are needed? | 🟨 |
 | P12.9 | **Layers.** Built-in rules, your own instructions and saved corrections: which one wins, and how do we show a conflict? | ⬜ |
@@ -136,13 +136,13 @@ The same method applies. These lists grow when a step starts.
 | **P04** Simple chain | The plainest respected choice for each step · which records to keep so a test can be repeated · how RSCE is built |
 | **P06** Reading papers | Two columns, tables, figures, footnotes, scanned pages · finding Methods and Results · page numbers for quotes · hidden text |
 | **P07** Splitting and rebuilding | Splitting by size, sentence, paragraph, section and meaning · overlap · adding title and section · small passages for searching and larger ones for reading · fixing "it" and "they" when a passage stands alone |
-| **P08** Search in papers | Small models that run without a GPU, for general and for scientific text · different instructions for questions and passages · word search settings · ways to merge · whether to search passages, claims, or both |
-| **P09** Correct order | Small ranking models, and AI models as rankers · how many passages to re-rank · Results before background remarks · avoiding ten passages from one paper |
+| **P08** Search in papers · 🟨 [findings](#findings-p08-search-in-papers) | Small models that run without a GPU, for general and for scientific text · different instructions for questions and passages · word search settings · ways to merge · whether to search passages, claims, or both |
+| **P09** Correct order · 🟨 [findings](#findings-p09-second-ranking) | Small ranking models, and AI models as rankers · how many passages to re-rank · Results before background remarks · avoiding ten passages from one paper |
 | **P10** Opposing evidence | Words and forms of disagreement, with and without "not" · opposite findings, no effect, and different conditions · why search models confuse opposites · avoiding one-sided results |
-| **P11** Checker | Which small checkers fit scientific text · sentence or passage · how sure it must be · training our own small checker · checking numbers and directions |
+| **P11** Checker · 🟨 [findings](#findings-p11-the-checker) | Which small checkers fit scientific text · sentence or passage · how sure it must be · training our own small checker · checking numbers and directions |
 | **P13** Claims | What counts as one claim · own finding or quoted from others · conditions, direction, people, method · merging the same claim in other words · exact quotes |
 | **P14** Labels | How medicine and social science rate evidence · counting papers, not passages · small and weak studies · real conflict or different situations |
-| **P15** Themes | How researchers find themes by hand · BERTopic, simpler grouping, and AI models · how many themes · names people understand · same themes every time · small but important themes |
+| **P15** Themes · 🟨 [findings](#findings-p15-themes) | How researchers find themes by hand · BERTopic, simpler grouping, and AI models · how many themes · names people understand · same themes every time · small but important themes |
 | **P16** Relationships | Which types of links are useful · cause or only connection · proof needed for a link · when to say "no link" |
 | **P17** Graph or not | For which questions a graph helps · its cost · searching the graph and the text together |
 | **P18** Answers | One source per sentence · showing both sides fairly · knowing when to refuse · questions that already assume the answer |
@@ -191,6 +191,7 @@ Tools named above: [litsearchr](https://github.com/elizagrames/litsearchr), [Key
 | 2026-12-22 | Additions accepted, P00 finished (DEC-039) |
 | 2026-12-22 | Created, with a first look at keywords and AI instructions |
 | 2026-12-22 | All research moved into this one file (DEC-045): the foundation, similar work (P00) and the reality check (P02) |
+| 2026-12-22 | First research on the main frameworks: search (P08), second ranking (P09), checker (P11) and themes (P15). The number of AI calls in P02 corrected. |
 
 ---
 
@@ -476,7 +477,7 @@ Also: [PaperQA](https://github.com/Future-House/paper-qa), [OpenScholar](https:/
 1. **About 6 in 10 papers have full text.** The rest must be shown as "Summary only" or left out.
 2. **One project a day is realistic on free AI services, not many.** People with bigger projects need their own key, as the spec already says.
 3. **We must save every AI answer** and never pay for the same one twice. Otherwise testing alone uses up the free calls.
-4. **We need a rule for which paper text may be sent to an AI company** (OPEN-11).
+4. **Only open papers are sent in full to an AI company** (DEC-047).
 
 One number is still missing: Google's real daily limit for its free writing models (ASK-52). If it is much lower than reported, one project takes several days.
 
@@ -602,8 +603,10 @@ The first estimate was 45 calls. It did not include reading every paper for clai
 | OpenRouter without credits | No | No |
 
 **Update after DEC-046.** Judging must now come from a model that can explain itself, so the writing model does both. One call per judgement would need about 565 to 675 calls for one project, which is too many. Two ways to bring this down, both to be tested:
-- **Several judgements in one call.** With 10 papers or 5 claims in each call, the 500 judging calls become about 85. One project then needs about 150 to 260 calls. That fits in a day only if Google's reported 500 is right 🟨.
-- **A small checker on our own computer goes first** and removes the clear cases. It gives no explanation, so it can never give the final verdict.
+- **Several judgements in one call.** With 10 papers or 5 claims in each call, one project would need about 150 to 260 calls.
+- **A small checker on our own computer goes first** and removes the clear cases.
+
+**Corrected after the P11 research:** both ideas are weaker than I thought. Several claims in one call can change the verdicts, and the small checker we read about cannot recognise "says nothing about it". If claims are checked one at a time, one project needs **about 430 to 540 calls**, or about 230 to 340 if only the claims on the map are checked. See [P11](#findings-p11-the-checker).
 
 ### Where papers come from
 
@@ -658,3 +661,269 @@ One project of 50 papers uses about a third of a day's OpenAlex allowance, mostl
 17. [Semantic Scholar API](https://www.semanticscholar.org/product/api)
 18. [HKUST Library: publishers' rules for text mining](https://libguides.hkust.edu.hk/tdm), updated 22 December 2026
 19. [Creative Commons on AI](https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/). It is written about training AI models, not about our use.
+
+---
+
+## Findings: P08 search in papers
+
+**Step:** [P08](PLAN.md) · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
+
+**Final decision:** none yet (OPEN-13)
+
+### The short answer
+
+**Question: should we search by words, by meaning, or both?**
+Both. In the two tests we trust, using both was a little better than either one alone. The gain is small, so this is not where we win or lose.
+
+**Question: which small model should do the meaning search?**
+Test `granite-embedding-small-english-r2` next to `bge-small`. It scored higher on scientific text and reads much longer passages. The older plan did not have it.
+
+### What we found
+
+**Words, meaning, or both**
+
+| Test | Words only | Meaning only | Both |
+|---|---|---|---|
+| Right sentence comes first, inside a known paper (SciFact) [1] | 49% | 55% | **56%** |
+| Right paper found for a social media post, 6,076 posts, score 0 to 1 [2] | 0.50 | 0.52 | **0.56** |
+
+- **Word search stays useful.** It costs almost nothing and is never far behind.
+- **This partly disagrees with P00**, where three projects did worse after merging. Their questions used the paper's own words. So P03 must use questions in your own words.
+- **Following similar papers helped a lot in one system** [3]. After the first search, it added papers similar to the best ones. The share of needed papers among the first 50 rose from 81% to 97%. This was the makers' own practice set, with only 55 questions. It is worth trying in P05.
+
+**Small models that can run on our computer** (score 0 to 100, higher is better) [4]
+
+| Model | Size (million) | SciFact: find papers for a claim | SciDocs: find related papers |
+|---|---|---|---|
+| e5-small-v2 | 33 | 68.9 | 17.7 |
+| bge-small-en-v1.5 | 33 | 71.3 | 20.5 |
+| granite-embedding-30m | 30 | 71.3 | 22.5 |
+| **granite-embedding-small-r2** | 47 | **75.5** | **24.0** |
+| *bge-base, for comparison* | 109 | 74.3 | 21.7 |
+
+These numbers come from the makers of granite, so we check them ourselves. On all 15 test sets together, bge-small was slightly better (51.7 against 50.9). Granite is ahead on the scientific ones.
+
+**One study we do not count:** SciRet [5] says "both" found everything. But it used the results of "both" as the right answers, with only 15 questions. That test cannot show which one is better.
+
+### How sure we are
+Fairly sure about "both". Not sure about the model. No test covers our field, full papers, and questions in a person's own words together.
+
+### Suggested for the test
+1. Word search alone (the simple comparison)
+2. Meaning search alone: granite-small-r2, bge-small, and all-MiniLM as the oldest option
+3. Both merged, with the better model
+
+### What we could not read
+- Speed without a GPU. The only speeds we found were measured on a very fast one. We must time it ourselves.
+- Scores for all-MiniLM in the same table
+
+### Sources
+*Read: the result tables and the parts around them, not every page.*
+1. [Small checkers and AI models for claim checking](https://arxiv.org/abs/2611.03093) (2026)
+2. [SciClaimSeekers](https://arxiv.org/abs/2607.24803) (2026)
+3. [Lit3R](https://arxiv.org/abs/2609.16912) (2026), [code](https://github.com/tus-ist-nlp/littraceqa), not opened yet
+4. [Granite Embedding R2](https://arxiv.org/abs/2508.21085) (2025)
+5. [SciRet](https://arxiv.org/abs/2608.03860) (2026)
+
+---
+
+## Findings: P09 second ranking
+
+**Step:** [P09](PLAN.md) · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
+
+**Final decision:** none yet (OPEN-13)
+
+### The short answer
+
+**Question: do we need a second, more careful ranking?**
+Probably, but a small ranking model may not be enough. In the clearest test, a general ranking model did not help, and an AI model helped a lot but was slow.
+
+### What we found
+
+Same 6,076 posts as in P08 [1]:
+
+| After searching with both | Score (0 to 1) |
+|---|---|
+| No second ranking | 0.56 |
+| General ranking model (bge-reranker-v2-m3) | 0.54, **slightly worse** |
+| AI model judging each paper | **0.64** |
+
+- **The price:** the AI model judged up to 50 papers for each question, one by one. It took about 11 hours on two graphics cards. On free AI services, 50 calls for one question is impossible.
+- **A possible way out, not proven:** give the AI all 20 passages in **one** call and ask for the best order. The authors name this as future work. We found no test of it for our case.
+- **This partly disagrees with P00**, where a ranking model was one project's biggest gain (27% to 71%). So it depends on the text and the model, and only our own test can tell.
+
+### How sure we are
+Not sure. The best test is about social media posts and short summaries, not about passages in full papers.
+
+### Suggested for the test
+1. No second ranking
+2. One small ranking model on our own computer
+3. An AI model that orders 20 passages in a single call
+
+### What we could not read
+Tests of ranking models on full papers in our field. We did not find any.
+
+### Sources
+1. [SciClaimSeekers](https://arxiv.org/abs/2607.24803) (2026), result table and discussion
+
+---
+
+## Findings: P11 the checker
+
+**Step:** [P11](PLAN.md), also P12.4 and P12.6 · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
+
+**Final decision:** an explanation is required (DEC-046). The rest is not decided (OPEN-14).
+
+### The short answer
+
+**Question: can an AI model judge and explain well?**
+It can judge fairly well. But **a right verdict does not mean a right explanation.** In one study, about 1 in 5 to 1 in 8 pieces of the explanation did not hold up. So we must check the explanation too.
+
+**Question: can a small checker remove the easy cases first?**
+Not safely. It almost never says "this says nothing about the claim".
+
+**Question: can we check several claims in one call, to save calls?**
+This is risky. With only 5 items in one call, 9 to 16% of the verdicts changed.
+
+**Question: what matters most?**
+Giving it the right passage. That made a much bigger difference than anything else we saw.
+
+### What we found
+
+**1. The right passage matters most** [1]. The same AI models judged health claims in three ways:
+
+| What the model got | Score (F1, 0 to 1) |
+|---|---|
+| Only the claim | 0.33 |
+| The claim and passages found by search | 0.34 |
+| The claim and the **right** evidence | **0.65** |
+
+In that test the search rarely found the right source. So a good checker cannot repair a bad search.
+
+**2. Verdict and explanation are two different things** [2]. Three AI models judged 84 false claims about real medical studies:
+- The model with the best verdicts gave the expert's own reasons only 10% of the time. Most of its other reasons were still valid.
+- Of all pieces of explanation, 13 to 20% were rejected: not in the study, not relevant, or not enough.
+- **Clear instructions helped a lot.** One model went from 33% to 75% right with a more detailed instruction.
+
+**3. The small checker is weak at "says nothing about it"** [3]. Out of 1,025 such cases, it got 47 right. It called the others "supports" or "contradicts". When a small checker and an AI model had to agree, the result got **worse** (0.79 to 0.74). It did notice 89% of the contradictions, but 85% of its alarms were false.
+
+**4. Several items in one call change the verdicts**
+- Five AI models of the size we could use for free: with 5 items in one call, 9 to 16% of the verdicts differed from judging one at a time. With 50 items it was 12 to 23% [4].
+- **The total score hid this**, because the changes went both ways [4]. On easy, clear cases only 3 to 4% changed.
+- In another study, batching lowered accuracy in 7 of 8 settings, and the smaller model said "yes" more often [5]. Saying yes too easily is the worst mistake for us.
+- *Neither study was about scientific claims. They used comments, school answers, and medical and science answers.*
+
+**5. Explain first, or answer first?** Not settled.
+- In one study, answering first and explaining after was a little better: most accurate in 5 of 8 settings, and the explanation fitted the verdict better in 7 of 8 [5]. The differences were about 1 point.
+- In another, it depended on the model and even on the answer form [6].
+- We found no test of **quote first, then verdict, then explanation**, which is what I would like to try.
+
+### How sure we are
+- **Fairly sure:** the right passage matters most, and explanations need their own check.
+- **Fairly sure for the one small checker tested.** Another one could do better.
+- **Less sure:** how much batching hurts on our claims.
+
+### Suggested way of working
+1. One claim and its best passages go to the AI model, **one claim per call**.
+2. It returns the exact quote, the verdict (supports, goes against, says nothing about it), and a reason of one or two sentences.
+3. A simple script checks that the quote is really in the paper.
+4. We score verdict and explanation **separately**.
+
+### Suggested for the test
+1. One claim per call: quote, verdict, reason
+2. One claim per call: verdict, quote, reason
+3. Five claims per call, to measure what it costs us on our own claims
+4. A small checker, only as a comparison or as an alarm for contradictions. It never removes anything by itself.
+
+### What this does to the number of AI calls
+Checking one claim at a time makes one project cost **about 430 to 540 calls**, not 150 to 260. That is my estimate, not a measurement. If we only check the claims that appear on the map, perhaps 100 of 300, it is **about 230 to 340**. So Google's real limit (ASK-52) now matters even more.
+
+### What we could not read
+- Studies on medRxiv about batch sizes when choosing papers: the site is blocked here
+- A test of these questions in information systems or HCI: we found none
+
+### Sources
+*Read: the result tables and the parts around them, not every page.*
+1. [When Retrieval Helps and Distracts](https://arxiv.org/abs/2608.01409) (2026)
+2. [Beyond Verdicts](https://arxiv.org/abs/2608.23047) (2026)
+3. [Small checkers and AI models for claim checking](https://arxiv.org/abs/2611.03093) (2026)
+4. [Judged in Company](https://arxiv.org/abs/2610.40241) (2026)
+5. [From Judgment Quality to Downstream Utility](https://arxiv.org/abs/2609.37145) (2026). Its "right answers" came from three stronger AI models, not from people.
+6. [All Verdicts are Not Equal](https://arxiv.org/abs/2610.12083) (2026)
+
+---
+
+## Findings: P15 themes
+
+**Step:** [P15](PLAN.md) · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
+
+**Final decision:** none yet (OPEN-15)
+
+### The short answer
+
+**Question: which framework finds the main themes? (Q-020)**
+The best match is the way **HICode** works: give every claim a short label, let an AI group the labels into themes, and group again until few are left. It is close to how researchers do it by hand.
+
+**Question: is it good enough to trust alone?**
+No. Even the best method missed many themes that people found. The researcher must be able to add, merge, rename and remove themes, as the spec already says.
+
+**Question: should we keep BERTopic from the old project?**
+Only as a comparison. It did poorly in the study we read.
+
+### What we found
+
+**HICode against two other AI methods** [1]. The table shows how many of its themes matched a human theme (right), and how many human themes it found (found). This is the strict setting:
+
+| Texts | HICode right / found | TopicGPT right / found | LLooM right / found |
+|---|---|---|---|
+| Values in 100 machine learning papers, 82 human themes | **62% / 27%** | 58% / 24% | 33% / 15% |
+| Questions to a research chatbot, 9 human themes | **8%** / 18% | 3% / **33%** | 3% / 7% |
+| News articles, 15 human themes | 41% / 49% | 49% / **51%** | 31% / 29% |
+
+- In the strict setting no method is good. When a looser match counts, HICode reaches 96% / 57% on the machine learning papers.
+- When **people** compared the themes for the chatbot questions, HICode got 72% / 74%, and TopicGPT 18% / 33%.
+- HICode's makers ran this test themselves.
+- **Another team tested it too** [2]. Their set included 210 summaries of HCI papers, which is our field. HICode had the highest score there, even above the team's own method. But that score comes partly from an AI judging how well the labels fit the text. It does not show whether people agree.
+
+**Grouping by an AI, or by a normal method?** Not settled.
+- HICode's makers say AI grouping was more reliable in their first tries.
+- A study on sorting papers got its best result by mixing both: the AI describes each paper from several sides, then a normal method groups them (60 against 52 for AI alone) [3].
+
+**BERTopic** did poorly on social media posts, probably because it left many texts without any theme [4]. A project with 50 papers has little text, so I expect the same problem. That part is my own reasoning.
+
+**Do the themes stay the same each time?** Not by themselves.
+- One method runs the job six times and keeps only themes that appear in at least half of the runs [5]. It was shown on **one** interview only.
+- **The same answer every time is not proof that it is right.** We measure both.
+
+**People are still better at the big picture.** On 10 survey papers, people built better theme trees than the best AI model on all 10 [6].
+
+### How sure we are
+Fairly sure that labels first, then themes, is a good direction. Not sure about the best way to group. **We found no study that groups claims from papers into themes**, which is exactly what we do. So our own test decides.
+
+### Suggested way of working (a first answer to Q-021)
+1. Start from the checked claims, not from whole papers.
+2. The AI gives each claim a short label, with your research question in view.
+3. The AI groups the labels into themes, up to 100 at a time, and repeats until about 5 to 12 are left. That number is my guess.
+4. Repeat the grouping about five times. Themes found in most runs are marked as stable. The others are shown as "less certain", not deleted, because small themes can matter.
+5. Every theme shows its claims and quotes. You approve or change it.
+
+This should need about 25 calls for the grouping, by my estimate.
+
+### Suggested for the test
+1. Labels, then AI grouping (the HICode way)
+2. Labels, then normal grouping, with the AI only naming the groups
+3. One AI call that proposes themes from all claims (the simplest)
+4. BERTopic, as the comparison with the old project
+
+### What we could not read
+- Several studies about stable themes on SAGE, MDPI and Oxford sites: blocked here. We saw only search summaries, so they are not used above.
+- HICode's code was not opened or run. Its licence must be checked before we reuse any of it.
+
+### Sources
+*Read: the result tables and the parts around them, not every page.*
+1. [HICode](https://aclanthology.org/2025.emnlp-main.1580/) (2025), [code](https://github.com/mianzg/HICode)
+2. [LOGOS](https://arxiv.org/abs/2509.24294) (2025)
+3. [Context-aware taxonomy generation](https://arxiv.org/abs/2509.19125) (2025)
+4. [Paid Voices vs. Public Feeds](https://arxiv.org/abs/2601.13317) (2026)
+5. [Multi-LLM Thematic Analysis](https://arxiv.org/abs/2512.20352) (2025)
+6. [TaxoBench](https://arxiv.org/abs/2601.12369) (2026)

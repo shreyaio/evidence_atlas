@@ -74,6 +74,9 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 | OPEN-10 | Do you accept the research topics in [RESEARCH.md](RESEARCH.md), and studying AI protocols right after P03 instead of at P12? | Yes. P04 and P05 already use an AI model, so they need first protocols. **Approved, see DEC-044** | S00, S11 |
 | OPEN-11 | Which paper text may we send to an outside AI company? | Full text only when the paper has a clear open licence. For all others, the summary, shown with the "Summary only" badge. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). **Answered: all open papers are fine, see DEC-047** | S02, S10, S13 |
 | OPEN-12 | Do we add "decision models" (AI that only answers yes or no, a choice or a score) to our tests? | Yes, as one candidate for judging jobs, not as the choice. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). **Rejected, see DEC-046** | S03, S05, S07, S10 |
+| OPEN-13 | **Finding the evidence:** do we test this way? Search by words and by meaning, merge both, then try a second ranking. | Yes. Add the newer small model granite-small-r2, and an AI that orders 20 passages in one call. See [P08](RESEARCH.md#findings-p08-search-in-papers) and [P09](RESEARCH.md#findings-p09-second-ranking). | S05 |
+| OPEN-14 | **Checking with an explanation:** do we test this way? One claim per call. The AI gives the quote, the verdict and a short reason, and a script checks the quote. | Yes. Score the verdict and the explanation separately. The small checker is only a comparison or an alarm. See [P11](RESEARCH.md#findings-p11-the-checker). | S07, S11 |
+| OPEN-15 | **Finding themes:** do we test this way? Label every claim, let an AI group the labels into themes, repeat it to see which themes are stable, and you approve them. | Yes, against three simpler or older ways. See [P15](RESEARCH.md#findings-p15-themes). | S25 |
 
 ## Places where our own documents disagree
 

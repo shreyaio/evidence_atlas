@@ -29,8 +29,8 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-017 | Requirement | Link to the paper itself | S03 (also S02, S16) | New | DEC-011 |
 | Q-018 | Requirement | Show the keywords and pairs used | S03 (also S05, S16) | New | DEC-010 |
 | Q-019 | Question | How a mind map gets built | S15 (also S08, S25) | New | - |
-| Q-020 | Question | Framework for finding themes | S25 | New | - |
-| Q-021 | Question | Protocol for finding themes | S25 (also S11) | New | - |
+| Q-020 | Question | Framework for finding themes | S25 | Discussing | - |
+| Q-021 | Question | Protocol for finding themes | S25 (also S11) | Discussing | - |
 | Q-022 | Question | Validating the themes | S22 (also S25) | New | - |
 | Q-023 | Requirement | Our own experiments on themes | S22 (also S25) | New | DEC-012 |
 | Q-024 | Question | Length of a theme | S25 (also S15) | New | - |
@@ -302,8 +302,8 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **Section:** S25
 - **In your words:** "What is the framework that we're using for it to identify the main themes?"
 - **What I understood:** Which method or framework finds the main themes.
-- **Status:** New
-- **Answer:** not yet
+- **Status:** Discussing
+- **Answer:** Suggested, not decided: label every claim, then let an AI group the labels into themes, the way HICode works. It is tested against three other ways, BERTopic included. See [P15](RESEARCH.md#findings-p15-themes) and OPEN-15.
 - **Decision:** -
 
 #### Q-021: Protocol for finding themes
@@ -311,8 +311,8 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **Section:** S25 (also S11)
 - **In your words:** "Then what will be the protocol for it to identify the main Main themes."
 - **What I understood:** The exact rules and steps the app must follow when it picks themes.
-- **Status:** New
-- **Answer:** not yet
+- **Status:** Discussing
+- **Answer:** A first five-step version is suggested in [P15](RESEARCH.md#findings-p15-themes). You approve every theme. Not decided yet (OPEN-15).
 - **Decision:** -
 
 #### Q-022: Validating the themes
@@ -1051,7 +1051,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "can we start answering some real research qs, directing the main frameworks"
 - **What I understood:** Research the questions that decide the main frameworks now, before the smaller steps.
 - **Status:** Discussing
-- **Answer:** Started with three: finding the evidence, checking it, and finding themes. Findings are in [RESEARCH.md](RESEARCH.md), and nothing is final yet.
+- **Answer:** First round done for finding the evidence (P08, P09), checking it (P11) and themes (P15). Findings are in [RESEARCH.md](RESEARCH.md#findings-p08-search-in-papers). Suggestions wait in OPEN-13 to OPEN-15.
 - **Decision:** -
 
 ---
@@ -1169,6 +1169,8 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-43 | Open papers are not a fair sample | Some publishers give much less full text than others, so the map may lean towards some publishers without anyone noticing. | Q-095 |
 | RISK-44 | Free AI services may use what we send | On Google's free plan, people may read it and Google may use it to improve its products. Unpublished PDFs must never go there without a clear warning. | Q-095 |
 | RISK-45 | Open to read, but no licence stated | 44 of the 185 full papers we counted are open without a stated licence. Reading them is fine, but the right to reuse them is unclear. We show only short quotes with the source, and keep the licence of each paper on file. | Q-098 |
+| RISK-46 | Checking several claims in one call changes the verdicts | In one study, 9 to 16% of verdicts changed with only 5 items in a call, and the total score hid it. We suggest one claim per call, and measure the difference on our own claims. | Q-099 |
+| RISK-47 | A good-sounding explanation can be wrong | A right verdict can come with a reason that is not in the paper. In one study 13 to 20% of the pieces of explanation were rejected. We suggest scoring explanations separately, and a script that checks the quotes. | Q-097 |
 
 ---
 
