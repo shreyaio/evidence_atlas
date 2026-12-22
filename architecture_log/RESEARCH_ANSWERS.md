@@ -1861,6 +1861,21 @@
 - **[Claim Matching Beyond English](https://aclanthology.org/2021.acl-long.347/) (2021) ✅**
   - **Did:** 5,066 messages in five languages, marked by three native speakers each.
   - **Found, and this is the important one for us:** people agreed only **κ 0.30 to 0.63** on *"does this contain a claim at all"*, but **κ 0.64 to 0.91** on *"are these two claims the same"*. The authors say plainly that deciding whether something is a claim "is harder than determining the similarity of the statements".
+- **[The Detection of Contradictory Claims in Biomedical Abstracts](https://etheses.whiterose.ac.uk/15893/) (2016, a full 184-page thesis) ✅** — read after you allowed the site. **This is the most useful single source in the stage, because it shows what makes the judgement reliable.**
+  - **Did:** built a marked-up corpus from systematic reviews. One person wrote a **closed yes/no question** for each review (in PICO form: population, intervention, comparator, outcome). Then **two other people**, both with an advanced degree in a medical field and working in medicine, each picked **the single best claim sentence** in every study abstract *with respect to that question*, gave it an **assertion value** (yes/no), and marked it causal or evaluative.
+  - **Found — the number that changes our design:** when the judgement is anchored to a closed question, people agree **very well**.
+
+    | Task | Observed agreement | Kappa |
+    |---|---|---|
+    | Is this sentence the paper's claim, for this question? | 0.98 | **0.88** |
+    | Does the claim answer yes or no to the question? | 0.97 | **0.94** |
+
+    The author's own comment on the second: "This high score indicates that the problem is well defined."
+  - **Compare with the unanchored versions:** Claim Matching got κ 0.30 to 0.63 for "is this a claim" with no question, and an earlier protein study quoted in the same thesis got **κ 0.37 among biologists** for judging contradiction between two bare sentences.
+  - **Found:** only **239 of 2,789 abstract sentences (about 9%) were claims**, and **85% of the answers sat in the Conclusions section**. Their rule for finding them: the explicit heading, or signal words such as "In conclusion", "We found that", "Our work suggests"; fall back to the results section; **if no sentence answers the question, drop that paper from that question.**
+  - **Found:** predicting the yes/no value reached **F 0.83** against a 0.68 baseline (calling everything yes), and the best features were just **negation, direction words and sentiment** — adding n-grams did not help.
+  - **Found:** the people were warned in advance that study populations may be incompatible, or may use different words for the same thing. That is handled when the **question** is written, not afterwards.
+  - **Weak point:** if a claim neither asserts nor denies the question, their guidelines tell the annotator to record **"no"**. That throws away the "neither" case, which Stage 5 says we must keep. We would not copy that.
 - **[Diagnosing the limits of large language models for structured scientific evidence extraction](https://doi.org/10.1007/s00799-026-00449-9) (2026) ✅**
   - **Did:** 52 full papers across five fields (9 to 11 each), a fixed schema, and today's best commercial and open models. Two outside people checked the model that did the grading (they agreed with each other 93%, κ 0.906; the grading model agreed with them 85%, κ 0.80).
   - **Found:** a clear ladder, and it is bad news for big claim forms.
@@ -1917,6 +1932,14 @@
 - **[ARSJoint](https://aclanthology.org/2021.emnlp-main.290/) (2021) ✅**
   - **Did:** one model doing all three jobs together: find the abstract, pick the justifying sentence, decide the stance.
   - **Found:** picking the right sentence *and* labelling it correctly reached only about **F1 55 to 57** for the best systems of the day (sentence level, selection + label). Abstract-level labelling with the right rationale reached about 60 to 62.
+- **[allenai/scifact](https://github.com/allenai/scifact) (the repository and its data format) ✅** — read after you allowed GitHub.
+  - **How their evidence is actually stored:** evidence hangs off a **document**, not off a passage. Each document holds one or more "rationales", and each rationale is a list of **sentence numbers** plus one label, `SUPPORT` or `CONTRADICT`. There is no `NOINFO` entry: a document with no evidence simply does not appear.
+  - **Their note on the file format, which matches our counting rule exactly:** "the labels for all rationales within a single abstract will be the same". **One paper gets one side for one claim.**
+  - **How their claims were made:** by rewriting **citation sentences** into single atomic claims. Their example claim cites three documents, and people found evidence in only two of them — so **a paper being cited for a claim does not mean the paper contains the evidence.**
+  - **Does not fit free hosting:** every model in the repository is `roberta_large`, `scibert`, `roberta_base` or `biomed_roberta_base`, and the best pipeline uses `roberta_large` twice.
+- **[Laaksh1205/RSCE](https://github.com/Laaksh1205/RSCE) (the repository, read first-hand this time) ✅**
+  - **How they check a quote:** the AI must return a verbatim `quote_anchor`. They compute a **fuzzy partial ratio** against the paper body: **85 or more = verified, 70 to 85 = flagged and penalised, under 70 = dropped**. The thresholds are in their `src/config.py` as `quote_anchor_pass_threshold: 85.0` and `quote_anchor_flag_threshold: 70.0`.
+  - **We tested that rule against our own, and it fails** (Test 1b below). A fuzzy score of 85 cannot catch a quote with one "not" added.
 
 **6.6 Recognising a contradiction**
 
@@ -1926,12 +1949,27 @@
   - **Found:** the mix is lopsided — 610 neutral (61%), 266 entail (27%), **118 contradiction (12%)**.
   - **Found:** their best trained model reached **F1 0.690 with contradiction recall 0.571**, so it misses over 4 in 10. Most simpler baselines "perform near chance". A model shown only one claim of the pair still got F1 0.485, which warns that part of the signal is in the wording, not the comparison.
   - **In use:** from 5,336 pairs across 50 papers, it flagged 322 contradictions, ranked by the model's own confidence, for a person to read.
-- **RSCE** (read in Stage 0): small checker 87% right when it raised an alarm, but caught only 44% of contradictions.
+- **RSCE, from its own repository ✅** (in Stage 0 we had these numbers second-hand; now they are first-hand, with the confusion matrix)
+  - **Their funnel, and why:** "Running an LLM over all possible pairs of claims in a 25-paper corpus grows quadratically ($O(N^2)$), which is expensive and slow." So: embeddings (all-MiniLM-L6-v2, local) → FAISS picks the top-K cross-paper pairs → a **DeBERTa-v3-large checking model** scores them on CPU → only pairs scoring **0.70 or more for contradiction** go to an AI judge. At that threshold a whole 25-paper run sends about **15 pairs** to the AI.
+  - **Their measured numbers**, on the SciFact dev set, N = 338 claim–evidence pairs, threshold 0.7:
+
+    | | Measured |
+    |---|---|
+    | Precision on contradictions | **87.1%** (54 of 62) |
+    | Recall on contradictions | **44.3%** (54 of 122) |
+    | F1 | 58.7% |
+    | Confusion matrix | TP 54 · FP 8 · FN 68 · TN 208 |
+
+    Raising the threshold to 0.99 drops recall to about **34%**. They say openly it is "deliberately tuned for a high-precision operating point".
+  - **Their cost:** about $0.008 for each pair the AI judges, and a 25-paper run under $0.20 in total.
+  - **Does not fit free hosting either:** DeBERTa-v3-large is far too big for 512 MB. Their small embedding model would fit; their checking model would not.
 - **SciFact-Open** (above): 20% of claims with more than one piece of evidence had both sides.
 
 **6.7 Real conflict, or different studies**
 
 - **SciFact-Open** (above) is the best measured answer we found: **44% of claim/evidence pairs differ in how specific they are**. Most apparent disagreement is a mismatch of scope, not a true conflict.
+- **RSCE ✅** puts this exact problem at the centre of its design. Its AI judge exists to "verify contradiction authenticity, weeding out false positives arising from study designs or population discrepancies (e.g. human trials vs in-vitro mouse models)", and it sorts every conflict it keeps into **one of six contradiction types** from a closed list. So the pattern in working code is: **code finds candidates by direction, an AI decides whether the scope matches, and the answer is one of a fixed set of reasons.**
+- **The contradiction thesis ✅** solves it earlier still: because every claim is judged against **one closed question** with a stated population, two papers that studied different people never become a pair in the first place. Their annotators were told what to do when populations are incompatible *while writing the question*.
 - **[CERQual paper 4, coherence](https://doi.org/10.1186/s13012-017-0691-8) (2018) ✅** separates two cases and names them:
   - for a **descriptive** finding, data that does not fit the main pattern are **"outliers"**;
   - for an **explanatory** finding, data that clash with the explanation are **"disconfirming cases"**.
@@ -2024,6 +2062,21 @@
 - **But a plain string search is not enough.** 13 of the 43 true quotes (**30%**) matched only after normalising: PDF ligatures (ﬁ, ﬂ), curly quotes, dashes, and words split across a line end. A check that only did `quote in paper` would have **wrongly rejected 3 of every 10 honest quotes**.
 - **What this does not test:** whether the quote actually *backs* the claim. That is a different job, and the papers say it is much harder (SciFact-Open 52.4 F1, ARSJoint about 56).
 
+**Test 1b: is a fuzzy quote check good enough?** *(the same 9 papers, 40 cases)*
+
+RSCE, a working project, verifies a quote with a **fuzzy** score: 85 or more is verified, 70 to 85 is flagged, under 70 is dropped. We ran the same rule on our own fakes.
+
+| Case | n | Fuzzy score | What RSCE's rule says |
+|---|---|---|---|
+| A real quote | 10 | 100.0 | verified ✅ |
+| One "not" added | 10 | 96.6 to 97.5 | **verified** ❌ |
+| Two digits changed | 10 | 96.6 to 99.2 | **verified** ❌ |
+| Words dropped and one added | 10 | 85.8 to 91.4 | **verified** ❌ |
+
+- **A fuzzy threshold of 85 passed every fake we made.** Adding one "not" to a 20-word quote barely moves the score, because 19 of the 20 words still match.
+- **Our strict rule caught all 30 of those same fakes** and still accepted every honest quote, because it normalises the text first instead of loosening the comparison.
+- **So we do not copy the fuzzy rule.** Normalise hard, then match exactly. Fuzzy matching is the wrong tool for a check whose whole job is to catch a changed word.
+
 **Test 2: can code tell the paper's own claim from one it only cites?** *(60 sentences from the 9 papers)*
 
 I labelled 60 random sentences first, then ran a rule using citation markers, first-person cues and result numbers.
@@ -2102,17 +2155,17 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 
 ### Stage 6: What we take from all of this
 
-**In short:** a claim is **one sentence's worth of meaning**, written into a small fixed form, and small is the point: the best models today bind several fields into one correct record only about **43%** of the time, so a big form would mostly be wrong. The AI reads a paper once and writes down the direction. **"For or against" is then worked out by code from the stored directions, not by a new AI call** — anything else breaks the free plan at 70 papers. Code can prove a quote is in the paper (83 of 83 in our test), but cannot prove it backs the claim. Code can spot "this is someone else's claim" from a citation marker (89% right), but cannot find the paper's own claim (22%). For the labels we copy CERQual almost exactly: **start at "well supported" and rate down**, with the reason written out; and we copy Cochrane's rule that **counting by statistical significance is not allowed**. The one number the field agrees on is that most apparent disagreement is not disagreement: **44% of claim/evidence pairs differ only in how specific they are**.
+**In short:** a claim is **one sentence's worth of meaning**, written into a small fixed form, and small is the point: the best models today bind several fields into one correct record only about **43%** of the time, so a big form would mostly be wrong. The biggest lesson of the stage is about *how to ask*: judged in the abstract, "is this a claim" and "do these two disagree" are unreliable (κ 0.30 to 0.63, and κ 0.37 between biologists), but **judged against one closed question, the same people reach κ 0.88 and κ 0.94**. So we never ask the AI about a claim on its own; we always ask it about a claim *with respect to something*. The AI reads a paper once and writes down the direction. **"For or against" is then worked out by code from the stored directions, not by a new AI call** — anything else breaks the free plan at 70 papers. Code can prove a quote is in the paper (83 of 83 in our test), but cannot prove it backs the claim. Code can spot "this is someone else's claim" from a citation marker (89% right), but cannot find the paper's own claim (22%). For the labels we copy CERQual almost exactly: **start at "well supported" and rate down**, with the reason written out; and we copy Cochrane's rule that **counting by statistical significance is not allowed**. The one number the field agrees on is that most apparent disagreement is not disagreement: **44% of claim/evidence pairs differ only in how specific they are**.
 
 | Question | What we take | What we should experiment with |
 |---|---|---|
-| **6.1** | One claim = one assertion, anchored to one sentence, in a **small** fixed form. Candidate sentences come from the abstract, results, discussion and conclusion first | Whether a two-pass "paper card" is worth one extra call a paper (Stage 11) |
+| **6.1** | One claim = one assertion, anchored to one sentence, in a **small** fixed form. **Every question we put to the AI is anchored**: "what does this paper answer to *this*?", never "find the claims". Candidate sentences come from the conclusion first, then the results, then the abstract | Whether a two-pass "paper card" is worth one extra call a paper (Stage 11) |
 | **6.2** | Direction and conditions are **fields of their own**, from a closed list. The AI fills them; code never guesses them | Whether conditions can be filled well enough to be shown. It is the weakest field in every paper we read (SciClaim 77.0) |
 | **6.3** | The AI marks **own** or **cited** while it reads, as its first decision. Code adds a "cited" flag from citation markers, and **never removes** anything | Whether our 73% recall on "cited" holds on more papers (Stage 12) |
 | **6.4** | Two claims are the same when **one piece of evidence could serve both**. Embeddings propose neighbours, they never decide. **Opposite directions can never merge, whatever the likeness** | How many names one thing really gets on our topics |
-| **6.5** | Code checks the quote is in the paper, after normalising ligatures and line breaks. **Whether it backs the claim is a separate, weaker judgement** and is shown as such | A small checking model against the AI, if you want it (needs a key) |
-| **6.6** | A possible disagreement is **two claims on the same thing with opposite stored directions**. Never from likeness. "Neither" is the most common answer and must be allowed | How many real contradictions we miss (Stage 12) |
-| **6.7** | Before calling it a conflict, compare the **conditions**. CERQual's rule: if the claim's own conditions explain the clash, it is not a conflict | **This is our weakest question. No method paper was found for our field** |
+| **6.5** | Code checks the quote is in the paper, after normalising ligatures and line breaks, then matching **exactly**. **No fuzzy threshold** — we measured that RSCE's 85 passes every fake. **Whether it backs the claim is a separate, weaker judgement** and is shown as such | A small checking model against the AI, if you want it (needs a key) |
+| **6.6** | A possible disagreement is **two claims on the same thing with opposite stored directions**. Never from likeness. "Neither" is the most common answer and must be allowed. Expect to **miss roughly half**: every measured system sits at 44 to 57% recall, so the app must say so | How many real contradictions we miss (Stage 12) |
+| **6.7** | Before calling it a conflict, compare the **conditions**. CERQual's rule: if the claim's own conditions explain the clash, it is not a conflict. When they differ, say *which* way they differ, from a short closed list, as RSCE does with its six types | **Still our weakest question. No method paper for our own field** — what we have is one working project and one medical thesis |
 | **6.8** | CERQual's ladder: start at the top, rate down one level for each serious concern, one more for two or more smaller ones, equal weight, never score it numerically, always write the reason | Whether your reading of a label matches the rule's (Stage 12) |
 | **6.9** | Count **papers, not passages**, by direction only. A clear majority is 70%. Show a sign test as a caution, never as the decision. Conflicting papers are left out of the test but **always shown** | Whether 70% suits our field |
 
@@ -2124,11 +2177,11 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 |---|---|---|
 | 1 | 🔢 | A cheap word filter marks which passages may carry a claim. In our set it keeps 37% of them, in 45 ms. **It only marks; it never deletes**, as in Stage 4. |
 | 2 | 🤖 **once a paper, saved** | The AI reads the paper's marked passages and writes out its claims in the fixed form below. One call. The same paper gives back the saved answer. |
-| 3 | 🔢 | For every claim, code checks the quote **is in that paper, word for word**, after normalising ligatures, curly quotes, dashes and words broken at a line end. A claim whose quote fails is **dropped, and counted on the "what we skipped" list**. |
+| 3 | 🔢 | For every claim, code checks the quote **is in that paper, word for word**, after normalising ligatures, curly quotes, dashes and words broken at a line end. Normalise hard, then match **exactly**; **never a fuzzy score**, which passes a flipped "not" (Test 1b). A claim whose quote fails is **dropped, and counted on the "what we skipped" list**. |
 | 4 | 🔢 | Code checks the page: the quote's first words must be on the page the claim names (the Stage 4 check, 94% in that test). |
 | 5 | 🔢 | Code adds a **"cited" flag** when the passage holds a citation marker, and compares it with what the AI said. If the two disagree, the claim is shown with a warning, not deleted. |
 | 6 | 🔢 | Claims are grouped: BGE small proposes near neighbours **only as candidates**. Two claims may be joined only if, in addition, **the subject and object agree and the directions agree**. **Opposite directions are never joined, at any likeness.** |
-| 7 | 🔢 | A possible disagreement is recorded when two claims share a subject and object but store **opposite directions**. No AI call. |
+| 7 | 🔢 | A possible disagreement is recorded when two claims share a subject and object but store **opposite directions**. No AI call. **One paper gives one side for one claim**, as in SciFact's own data format, so a talkative paper cannot count twice. |
 | 8 | 🔢 | Before it is called a disagreement, code compares the stored **conditions, people and place**. If they differ, it is shown as **"studied different situations"**, not as a conflict. |
 | 9 | 🔢 | The label is worked out by the printed rule (below), counting **papers, not passages**. Every step is kept and shown behind "how was this found?". |
 | 10 | 🧑 | **Your part:** you see each claim with its quote, its direction, its conditions, its own/cited badge and its label. You can dispute any of them, and your dispute is stored next to it. **On conflicts you decide** whether it is a real conflict or different situations. |
@@ -2184,7 +2237,7 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 |---|---|---|---|
 | **6-A** | What is one claim, and what do we store? | One assertion anchored to one sentence, in the small 10-field form above. Fields come from closed lists where possible | *waiting* |
 | **6-B** | How is "for or against" decided? | **By code, from the directions the AI already stored.** No AI call for it. An AI call only when you click "check this" | *waiting* |
-| **6-C** | How is a quote checked? | Code proves it is in the paper, after normalising. A failed quote drops the claim and is counted. Whether it *backs* the claim is shown as a weaker, separate judgement | *waiting* |
+| **6-C** | How is a quote checked? | Code normalises the text, then needs an **exact** match. **No fuzzy threshold.** A failed quote drops the claim and is counted. Whether it *backs* the claim is shown as a weaker, separate judgement | *waiting* |
 | **6-D** | How are the same claims merged? | Subject, object and direction must all agree. Embeddings only propose. **Opposites never merge** | *waiting* |
 | **6-E** | Real conflict or different situations? | Conditions are compared first. If they differ, it is shown as "studied different situations", and **you** decide | *waiting* |
 | **6-F** | How are the five labels reached? | The printed rule above: direction first, then CERQual's rate-down, with the reason always shown. Papers are counted, never passages | *waiting* |
@@ -2197,7 +2250,7 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 4. **Stage 7 inherits a warning:** a claim's label must not be recomputed per passage. Counting passages instead of papers would make a single talkative paper look like agreement.
 
 **How sure we are**
-- **Fairly sure:** code can prove a quote is in a paper · a plain string search is not enough · citation markers find cited claims but nothing finds own claims · likeness can never separate a claim from its opposite · counting by statistical significance is not allowed · most apparent disagreement is a difference of scope · an AI call for every claim–paper pair does not fit a free plan.
+- **Fairly sure:** code can prove a quote is in a paper · a plain string search is not enough, and a **fuzzy** one is worse · citation markers find cited claims but nothing finds own claims · likeness can never separate a claim from its opposite · counting by statistical significance is not allowed · most apparent disagreement is a difference of scope · an AI call for every claim–paper pair does not fit a free plan · **anchoring the question is what makes the judgement reliable** (κ 0.88 and 0.94 anchored, against 0.30 to 0.63 and 0.37 unanchored) · we will miss roughly half of the real contradictions.
 - **Less sure:** the 70% majority, and our 2 and 4 paper starting points. 70% comes from one public health paper; the 2 and 4 are **ours**, with no paper behind them · that word rules never flip a side (30 pairs) · that 37% of passages carry a claim (9 papers).
 - **Not known:** how well an AI fills the **conditions** field on our topics. Every paper we read says it is the weakest field, and we have not tested it, because that needs a key · whether a person would label for/against as I did · how long a real call takes and whether a free plan's token limit fits a whole paper · whether 9 papers behave like 170.
 
@@ -2207,14 +2260,16 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 - **Nothing in the Findings section is my own reading reported as a result.** Every number there is the paper's own.
 
 **What we could not read**
-- **CERQual paper 6 (relevance)** and the ACM paper **[Using Large Language Models for Hypotheses and Claims Extraction](https://doi.org/10.1145/3701716.3717752) (2025)**: the sites are not allowed from this room. See the list below.
-- **[The Detection of Contradictory Claims in Biomedical Abstracts](https://openalex.org/W2574669284) (2016)** — a full thesis, and the main source for 6.6. Blocked. **[Automatic identification of potentially contradictory claims](https://doi.org/10.1109/bibm.2015.7359808) (2015)** is behind a paywall with no open copy.
-- **Cochrane Handbook chapter 12**, the book that actually sets the vote counting rules. Blocked. What we have comes from two papers that quote it, which is second hand.
-- **No GitHub repository could be read this time.** `github.com` is not allowed from this room, so `allenai/scifact`, `RSCE` and `effdir` were read only through their papers.
+- **Cochrane Handbook chapter 12**, the book that actually sets the vote counting rules. You allowed `training.cochrane.org`, but it sends readers on to `www.cochrane.org`, which is still not allowed. **What we have about Cochrane's rules is second hand**, from the two papers that quote it. If you allow `www.cochrane.org` we can read the chapter itself.
+- **CERQual paper 6 (relevance)**: the one part of the CERQual series we could not open. We have the other five.
+- **[Automatic identification of potentially contradictory claims](https://doi.org/10.1109/bibm.2015.7359808) (2015)**: behind an IEEE paywall, no open copy. It is by the same author as the 2016 thesis, which we did read in full.
+- **[Using Large Language Models for Hypotheses and Claims Extraction](https://doi.org/10.1145/3701716.3717752) (2025)**: you allowed `dl.acm.org`, but we ran out of this session before reading it.
+- **The `effdir` repository** (the effect direction plot template) returned nothing for either branch name, so only its paper was read.
+- **Read after you allowed the sites:** the 2016 contradiction thesis in full, and the `allenai/scifact` and `RSCE` repositories (their README, data schema and settings file, not their full source).
 - **SciClops (2021)** and **MuSciClaims (2025)**: downloaded, skimmed, not read closely. They are about checking news against papers, which is not our job.
 - **Papers marked ✅** here: we read the method, the results and the limits, not every page.
 
-**Code licences:** rank-bm25 (Apache-2.0) · pymupdf (AGPL-3, already noted in Stage 4) · the `effdir` plot template (licence not checked, repository not reachable) · SciClaim, SciCite, SciFact and SciFact-Open are datasets, and their terms were not checked because we did not download them.
+**Code licences:** rank-bm25 and rapidfuzz (Apache-2.0 / MIT) · pymupdf (AGPL-3, already noted in Stage 4) · [RSCE](https://github.com/Laaksh1205/RSCE) (MIT, as recorded in Stage 0) · [allenai/scifact](https://github.com/allenai/scifact) (Apache-2.0) · the `effdir` template: not checked, the repository returned nothing · SciClaim, SciCite, SciFact and SciFact-Open are datasets, and their terms were not checked because we did not download them.
 
 ---
 
@@ -2238,3 +2293,4 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 | 2026-12-22 | Stage 5 written: findings, our own small tests, and suggested choices 5-A to 5-E. Waiting for your yes. |
 | 2026-12-22 | Stage 5 confirmed by you: 5-A to 5-E. |
 | 2026-12-22 | Stage 6 written: findings from the papers, six small code-only tests, and suggested choices 6-A to 6-G. Waiting for your yes. |
+| 2026-12-22 | Stage 6 extended after you allowed five sites: the 2016 contradiction thesis read in full, and the `allenai/scifact` and `RSCE` repositories read first-hand. Added Test 1b, which shows RSCE's fuzzy quote check passes every fake we made. Still waiting for your yes. |
