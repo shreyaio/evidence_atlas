@@ -11,7 +11,7 @@
 | Stage | Status | Confirmed by you |
 |---|---|---|
 | [0 Whole frameworks](#stage-0-whole-frameworks-close-to-ours) | Finished: findings and our base framework | **Yes, 2026-12-22.** [What you confirmed](#what-you-confirmed) |
-| 1 Keywords | Not started | - |
+| [1 Keywords](#stage-1-from-your-question-to-good-keywords) | Findings ready, with a suggestion | **Not yet.** [What waits for you](#what-waits-for-you) |
 | 2 Getting the papers | Not started | - |
 | 3 Ranking and how many to show | Not started | - |
 | 4 Reading and splitting | Not started | - |
@@ -253,9 +253,173 @@ From thematic synthesis:
 
 ---
 
+## Stage 1: From your question to good keywords
+
+**Questions:** [1.1 to 1.11](RESEARCH.md#stage-1-from-your-question-to-good-keywords) · **Last updated:** 2026-12-22
+
+**Final decision: none yet.** Everything below is a finding or a suggestion. It waits for your yes.
+
+### The short answer
+
+**The AI should suggest words. Code should build the search. You should approve the words.** No method we read is good enough alone.
+
+**Five things we learned:**
+
+1. **Similar words help the most.** In our test, adding them found 1.4 to 8 times as many good papers as one word for each idea.
+2. **Use two ideas in a search, not three or more.** Every extra idea joined with AND loses good papers.
+3. **An AI should not write the finished search.** In one study, 1,771 of 11,200 searches written by AI had wrong brackets, and results changed between runs.
+4. **"Not" does not work in a search by meaning.** Asking for "not about schools" gave *more* papers about schools.
+5. **Keywords alone are not enough.** Our best normal search still missed 30% to 77% of the good papers. Stage 2 must add another way to find papers, such as following references.
+
+### Our suggested rules
+
+*This is step 1 of the 13 steps, in detail. Nothing here is final.*
+
+| # | Who | What happens | Example |
+|---|---|---|---|
+| 1 | 🤖 once, saved | Split the question into two ideas: the **topic**, and **what you want to know about it**. Keep "who" and "where" separately, for ranking. If there is only one idea, use one. | *Does remote work affect productivity?* → remote work + productivity |
+| 2 | 🤖 same call | Suggest about 5 to 8 similar words for each idea. Your own words are always kept, and marked as yours. | remote work: telework, telecommuting, work from home |
+| 3 | 🔢 | Check every word in OpenAlex: how many papers, in which fields, and is it zero? Warn about words that are too wide or have two meanings. | "grounded" is mostly engineering. "grounded theory" is not. |
+| 4 | 🧑 | You see the words with their counts. You add, remove and approve. | |
+| 5 | 🔢 | Code builds three searches: **one main search**, **one extra search for "against" and "no effect"**, and **one search by meaning** that uses your plain question. | (remote work OR telework ...) AND (productivity OR performance ...) |
+| 6 | 🔢 | Code checks each search: brackets, length, zero results, unfinished counts. It saves the exact search and the date. | |
+| 7 | 🧑 then 🔢 | **Optional second round.** You mark 3 to 10 good papers. Code suggests new words from them. You approve them. | |
+| 8 | 🔢 after the search | Things you do not want are **not** put in the search. Those papers are moved to a list, "Left out because...", and you can bring them back. | |
+
+**AI calls:** 1 for each question. The same question gives back the saved answer.
+
+### Our own small test
+
+**This is a real run, on OpenAlex, on 2026-12-22.** We took 4 topics and 8 published reviews, two for each topic. The papers those reviews cite are our "good papers". Then we counted how many each search found in titles and abstracts.
+
+*Each cell: good papers found (all papers returned).*
+
+| Search | Remote work and productivity (83 good papers) | Gamification and motivation (161) | Advice from algorithms and trust (137) | Social media and well-being (111) |
+|---|---|---|---|---|
+| The whole question typed in | 0% (206) | 2% (320) | 0% (40) | 1% (1,331) |
+| Two ideas, one word each | 13% (2,670) | 30% (16,748) | 3% (56,416) | 22% (16,194) |
+| **Two ideas, with similar words** | **70%** (12,646) | **43%** (39,330) | **23%** (135,249) | **52%** (47,213) |
+| Three ideas, with similar words | 59% (9,791) | 39% (27,962) | 18% (52,932) | 35% (26,347) |
+| Only the topic, with similar words | 81% (47,610) | 53% (88,973) | 50% (6.8 million) | 72% (901,120) |
+
+**What else we tested:**
+
+- **Many small searches or one big one?** Little difference when we looked at the same number of papers. Pairs found 55, 29, 31 and 48 good papers. One big search found 51, 40, 29 and 49. **One big search is simpler.**
+- **OpenAlex's own order is not good enough.** The first 200 results of the big search held only 18, 6, 14 and 6 good papers. We need our own ranking (Stage 3).
+- **Leaving words out with NOT lost good papers in all 4 topics:** 58 → 49, 69 → 64, 32 → 28, 58 → 56.
+- **"Not" in the search by meaning made it worse.** Papers about the unwanted subject went from 1 to 16 of 50, and from 16 to 38 of 50. Only these two topics finished, because OpenAlex limits this search for free users.
+- **Learning new words from 10 good papers** helped in 2 of 4 topics (26 → 36 and 53 → 62). In one topic it only added noise. In one it found no useful words. It also suggested junk such as "john wiley". **So a person must choose.**
+
+**Limits of this test:** only 4 topics and one run. An AI (me) wrote the words, before looking at the good papers. Reviews also cite background papers, so 100% is not possible. A good paper that the reviews did not cite counts as a miss.
+
+### Answers to the eleven questions
+
+**1.1 How to break down a question?**
+- **Works:** simple blocks, one for each idea. More blocks give fewer papers.
+- **Weak:** PICO (patients, treatment, comparison, outcome) is made for medicine. A review found only 3 studies that tested it, and could not say it is better. SPIDER missed 5 of 18 good papers in one test. STAR is new and shows only examples, not a test.
+- **We suggest:** simple blocks, at most two in the search.
+
+**1.2 When does splitting into smaller questions help?**
+- **Works:** for *ranking* the papers. There it raised the score by 3.9 to 7.6 points. It can also help when one answer needs several steps.
+- **Fails:** for the *first search*. There it lowered the score by 1.6 to 4.3 points, and small questions can drift away from yours.
+- **We suggest:** keep the question whole. Split it only if it really holds two questions, and show you the split.
+
+**1.3 What is a good keyword, and which method picks them?**
+- **A good keyword** finds good papers, does not bring too many others, and has one meaning. This is our own description.
+- **No method wins everywhere.** In a test on 9 sets of texts, simple word counting (TF-IDF) was hard to beat. KeyBERT was weak with its normal settings: it scored 0 on three sets in one study. The authors of that study were testing their own method against it.
+- These methods take words *from a text*. One question is too short for them. They can only help on papers already found.
+- **None of these studies tested if the words make a good search.**
+- **We suggest:** none of them for the question. For the second round, start with simple counting of phrases.
+
+**1.4 Words that appear together, or the AI's guess?**
+- **Neither wins alone.** In a study with medical searches, words from known good papers were better when nobody edited them. Words from people's ideas were better after a person removed the bad ones. Neither beat the original search made by experts.
+- litsearchr, the tool in your list, finds phrases that appear together. But **a person still has to group them by hand**.
+- **We suggest:** both. First the AI's words, then words from good papers, and you choose.
+
+**1.5 How to pair the words?**
+- **Works:** OR between similar words, AND between ideas. This answers ASK-04: **two ideas, not three**.
+- **Fails:** letting an AI write the whole search. One group reported few wrong papers, but many good ones missed. A second group could not repeat the results. Newer models do better, and good example papers help a lot: searches from several of them together found 74% of the good papers, close to the 72% of experts, but with many wrong papers too.
+- **We suggest:** the AI gives only lists of words. Code adds the brackets, AND and OR.
+
+**1.6 When do similar words help, and when do they harm?**
+- **Help:** in a search by words. See our test.
+- **Harm:** in a good search by meaning. There they often add noise. AI words also fail when the AI does not know the topic, or the question has two meanings.
+- **We suggest:** similar words only in the search by words. The search by meaning gets your plain question. This is our answer to RISK-42, and we keep testing with and without.
+
+**1.7 Can the first papers teach us better words?**
+- **Yes, sometimes.** One study won on 34 of 54 questions, but lost on 15. Another was best with only 3 papers. With more, it drifted.
+- **The danger:** if the first papers are wrong, the new words are wrong too.
+- **We suggest:** one round only, from papers *you* marked, never from the top results alone.
+- **For Stage 2:** following references did better than new words. In three software reviews the search found 43% to 80% of the papers, and one round of following references brought it to 90% to 100%.
+
+**1.8 Words with two meanings?**
+- **Works:** look at what is really in the collection, instead of asking the AI to guess. One study gained 23% this way.
+- **We tried a free check:** the share of papers by field. "Agent" is mostly medicine (31%). "Conversational agent" is mostly computer science (47%).
+- **We suggest:** if the fields do not fit, show you the meanings with example titles, and suggest a longer phrase.
+
+**1.9 How to find papers for and against?**
+- A neutral question can still give one-sided results. In one study even "against" questions often gave papers in favour.
+- **Papers with no effect hide.** In one medical topic, only 12 of 28 papers named the outcome in the title, abstract or keywords. The effect looked bigger when the others were missed (1.10 instead of 1.03).
+- **Good-news words or bad-news words alone always found fewer papers** than the neutral search in our test.
+- **We suggest:** keep "increase" and "harm" out of the main search. Use one extra search with words such as "no effect", "no significant difference" and "decrease". Tell you if few opposing papers were found. *We have not tested how well this extra search works.*
+
+**1.10 How to join your question, scope and own keywords? What weight for each?**
+- Joining several versions of a search helps. Most of the gain came from the first 5 to 10 versions, but that was a test on web pages.
+- **We found no study about the weights.** So we do not suggest numbers.
+- **We suggest:** your question and keywords make the blocks. Your scope helps the ranking, and does not cut papers from the search. Start with equal weights and test them in Stage 3. If your question and your keywords do not fit together, the app asks you.
+
+**1.11 How to say what you do not want?**
+- **Fails:** "not" in a search by meaning. Almost all such models were near guessing in one study. In another, most scored *below* guessing.
+- **Risky:** NOT in a search by words. A good paper can mention the unwanted word once.
+- **Better:** let a checking model read the papers one by one, after the search. The best scored 65% to 77%, where guessing gives 25%. That is still not safe enough to delete papers.
+- **We suggest:** rule 8 above. Nothing disappears without you seeing it.
+
+### Where the findings disagree with our plan
+
+1. **Step 1 of the 13 steps says to give each part "words to leave out".** We should still ask for them, but use them *after* the search. The 13 steps do not change.
+2. **Step 2 says one extra search for papers that disagree.** The findings support this, but it is not enough alone. Stage 3 should also check that opposing papers are not ranked too low.
+
+### How sure we are
+
+- **Fairly sure:** similar words help a search by words · extra ideas lose papers · code must build the search · "not" fails in a search by meaning · a person must approve the words.
+- **Less sure:** how many similar words are best · the second round · which "against" words work. Most studies are about medicine or web search, not our field.
+- **Not known:** the best weights · how well the extra "against" search works for information systems.
+- **Still to prove:** all of this again with your own topic, when we have a proper test set.
+
+### What we could not read
+
+- **The litsearchr paper (2019):** the site blocks automated readers. I read its code and guide instead.
+- **The SPIDER paper (2012):** I only know it from the study that tested it.
+- **UMP comparison of keyword methods (2021):** only the summary. **Kim and Kan (2009):** only skimmed.
+- **AtomRAG (2026):** not read.
+- **A survey about asking the user to clarify a question:** not read. It matters for 1.8.
+- The code of litsearchr and KeyBERT was read, not run.
+
+### What waits for you
+
+| # | Choice | We suggest |
+|---|---|---|
+| **1-A** | The 8 rules are how a question becomes searches | **Yes** |
+| **1-B** | Things you do not want: remove them strictly, or move them to a list you can see? (ASK-01) | **Move them to a list.** Strict only if you ask for it. |
+| **1-C** | If your question and your keywords do not fit together, who wins? (ASK-06) | **The app asks you.** |
+
+### Sources
+
+*Read: the method, results and limits, not every page or appendix.*
+
+- **Breaking down the question:** [PICO review](https://doi.org/10.5195/jmla.2018.345) · [PICO and SPIDER compared](https://doi.org/10.1186/s12913-014-0579-0) · [STAR](https://doi.org/10.21203/rs.3.rs-6475550/v1) (not checked by reviewers yet) · [When to split a question](https://arxiv.org/abs/2606.08577) · [PruneRAG](https://arxiv.org/abs/2601.11024)
+- **Keywords:** [Keyword methods on 9 sets](https://arxiv.org/abs/2003.04628) · [RaKUn 2.0](https://arxiv.org/abs/2208.07262)
+- **Building the search:** [Word counts or ideas](https://doi.org/10.1007/s10791-020-09381-1) · [ChatGPT for searches](https://arxiv.org/abs/2302.03495) · [Trying to repeat it](https://arxiv.org/abs/2411.14914) · [Testing it again](https://arxiv.org/abs/2505.07155) · [AutoBool](https://arxiv.org/abs/2602.00005) · [Step-by-step prompts](https://arxiv.org/abs/2602.00011) · [How OpenAlex search works](https://help.openalex.org/api/searching)
+- **Similar words and learning:** [When expansion fails](https://arxiv.org/abs/2309.08541) · [Unknown and unclear questions](https://arxiv.org/abs/2505.12694) · [MILL](https://arxiv.org/abs/2310.19056) · [ANCE-PRF](https://arxiv.org/abs/2108.13454) · [ColBERT-PRF](https://arxiv.org/abs/2106.11251) · [Database search and references](https://arxiv.org/abs/2307.02612) · [The three software reviews](https://arxiv.org/abs/2004.09741) · [Joining versions](https://arxiv.org/abs/1811.06147)
+- **Meanings, sides and "not":** [VERDICT](https://arxiv.org/abs/2502.10352) · [One-sided search results](https://doi.org/10.1007/978-3-031-28244-7_18) · [Outcomes missing from abstracts](https://doi.org/10.1186/s13643-019-1082-9) · [ExcluIR](https://arxiv.org/abs/2404.17288) · [NevIR repeated](https://arxiv.org/abs/2502.13506)
+- **Code:** [litsearchr](https://github.com/elizagrames/litsearchr) (GPL-3: we may use the idea, but copying the code brings duties) · [KeyBERT](https://github.com/MaartenGr/KeyBERT) (MIT)
+
+---
+
 ## Change history
 
 | Date | Change |
 |---|---|
 | 2026-12-22 | File created. Stage 0 written, with a first draft of our framework. |
 | 2026-12-22 | Stage 0 confirmed by you. Step 5 now uses findings and theory, not findings alone. |
+| 2026-12-22 | Stage 1 written: findings, our own small test and suggested rules. Waits for your yes. |
