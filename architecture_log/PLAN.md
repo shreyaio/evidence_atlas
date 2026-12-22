@@ -8,14 +8,14 @@ This is the working list. It says what we confirm, in which order, and what "con
 
 ## Next session starts here
 
-You did not accept the three suggested frameworks (OPEN-13 to OPEN-15). New direction:
+RESEARCH.md now holds only research questions, in the order the app works, each with a tested search (DEC-050).
 
-1. **Find papers that built something close to Evidence Atlas**, and study their whole method, not separate pieces (DEC-048). Start with the closest matches from [P00](RESEARCH.md#findings-p00-similar-work), then search for more.
-2. **For each one, write down** every step from question to result, and whether it uses embeddings, another method, or an AI model call. Also how they tested it, and what failed.
-3. **Look closely at retrieval:** which embeddings, and which strategies. We cannot use a model call for everything (DEC-049).
-4. **Then suggest one complete method for us**, and wait for your yes.
+1. **Start with [Stage 0](RESEARCH.md#stage-0-whole-frameworks-close-to-ours)** (DEC-048). Read the whole methods in its table in full, not only the summaries.
+2. **For each one, write down** every step from question to result, and whether it uses embeddings, another calculation, or an AI model call (DEC-049). Also how it was tested, and what failed.
+3. **Make one comparison table, then a first draft of our own framework**, and wait for your yes.
+4. **Then fill the gaps** with the questions of Stages 1 to 12.
 
-Still needed from you: Google's daily limit (ASK-52).
+Still needed from you: Google's daily limit (ASK-52), and what happens to papers you leave out (ASK-54).
 
 ---
 
@@ -44,7 +44,7 @@ The app screens come after both are proven in the terminal (DEC-031).
 6. **Keep some questions locked away.** We tune on one set and use the locked set only in P19.
 7. **You mark the answer before you see the app's answer.** Otherwise the app's answer influences yours.
 8. **Each step has an end:** at most 3 to 5 candidates in a test, and one round. A second round is allowed only when the first gives no clear answer (DEC-044). If two are nearly equal, the simpler one wins.
-9. **Research before testing** (DEC-043). We first study a step widely, then choose which options to test. The topics are in [RESEARCH.md](RESEARCH.md). Whole systems close to ours come first, then the single steps (DEC-048).
+9. **Research before testing** (DEC-043). We first study a step widely, then choose which options to test. The questions are in [RESEARCH.md](RESEARCH.md), in the order the app works and not step by step (DEC-050). Whole systems close to ours come first (DEC-048).
 10. **An AI model call only where it is needed** (DEC-049). Retrieval uses embeddings and retrieval strategies.
 
 **Why measure at every step, and not only at the end?** Mistakes add up. If five steps in a row are each right 90% of the time, the final result can be right only about 59% of the time, and a single final score would not show which step to fix.
@@ -53,12 +53,12 @@ The app screens come after both are proven in the terminal (DEC-031).
 
 ## 3. The board
 
-Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are the approved research steps in [RESEARCH.md](RESEARCH.md#findings-foundation).
+Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are the approved research steps in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation).
 
 | Done | Step | What we confirm | Section | Research | Result |
 |---|---|---|---|---|---|
 | | **Stage 1: agree and check the ground** | | | | |
-| [x] | P00 | Papers and GitHub projects with similar frameworks and retrieval frameworks | S00, S05 | - | [Findings](RESEARCH.md#findings-p00-similar-work), DEC-039 |
+| [x] | P00 | Papers and GitHub projects with similar frameworks and retrieval frameworks | S00, S05 | - | [Findings](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p00-similar-work), DEC-039 |
 | [x] | P01 | Main objective, first field, size of Version 1 | S01 | - | DEC-036, DEC-040 to DEC-043 |
 | [ ] | P02 | Reality check: papers, full texts, free AI limits | S02, S10 | - | - |
 | [ ] | P03 | Answer key and scoring rules | S22 | R1 | - |
@@ -104,18 +104,18 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Closes:** OPEN-01, OPEN-02 · ASK-45, ASK-49
 
 **P02. Reality check**
-- **Research first:** limits of the free AI services and data sources, open papers in our field, publisher rules. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** limits of the free AI services and data sources, open papers in our field, publisher rules. [Questions](RESEARCH.md#stage-2-getting-the-papers-from-openalex-and-doaj)
 - **Find out:** for about 50 papers in our field, how many give full text and how many only a summary. How many AI calls each free service really allows per day. How many calls one project needs with everything asked for since the first estimate of 45.
 - **Added:** count full texts and summaries separately. *(DEC-039)*
 - **Why so early:** if most papers offer only a summary, or the free calls run out, the design must change. This is cheap to learn now and expensive later.
 - **Done when:** we have real counts, and a yes or no on whether the plan still fits
-- **Research:** written, see [P02 research](RESEARCH.md#findings-p02-reality-check). It fits, with conditions.
+- **Research:** written, see [P02 research](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p02-reality-check). It fits, with conditions.
 - **Confirmed:** no decision models, because every judgement needs an explanation (DEC-046). Open papers may be used in full, shown only as short quotes (DEC-047).
 - **Still missing:** Google's real daily limit (ASK-52)
 - **Closes:** ASK-50, ASK-52, ASK-53 · RISK-33, RISK-43 to RISK-45
 
 **P03. Answer key and scoring rules**
-- **Research first:** how experts mark evidence and themes, how many questions we need, which review papers and public tests to use. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** how experts mark evidence and themes, how many questions we need, which review papers and public tests to use. [Questions](RESEARCH.md#stage-12-proving-that-it-works)
 - **Build:** our own questions, with the right papers, passages, claims and themes marked by a person. Some questions are locked away until P19.
 - **To save your time:** use published review papers as a start. Their reference list shows the right papers, and their headings show themes chosen by experts. We still check these by hand.
 - **Added:** write the questions in your own words, before looking at the passages. Also mark the direction of each claim (such as increases or decreases), who was studied, and the type of study. *(DEC-039)*
@@ -124,7 +124,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Closes:** Q-022, Q-084, Q-085 · ASK-28, ASK-44, ASK-47, ASK-48 · RISK-01, RISK-30, RISK-31, RISK-32, RISK-36, RISK-37, RISK-38, RISK-40
 
 **P04. Simple version of the whole chain**
-- **Research first:** the plainest respected choice for each step. Also the AI protocol topics P12.1 to P12.5 and P12.10, then a simple first protocol for each AI job *(DEC-044)*. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** the plainest respected choice for each step. Also the AI protocol questions 11.1 to 11.5 and 11.8, then a simple first protocol for each AI job *(DEC-044)*. [Questions](RESEARCH.md#stage-0-whole-frameworks-close-to-ours)
 - **Build:** the plainest choice at every step. You type a question in the terminal and get themes and evidence back.
 - **Added:** run RSCE, the closest open project, on one of its own biomedical topics as an extra comparison. It needs a free Gemini key. *(DEC-039)*
 - **Why:** it gives the first real scores, and shows which step is weakest
@@ -136,47 +136,48 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 ### Stage 2: find the right evidence
 
 **P05. Finding papers**
-- **Research first:** **choosing the best keywords, expanding them, pairing them**, building the search, fair keywords for both sides, following citations. [Topics](RESEARCH.md#2-keywords-and-finding-papers-p05)
+- **Research first:** **choosing the best keywords, expanding them, pairing them**, building the search, fair keywords for both sides, following citations. Questions: [Stage 1](RESEARCH.md#stage-1-from-your-question-to-good-keywords), [Stage 2](RESEARCH.md#stage-2-getting-the-papers-from-openalex-and-doaj), [Stage 3](RESEARCH.md#stage-3-ranking-the-papers-and-deciding-which-ones-to-show)
 - **Compare:** word search, meaning search, and both, in OpenAlex and DOAJ. With and without scope and keywords.
+- **Added:** the number of papers shown is calculated for each search, within limits, and is not one fixed number (DEC-052). The search also looks for papers that disagree (DEC-053).
 - **Measure:** how many of the right papers were found (recall), and how many found papers were right (precision)
-- **Closes:** Q-001 to Q-009 (the form on screen comes later) · ASK-01, ASK-02, ASK-04 to ASK-11 · RISK-04, RISK-42
+- **Closes:** Q-001 to Q-009 (the form on screen comes later) · Q-104 to Q-107 · ASK-01, ASK-02, ASK-04 to ASK-11, ASK-54 · RISK-04, RISK-42
 
 **P06. Reading papers**
-- **Research first:** two columns, tables, sections, page numbers, hidden text. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** two columns, tables, sections, page numbers, hidden text. [Questions](RESEARCH.md#stage-4-reading-the-papers-and-splitting-them-up)
 - **Compare:** OpenAlex's ready-parsed text, GROBID, and PyMuPDF as the simple option
 - **Measure:** share of text recovered, sections found correctly, page numbers correct
 - **Closes:** Q-057 · ASK-36 · RISK-23
 
 **P07. Splitting into passages (chunking), and rebuilding the context (reconstruction)**
-- **Research first:** ways to split, overlap, adding title and section, small passages for searching and larger ones for reading. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** ways to split, overlap, adding title and section, small passages for searching and larger ones for reading. [Questions](RESEARCH.md#stage-4-reading-the-papers-and-splitting-them-up)
 - **Compare:** fixed size, whole sentences, grouped paragraphs, and by section. Then: return only the passage, or also the text around it.
 - **Added:** try passages of about 200 and 350 words, cut at sentence and section ends, with and without the paper title and section name. *(DEC-039)*
 - **Measure:** how often the marked evidence is found, with everything else unchanged
 - **Closes:** S04 "passage size and splitting method"
 
 **P08. Search by meaning and by words**
-- **Research first:** small models without a GPU, word search settings, ways to merge, searching passages or claims. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** small models without a GPU, word search settings, ways to merge, searching passages or claims. [Questions](RESEARCH.md#stage-5-finding-the-right-passages-shared-by-the-map-and-the-details-section)
 - **Compare:** small sentence-transformer models that run without a GPU, such as all-MiniLM, bge-small and e5-small, plus newer ones available at that time. Then word search alone, meaning search alone, and both merged.
 - **Added:** always show word search alone as a comparison. Beside the usual merging, try handing the best 10 of each search to the second ranking. *(DEC-039)*
 - **Measure:** recall in the first 20 results, speed and memory
 - **Closes:** S05 "which model to use" and "merging the two"
 
 **P09. Second ranking: the correct order**
-- **Research first:** ranking models, how many passages to re-rank, avoiding many passages from one paper. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** ranking models, how many passages to re-rank, avoiding many passages from one paper. [Questions](RESEARCH.md#stage-5-finding-the-right-passages-shared-by-the-map-and-the-details-section)
 - **Compare:** no second ranking, and two or three small ranking models
 - **Added:** try re-ranking about 16, 20 and 50 passages, and report the seconds per question. *(DEC-039)*
 - **Measure:** is the best evidence at the top (nDCG in the first 10), and is the extra time worth it
 - **Closes:** S05 "a second, more careful ranking"
 
 **P10. Finding opposing evidence**
-- **Research first:** how papers express disagreement, with and without "not", and why search models confuse opposites. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** how papers express disagreement, with and without "not", and why search models confuse opposites. [Questions](RESEARCH.md#stage-5-finding-the-right-passages-shared-by-the-map-and-the-details-section)
 - **Compare:** a normal search, a search for the opposite of the claim, and both
 - **Added:** a further option: fetch many passages, then filter and check them sentence by sentence. Searching for the opposite is now the doubtful option, because it did very badly in the one direct test we found. *(DEC-039)*
 - **Measure:** how many of the marked opposing passages were found
 - **Closes:** S05 "two separate searches"
 
 **P11. The checker**
-- **Research first:** checkers for scientific text, sentence or passage, checking numbers and directions. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** checkers for scientific text, sentence or passage, checking numbers and directions. [Questions](RESEARCH.md#stage-6-claims-evidence-and-disagreement)
 - **Compare:** small checking models (NLI) that run without a GPU, and an AI model doing the same job
 - **Measure:** precision, recall and F1, separately for "supports", "goes against" and "neither"
 - **Rule:** the final verdict must come with an explanation (DEC-046). A small checker gives none, so it can only be a first filter.
@@ -187,60 +188,62 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 ### Stage 3: make sense of it
 
 **P12. AI models and their written protocols**
-- **Research first:** **what a good protocol contains, examples, wording and order**, answer forms, same answer each time, layers of instructions, hidden orders, honesty, versions. [Topics](RESEARCH.md#3-ai-protocols-and-instructions-p12)
+- **Research first:** **what a good protocol contains, examples, wording and order**, answer forms, same answer each time, layers of instructions, hidden orders, honesty, versions. [Questions](RESEARCH.md#stage-11-rules-and-instructions-for-the-ai)
 - **Write:** a protocol for each AI task: rules, do's, don'ts and example scenarios
 - **Compare:** several free AI models on the same tasks, with the same protocol
 - **Measure:** correct answers, answers in the right form, and calls used
 - **Closes:** Q-040, Q-048 · RISK-09
 
 **P13. Finding the claims**
-- **Research first:** what counts as one claim, own finding or quoted, conditions and direction, merging the same claim. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** what counts as one claim, own finding or quoted, conditions and direction, merging the same claim. [Questions](RESEARCH.md#stage-6-claims-evidence-and-disagreement)
 - **Compare:** one AI call per group of passages, and one per paper
 - **Added:** reject any claim whose quote is not word for word in the paper. Store direction, people studied and method as separate fields. *(DEC-039)*
 - **Measure:** claims found, claims missed, claims invented, and conditions kept, such as "only in small teams"
 - **Closes:** S06
 
 **P14. The five labels**
-- **Research first:** how other fields rate evidence, weak studies, real conflict or different situations. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** how other fields rate evidence, weak studies, real conflict or different situations. [Questions](RESEARCH.md#stage-6-claims-evidence-and-disagreement)
 - **Write:** exact rules for each label, counting papers and not passages
 - **Added:** when papers differ, also record why: other people, other method, other conditions, or a real conflict. *(DEC-039)*
 - **Measure:** agreement with your labels, shown for each label separately
 - **Closes:** S07 "exact rules for the five labels"
 
 **P15. Main themes**
-- **Research first:** how researchers find themes by hand, grouping methods, how many themes, names people understand. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** how researchers find themes by hand, grouping methods, how many themes, names people understand. [Questions](RESEARCH.md#stage-7-the-main-themes)
 - **Compare:** the old grouping method (BERTopic), a simpler grouping method, and an AI model that proposes themes from the claims
 - **Added:** use TaxoBench or CS-TaxoBench as a public test beside our own marked themes. *(DEC-039)*
 - **Measure:** themes found, missed and extra, compared with the marked ones. Run it several times to see if the themes stay the same.
-- **Closes:** Q-020, Q-021, Q-023 to Q-026 · ASK-17, ASK-18, ASK-24 · RISK-02, RISK-03
+- **Added:** finding themes must be as repeatable as possible, and mostly done by calculation (DEC-051). Themes where papers disagree must be found too (Q-109).
+- **Closes:** Q-020, Q-021, Q-023 to Q-026, Q-108 to Q-110 · ASK-17, ASK-18, ASK-24 · RISK-02, RISK-03
 
 **P16. Relationships between themes**
-- **Research first:** useful types of links, cause or only connection, when to say "no link". [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** useful types of links, cause or only connection, when to say "no link". [Questions](RESEARCH.md#stage-8-relationships-between-themes)
 - **Test:** pairs that are linked **and** pairs that are not. "No link" must be a possible answer.
 - **Measure:** invented links and missed links, always counted separately. Similar projects often leave out the missed ones. *(DEC-039)*
-- **Closes:** Q-019, Q-029 to Q-032 · ASK-25 · RISK-05, RISK-06, RISK-07
+- **Added:** an AI model may judge the links, but the same input should give the same answer (DEC-051).
+- **Closes:** Q-019, Q-029 to Q-032, Q-111 · ASK-25 · RISK-05, RISK-06, RISK-07
 
 ### Stage 4: put it together and lock it
 
 **P17. One shared base, or two lanes?**
-- **Research first:** for which questions a graph helps, and its cost. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** for which questions a graph helps, and its cost. [Questions](RESEARCH.md#stage-10-the-details-section-and-how-it-stays-in-line-with-the-map)
 - **Compare:** the same questions with and without the graph
 - **Expected, but not proven:** one shared base, with the map and the details tab as two arms
-- **Closes:** Q-041, Q-042 · RISK-16
+- **Closes:** Q-041, Q-042, Q-112 · RISK-16
 
 **P18. Written answers, and "I don't know"**
-- **Research first:** one source per sentence, fair answers, knowing when to refuse. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** one source per sentence, fair answers, knowing when to refuse. [Questions](RESEARCH.md#stage-10-the-details-section-and-how-it-stays-in-line-with-the-map)
 - **Measure:** sentences backed by their quote, both sides shown, and how often it correctly refuses when the papers hold no answer
 - **Closes:** Q-043 (its content, not its look) · S12, S14
 
 **P19. Final exam**
-- **Research first:** attack tests, and reporting scores fairly. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** attack tests, and reporting scores fairly. [Questions](RESEARCH.md#stage-12-proving-that-it-works)
 - **Run:** the full chain on the locked questions, once. Add papers with hidden orders, and instructions that try to hide evidence.
 - **Done when:** the scores and the failures are written down, good or bad
 - **Closes:** S13, S22
 
 **P20. Framework, storage and the final architecture document**
-- **Research first:** pausing for approval, restarting, storage, cost and privacy. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** pausing for approval, restarting, storage, cost and privacy. Not in RESEARCH.md yet, because it comes last.
 - **Settle:** Pydantic AI or LangGraph, Neo4j or Postgres, sign-in or single user
 - **Why last:** these do not change whether the right evidence is found. Plain scripts are enough until here.
 - **Done when:** all confirmed choices in this plan fit together and you approve them. Then the screens begin. Whether they also get a separate `ARCHITECTURE.md` is your choice at that point (DEC-045).
@@ -296,3 +299,4 @@ Not started until P20 is done. Everything stays logged, so nothing gets lost.
 | 2026-12-22 | OPEN-10 accepted (DEC-044): AI protocols are studied before P04. P02 started with its research. |
 | 2026-12-22 | P02 research written: real counts of open papers, free AI limits and publisher rules. |
 | 2026-12-22 | All research moved into RESEARCH.md. Confirmed choices are written in this plan (DEC-045). |
+| 2026-12-22 | RESEARCH.md now holds research questions with searches (DEC-050). Added to P05, P15 and P16: adaptive number of papers, papers that disagree, repeatable themes and links (DEC-051 to DEC-053). |

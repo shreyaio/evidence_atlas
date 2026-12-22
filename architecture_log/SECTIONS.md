@@ -10,7 +10,7 @@ S25 and S26 were added after your second batch of questions. They have the highe
 
 | Section | Name | Group | Status |
 |---|---|---|---|
-| S00 | [Foundation](RESEARCH.md#findings-foundation) | Start | In discussion |
+| S00 | [Foundation](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation) | Start | In discussion |
 | S01 | Product scope | Start | In discussion |
 | S02 | Paper sources and connections | A | In discussion |
 | S03 | Understanding the question and choosing papers | A | Collecting questions |
@@ -63,7 +63,7 @@ This picture is a first sketch. Whether maps and details share one base is still
 ## Start
 
 ### S00: Foundation
-The base for everything else: the framework, the tools and the new repository. Details are in [RESEARCH.md](RESEARCH.md#findings-foundation).
+The base for everything else: the framework, the tools and the new repository. Details are in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation).
 
 **To settle:**
 - Whether the old framework is good enough *(Q-070, answered: no)*
@@ -109,7 +109,7 @@ Turns a typed question into a clear scope and an approved list of papers.
 
 **To settle:**
 - Rewriting one question into several good searches
-- Choosing, expanding and pairing the best keywords *(Q-094, topics in [RESEARCH.md](RESEARCH.md))*
+- Choosing, expanding and pairing the best keywords *(Q-094, questions in [RESEARCH.md](RESEARCH.md#stage-1-from-your-question-to-good-keywords))*
 - The scope form (required) and the researcher's own keywords (optional) *(Q-001, Q-002)*
 - Combining the query, scope and keywords in one search, and how much each counts *(Q-003 to Q-005)*
 - Checking that scope, keywords and filters were followed *(Q-006)*
@@ -118,8 +118,9 @@ Turns a typed question into a clear scope and an approved list of papers.
 - Ranking papers, with 4 to 5 lines and a link for each *(Q-016, Q-017)*
 - The approval checklist, and adding or removing papers later *(Q-015)*
 - Showing the keywords and pairs that were used *(Q-018)*
-- How many papers per project
-- How to avoid collecting papers from only one side
+- How many papers to show: calculated for each search, within limits *(Q-104, Q-106)*
+- How to avoid collecting papers from only one side, and find papers that disagree *(Q-105)*
+- What happens to papers the researcher leaves out *(Q-107, ASK-54)*
 
 **Connects to:** S02, S10
 
@@ -190,7 +191,8 @@ Finds the main themes across the approved papers and shows the evidence for each
 - Whether a theme is a short name or a sentence *(Q-024)*
 - What goes inside a theme, always with citations and evidence *(Q-025, Q-026)*
 - What to do with papers or claims that fit no theme *(Q-030)*
-- Small but important themes, and getting the same themes each time
+- Small but important themes, and getting the same themes each time *(Q-108, Q-110)*
+- Themes where the papers disagree *(Q-109)*
 - Whether the researcher approves the themes first
 
 **Connects to:** S06, S07, S08, S15, S22
@@ -201,7 +203,7 @@ Stores claims, papers, quotes and the links between them. Every map is drawn fro
 **To settle:**
 - What the points and links are, and what each one stores
 - The ready-made relationship types and their exact meanings
-- How links between themes are found and checked *(Q-029)*
+- How links between themes are found and checked, and what the AI gets to judge them *(Q-029, Q-111)*
 - What happens when there is no link: themes stay separate *(Q-030, Q-031)*
 - Keeping evidence, the researcher's thinking and the view separate
 - Useful graph questions: what depends on this, where are the conflicts
@@ -402,7 +404,7 @@ The server, the order of steps, and long jobs.
 
 **To settle:**
 - The overall picture: how all the parts talk to each other
-- One shared base with two arms, or separate lanes for maps and details *(Q-041)*
+- One shared base with two arms, or separate lanes for maps and details *(Q-041, Q-112)*
 - Pydantic AI, LangGraph or something simpler, and whether we need "agents" at all *(Q-047)*
 - Map building as a background job, with live progress
 - Pausing for approval, and resuming after a crash

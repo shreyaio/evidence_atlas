@@ -111,6 +111,17 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-099 | Requirement | Start the real research on the main frameworks | S00 (also S05, S07, S25) | Discussing | - |
 | Q-100 | Requirement | Study whole systems close to ours, not separate pieces | S00 | Answered | DEC-048 |
 | Q-101 | Requirement | Not a model call for everything: use embeddings and retrieval strategies | S05 (also S10) | Answered | DEC-049 |
+| Q-102 | Requirement | Research questions with a search each | S00 | Answered | DEC-050 |
+| Q-103 | Requirement | Existing frameworks first, and the whole flow | S00 | Discussing | DEC-048, DEC-050 |
+| Q-104 | Requirement | Adaptive number of papers | S03 | New | DEC-052 |
+| Q-105 | Requirement | Papers that contradict | S03 (also S05) | New | DEC-053 |
+| Q-106 | Question | Ranking papers and pass criteria | S03 | New | - |
+| Q-107 | Requirement | The researcher picks, the rest is discarded | S03 (also S16) | New | DEC-009 |
+| Q-108 | Requirement | Themes by a repeatable process | S25 | New | DEC-051 |
+| Q-109 | Requirement | Themes where papers disagree | S25 (also S07) | New | - |
+| Q-110 | Question | How main themes are made | S25 | New | - |
+| Q-111 | Question | What the AI gets to judge a relationship | S08 (also S11) | New | DEC-051 |
+| Q-112 | Question | Does the AI write the details from the map, or from passages? | S20 (also S05, S12) | New | - |
 
 ---
 
@@ -305,7 +316,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "What is the framework that we're using for it to identify the main themes?"
 - **What I understood:** Which method or framework finds the main themes.
 - **Status:** Discussing
-- **Answer:** Suggested, not decided: label every claim, then let an AI group the labels into themes, the way HICode works. It is tested against three other ways, BERTopic included. See [P15](RESEARCH.md#findings-p15-themes). This suggestion was not accepted (OPEN-15). We first study whole systems (DEC-048).
+- **Answer:** Suggested, not decided: label every claim, then let an AI group the labels into themes, the way HICode works. It is tested against three other ways, BERTopic included. See [P15](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p15-themes). This suggestion was not accepted (OPEN-15). We first study whole systems (DEC-048).
 - **Decision:** -
 
 #### Q-021: Protocol for finding themes
@@ -314,7 +325,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "Then what will be the protocol for it to identify the main Main themes."
 - **What I understood:** The exact rules and steps the app must follow when it picks themes.
 - **Status:** Discussing
-- **Answer:** A first five-step version is suggested in [P15](RESEARCH.md#findings-p15-themes). You approve every theme. This suggestion was not accepted (OPEN-15). We first study whole systems (DEC-048).
+- **Answer:** A first five-step version is suggested in [P15](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p15-themes). You approve every theme. This suggestion was not accepted (OPEN-15). We first study whole systems (DEC-048).
 - **Decision:** -
 
 #### Q-022: Validating the themes
@@ -507,7 +518,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "are we having different architecture lanes for mind maps and the detail section, or are we going to have a base architecture and then two arms"
 - **What I understood:** Whether maps and details are two separate systems, or two arms of one shared base.
 - **Status:** New
-- **Answer:** not yet. First evidence is in [RESEARCH.md](RESEARCH.md#findings-foundation): graph search and normal search are good at different things. To be tested in R7.
+- **Answer:** not yet. First evidence is in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation): graph search and normal search are good at different things. To be tested in R7.
 - **Decision:** -
 
 #### Q-042: RAG for mind maps
@@ -563,7 +574,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "I think Pydantic AI is good"
 - **What I understood:** You prefer Pydantic AI over LangGraph, because it is better at checking that answers fit a fixed structure (schema validation).
 - **Status:** New
-- **Answer:** not yet. A first comparison is in [RESEARCH.md](RESEARCH.md#findings-foundation). To be tested in R8.
+- **Answer:** not yet. A first comparison is in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation). To be tested in R8.
 - **Decision:** -
 
 ---
@@ -788,7 +799,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "if the current framework actually good for, you know, going forward"
 - **What I understood:** Whether the old project's framework can carry Evidence Atlas.
 - **Status:** Answered
-- **Answer:** No. Its ideas are good, but it was built to group passages, not to find evidence for a question. The four biggest gaps are in [RESEARCH.md](RESEARCH.md#findings-foundation).
+- **Answer:** No. Its ideas are good, but it was built to group passages, not to find evidence for a question. The four biggest gaps are in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation).
 - **Decision:** -
 
 #### Q-071: Better frameworks, and how they differ
@@ -797,7 +808,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "do we need to research some more better frameworks for retrieval quality, and how does it differ from our framework"
 - **What I understood:** Which better approaches exist for finding evidence, and how they compare with ours.
 - **Status:** Discussing
-- **Answer:** Yes, better approaches exist. A step-by-step comparison is in [RESEARCH.md](RESEARCH.md#findings-foundation). It is a first look. The final choice comes from our own tests.
+- **Answer:** Yes, better approaches exist. A step-by-step comparison is in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation). It is a first look. The final choice comes from our own tests.
 - **Decision:** DEC-028
 
 #### Q-072: New repository or this one
@@ -806,7 +817,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "is it a good idea that I should continue working in this repository, or should I create a new repository with an entirely new project so that it is better that it does not mix"
 - **What I understood:** Whether to build Evidence Atlas here or start clean.
 - **Status:** Answered
-- **Answer:** Start a new one, and keep this one as an archive. Reasons are in [RESEARCH.md](RESEARCH.md#findings-foundation).
+- **Answer:** Start a new one, and keep this one as an archive. Reasons are in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation).
 - **Decision:** DEC-027
 
 #### Q-073: Go through all the plans
@@ -824,7 +835,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "I think we need to do research on architecture behind retrieval quality"
 - **What I understood:** Do proper research on how good retrieval systems are built before we fix our design.
 - **Status:** Discussing
-- **Answer:** The plan has eight steps, and building the test comes first. See [RESEARCH.md](RESEARCH.md#findings-foundation). You approved it on 2026-12-22. The research itself has not started.
+- **Answer:** The plan has eight steps, and building the test comes first. See [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation). You approved it on 2026-12-22. The research itself has not started.
 - **Decision:** DEC-028, DEC-030
 
 #### Q-075: What we can reuse
@@ -842,7 +853,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "how do you think I should proceed here?"
 - **What I understood:** What the next steps are, and in which order.
 - **Status:** Answered
-- **Answer:** Five steps, in [RESEARCH.md](RESEARCH.md#findings-foundation).
+- **Answer:** Five steps, in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation).
 - **Decision:** -
 
 #### Q-077: Update the files for the move
@@ -981,7 +992,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "i need you to also research for paper having very similiar frameworks and retrieval frameworks as well in start"
 - **What I understood:** Before the other steps, find papers that built something very similar to Evidence Atlas, and papers on retrieval frameworks, and learn from them.
 - **Status:** Answered
-- **Answer:** Added to the plan as step P00. Findings are in [RESEARCH.md](RESEARCH.md#findings-p00-similar-work): every part of the idea exists somewhere, but we did not find one project that does all of it with a score for each step. The suggested plan additions are accepted.
+- **Answer:** Added to the plan as step P00. Findings are in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p00-similar-work): every part of the idea exists somewhere, but we did not find one project that does all of it with a score for each step. The suggested plan additions are accepted.
 - **Decision:** DEC-037, DEC-039
 
 #### Q-092: Search GitHub projects too
@@ -990,7 +1001,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "also search for github repos"
 - **What I understood:** In P00, look for open projects on GitHub as well as papers.
 - **Status:** Answered
-- **Answer:** Done as part of P00. The closest one is RSCE. See [RESEARCH.md](RESEARCH.md#findings-p00-similar-work).
+- **Answer:** Done as part of P00. The closest one is RSCE. See [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p00-similar-work).
 - **Decision:** DEC-038, DEC-039
 
 #### Q-093: Does the project idea stay the same?
@@ -1053,7 +1064,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "can we start answering some real research qs, directing the main frameworks"
 - **What I understood:** Research the questions that decide the main frameworks now, before the smaller steps.
 - **Status:** Discussing
-- **Answer:** First round done for finding the evidence (P08, P09), checking it (P11) and themes (P15). Findings are in [RESEARCH.md](RESEARCH.md#findings-p08-search-in-papers). The suggestions (OPEN-13 to OPEN-15) were **not accepted**. The research continues in another way, see Q-100 and Q-101.
+- **Answer:** First round done for finding the evidence (P08, P09), checking it (P11) and themes (P15). Findings are in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p08-search-in-papers). The suggestions (OPEN-13 to OPEN-15) were **not accepted**. The research continues in another way, see Q-100 and Q-101.
 - **Decision:** -
 
 #### Q-100: Study whole systems close to ours, not separate pieces
@@ -1073,6 +1084,107 @@ You asked for these in their own section, because everything else is built on th
 - **Status:** Answered
 - **Answer:** Yes. For each system we study, we note which steps use embeddings or other methods, and which use a model call.
 - **Decision:** DEC-049
+
+## Batch 7: research questions along the whole flow (2026-12-22)
+
+#### Q-102: Research questions with a search each
+- **Type:** Requirement
+- **Section:** S00
+- **In your words:** "delete the content of research.md and update that md with research qs and basically with ecah research qs i wnat you to write down query that can be run to get reserach papers"
+- **What I understood:** Replace RESEARCH.md with research questions. Each one gets a search or keywords. Open questions from the log that shape the base are included, and Claude adds its own.
+- **Status:** Answered
+- **Answer:** Done: 109 questions in 13 stages. Every search was run in OpenAlex.
+- **Decision:** DEC-050
+
+#### Q-103: Existing frameworks first, and the whole flow
+- **Type:** Requirement
+- **Section:** S00
+- **In your words:** "reserach md has layed out several steps , doing it step by step will be fragmenting"
+- **What I understood:** First study frameworks close to ours, such as computer-assisted grounded theory, and use their methods to form our base. Follow the whole flow, not single plan steps.
+- **Status:** Discussing
+- **Answer:** The questions follow the flow. [Stage 0](RESEARCH.md#stage-0-whole-frameworks-close-to-ours) lists 12 whole methods to compare. They still have to be read in full.
+- **Decision:** DEC-048, DEC-050
+
+#### Q-104: Adaptive number of papers
+- **Type:** Requirement
+- **Section:** S03
+- **In your words:** "like not a fixed thereshold, just adaptively calculating the threshold by seeing the saturation point, but like meaning ful threshold limts"
+- **What I understood:** The number of papers shown depends on where new papers stop adding much, with a sensible lowest and highest limit.
+- **Status:** New
+- **Answer:** not yet. Questions 3.4 to 3.6.
+- **Decision:** DEC-052
+
+#### Q-105: Papers that contradict
+- **Type:** Requirement
+- **Section:** S03 (also S05)
+- **In your words:** "the query and keywords not jsut to find relevant but like contracdictory support as well"
+- **What I understood:** The search must also bring in papers that go against the main view.
+- **Status:** New
+- **Answer:** not yet. Questions 1.9, 3.8 and 5.4.
+- **Decision:** DEC-053
+
+#### Q-106: Ranking papers and pass criteria
+- **Type:** Question
+- **Section:** S03
+- **In your words:** "ranking simliarity, defining pass criteria of which papers get selected"
+- **What I understood:** How abstracts are compared with the question, how papers are ranked, and what a paper needs to pass.
+- **Status:** New
+- **Answer:** not yet. Questions 3.1 to 3.3.
+- **Decision:** -
+
+#### Q-107: The researcher picks, the rest is discarded
+- **Type:** Requirement
+- **Section:** S03 (also S16)
+- **In your words:** "user will select which he wants the most the rest will be discarded"
+- **What I understood:** Only the papers the researcher picks go into the map.
+- **Status:** New
+- **Answer:** Already agreed in DEC-009. New is what "discarded" means exactly, see ASK-54.
+- **Decision:** DEC-009
+
+#### Q-108: Themes by a repeatable process
+- **Type:** Requirement
+- **Section:** S25
+- **In your words:** "this should be a detreministic process most of this should be"
+- **What I understood:** The same papers should give the same themes, so most of the work is calculation and not AI.
+- **Status:** New
+- **Answer:** not yet. Question 7.11.
+- **Decision:** DEC-051
+
+#### Q-109: Themes where papers disagree
+- **Type:** Requirement
+- **Section:** S25 (also S07)
+- **In your words:** "find themes which are contradictory as well"
+- **What I understood:** The app also finds themes in which the papers contradict each other.
+- **Status:** New
+- **Answer:** not yet. Question 7.10.
+- **Decision:** -
+
+#### Q-110: How main themes are made
+- **Type:** Question
+- **Section:** S25
+- **In your words:** "are main these created by clusterig small themes or how are they created, how o we do clustering - HDBscan?, gausaian? how do we get the other small themes"
+- **What I understood:** Whether small themes are joined into main ones, which clustering method fits, and how small themes are found.
+- **Status:** New
+- **Answer:** not yet. Questions 7.2, 7.3 and 7.12.
+- **Decision:** -
+
+#### Q-111: What the AI gets to judge a relationship
+- **Type:** Question
+- **Section:** S08 (also S11)
+- **In your words:** "do we give the llm the label and the defination and the main themes and its keywords and also give eg scenarios for training?"
+- **What I understood:** What goes into the instruction, how the answers become accurate and repeatable, and how we check them.
+- **Status:** New
+- **Answer:** not yet. Questions 8.4, 8.5 and 8.9. The examples guide the AI inside the instruction. They do not train the model.
+- **Decision:** DEC-051
+
+#### Q-112: Does the AI write the details from the map, or from passages?
+- **Type:** Question
+- **Section:** S20 (also S05, S12)
+- **In your words:** "would the mind map be given to llm and asked to produce details in the required format"
+- **What I understood:** Whether the details come from the finished map, from RAG, or from both, without the two saying different things. Continues Q-041 and Q-042.
+- **Status:** New
+- **Answer:** not yet. Questions 10.1 to 10.3.
+- **Decision:** -
 
 ---
 
@@ -1135,6 +1247,7 @@ Logged only. No need to answer now. The ones marked "Yes" shape the rest, so the
 | ASK-51 | Product name | MIT Media Lab has a similar tool called "Atlas of Human-AI Interaction". Do you want to keep the name "Evidence Atlas"? | Q-091 | No | Waiting |
 | ASK-52 | Google's free limit | Google shows your daily limit only after you sign in, at aistudio.google.com/rate-limit. What does it say for Flash and Flash-Lite, in requests per day? Never paste a key here. | Q-095 | Yes | Waiting |
 | ASK-53 | Users in Europe | Will the app be open to people in the EU's wider economic area, Switzerland or the UK? For them, Google allows only its paid plan. | Q-095 | No | Waiting |
+| ASK-54 | Papers you leave out | Is a paper you did not pick forgotten, or kept on a "left out" list that is not used for the map? If it is forgotten, the app cannot tell you that the opposing side was removed. | Q-107 | Yes | Waiting |
 
 ---
 
@@ -1184,7 +1297,7 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-38 | One score can look good and still mislead | Accuracy is high when most answers are "no link". F1 does not show whether themes were missed or invented. | Q-085 |
 | RISK-39 | Similar tools already exist | A map with quotes is no longer special by itself. What must set us apart is disagreement that is really found, and scores anyone can check. **Handled:** the plan now has extra tests for this in P10, P11 and P16 (DEC-039). | Q-091 |
 | RISK-40 | Test questions that copy the paper's words | They make word search look better than it is. Questions must be written in our own words, before looking at the passages. | Q-091 |
-| RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. **Handled:** the licence of each project is listed in [RESEARCH.md](RESEARCH.md#findings-p00-similar-work). Check it again before reusing anything. | Q-092 |
+| RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. **Handled:** the licence of each project is listed in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-p00-similar-work). Check it again before reusing anything. | Q-092 |
 | RISK-42 | Keyword expansion can make the search worse | An AI model may add words that sound right but pull the search off the topic. It must be tested against a search without expansion. | Q-094 |
 | RISK-43 | Open papers are not a fair sample | Some publishers give much less full text than others, so the map may lean towards some publishers without anyone noticing. | Q-095 |
 | RISK-44 | Free AI services may use what we send | On Google's free plan, people may read it and Google may use it to improve its products. Unpublished PDFs must never go there without a clear warning. | Q-095 |
@@ -1270,3 +1383,10 @@ After the first research on the main frameworks, I asked: "Do you accept these t
 > ok no this is not gonna work, researching in fargmented segements, we need to find papers that have implemented close to this and see their methodology
 > we cant use model calls for everything, we need to showcase retrival by embedding and startegies as well
 > so we will take off in the next session now
+
+### Batch 7 (2026-12-22)
+
+> ok so go through this entire repo, understand the poject first, read the mds in order And the first step of building a framework that is ours is researching frameworks that have already existed. So you need to identify frameworks that are similar to us. Like you can look at computer-assisted grounded theory, or frameworks that are close to ours. like reserach papers that are useful to us, we have to look at their methodlogies, and form a base framework for ours, like i need you to do complete research in this part, like you can look at the descions, qs, sections.md and see all the questions, reserach qs, and also hav eto look at the evidnece atlas spec, look at the constraints , requiremnts get the project idea, look at reserach md plan, we are not following those step by step, reserach md has layed out several steps , doing it step by step will be fragmenting, so research on github repos, reserach papers, for each of the stages like from when the user enters the query - the query breaks down into keywords, how should it breakdown what is the best strategy, how should the keyword pairing be done, to get better papers and semantically similar papers, and how to get relevant papers from open alex and doaj, just by query and keywords how, will thatgo, now this is just searching, then finding the papers, ferching them getting their abstracts doing semantic similairity with their abstracts, ranking simliarity, defining pass criteria of which papers get selected, deciding on the threshold of papers to show to the user - like not a fixed thereshold, just adaptively calculating the threshold by seeing the saturation point, but like meaning ful threshold limts, also the query and keywords not jsut to find relevant but like contracdictory support as well, getting those papers, ranking them, showing them to the user, user will select which he wants the most the rest will be discarded, then the mind map, how to build the mind map - knowledeg graph basically how to identify the main themes from those papers, like on what criteria, find themes which are contradictory as well, like baiscally identifying main themes, and this should be a detreministic process most of this should be and so we have to leverage better retrieval strategies like chunking, keyword extractions, criterias for main themes wuth evidence backing them up - clustering , are main these created by clusterig small themes or how are they created, how o we do clustering - HDBscan?, gausaian? how do we get the other small themes,
+> once main themes are identifies what info will ecah theme hold like keywords of that theme, citations, and such, then for mind map what are the criteria for the labels, like how do we identify relationship between different edges, and accuract relations (evidnece backked) - this need to be done by llm (but we need to ensure determinsitc), so what are the protocols and prompt techniques, do we give the llm the label and the defination and the main themes and its keywords and also give eg scenarios for training? how do we get llm to get it accurate relations, and obviously validation techniques to evaluate if the idnetified main theme is correct and is it missing on other large parts from the selected pool of papers, then validating llms answers for the relation, and anything else left in mind map?
+> the the details section this is mostly RAG, yes also would the main architectures of details and mind map be different or how would it be, like would the mind map be given to llm and asked to produce details in the required format , protocols for that
+> or is there RAG involved in both, because if we do it seperately then there might be the problem of inconsistency between mind map and details, so these are all the reserach qs that i had, i think i wnat you to delete the content of research.md and update that md with research qs and basically with ecah research qs i wnat you to write down query that can be run to get reserach papers for that or write kewords, and also there are many other questions in questions.md , decsions.md and sections.md, some of them are not targeted towards base architecture, but you can go through them identify which ones are and then include them as well in this and you can fill out your research qs too

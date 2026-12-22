@@ -5,7 +5,7 @@ This folder records how we design Evidence Atlas: every question, every decision
 | File | What it holds |
 |---|---|
 | [PLAN.md](PLAN.md) | The steps in priority order, what is done, and how we score |
-| [RESEARCH.md](RESEARCH.md) | The only file for research: what we study, what we found for each step, and test results |
+| [RESEARCH.md](RESEARCH.md) | The only file for research: the research questions with a search for each, what we found, and test results |
 | [QUESTIONS.md](QUESTIONS.md) | Every question you ask, in your own words, with its status |
 | [DECISIONS.md](DECISIONS.md) | What we agreed, why, and what it replaced. Also the choices still waiting for you. |
 | [SECTIONS.md](SECTIONS.md) | The project divided into sections, and what each must settle |
@@ -14,7 +14,7 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 
 **No new files** (DEC-045). Update one of the files above. If a new one really seems needed, Claude asks you first.
 
-**New here? Read in this order:** the spec, then [PLAN.md](PLAN.md), then [the first findings](RESEARCH.md#findings-foundation), then [DECISIONS.md](DECISIONS.md).
+**New here? Read in this order:** the spec, then [PLAN.md](PLAN.md), then [the research questions](RESEARCH.md), then [DECISIONS.md](DECISIONS.md).
 
 ## Rules for keeping it up to date
 
@@ -30,7 +30,7 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 
 ### From a test to a confirmed part
 
-0. **Research the step first** (DEC-043). Write the findings at the bottom of [RESEARCH.md](RESEARCH.md), in the step's section, and update the marks there.
+0. **Research the step first** (DEC-043). Start from the questions of its stage in [RESEARCH.md](RESEARCH.md), and write the findings at the bottom of that file, with the number of each question they answer.
 1. **Plan the test.** In the step's section in `RESEARCH.md`, add "Test EXP-001" with the "Before running" part of the format below, including the pass mark.
 2. **Run it.** Fill in "After running", with failures too.
 3. **Propose.** Add a row under "Waiting for you" in `DECISIONS.md` (`OPEN-xx`), linking to the test.
@@ -62,10 +62,11 @@ Before ticking a step, check that every item on its "Closes" line is answered, o
 
 A new `Q`, `ASK` or `RISK` also gets a place in `PLAN.md`: on a step's "Closes" line, or in part 6.
 
-### Format of one step in RESEARCH.md
+### Format of one stage in RESEARCH.md
 
 ```
-## Findings: Pxx step name
+## Findings: Stage x name (steps Pxx)
+**Questions answered:** x.1, x.2
 **Status:** · **Last updated:**
 **Final decision:** none yet / what was decided (DEC-xxx), only after your yes
 ### The short answer
@@ -95,7 +96,7 @@ A new `Q`, `ASK` or `RISK` also gets a place in `PLAN.md`: on a step's "Closes" 
 
 ## Numbering
 
-`S05` section · `Q-001` your question · `DEC-001` decision · `OPEN-01` a choice waiting for you · `ASK-01` a question from me to you · `RISK-01` a problem to watch · `P01` step in the plan · `R1` research step in [RESEARCH.md](RESEARCH.md#findings-foundation) · `EXP-001` test · `B-44` mistake in the old project
+`S05` section · `Q-001` your question · `DEC-001` decision · `OPEN-01` a choice waiting for you · `ASK-01` a question from me to you · `RISK-01` a problem to watch · `P01` step in the plan · `R1` research step in [RESEARCH.md](https://github.com/shreyaio/evidence_atlas/blob/2189fd1bb4b9a6e6cb56396100d191ed38decf34/architecture_log/RESEARCH.md#findings-foundation) · `7.3` research question 3 of Stage 7 in [RESEARCH.md](RESEARCH.md) · `EXP-001` test · `B-44` mistake in the old project
 
 ## Moving to the new repository
 

@@ -1,6 +1,6 @@
 # Evidence Atlas: what it does for a researcher
 
-**Written:** 2026-12-22 · **Updated:** 2026-12-22, with every decision up to DEC-028
+**Written:** 2026-12-22 · **Updated:** 2026-12-22, with every decision up to DEC-053
 
 This is a plain-language description of the product. It says what you see, what you can do, and what you can change. It does not explain how to build it. For that, see [architecture_log](architecture_log/README.md).
 
@@ -64,7 +64,7 @@ Filters such as publication year and journal ranking are being considered, but a
 
 **Step 5. Watch it work.** A live view shows what is happening now and about how long is left. It updates in place, so it does not grow into a long list.
 
-**Step 6. Approve the papers.** You get a checklist. Each paper has 4 to 5 lines of information and a link to the paper itself. You also see which keywords and pairs were used. Remove what does not belong and add what is missing. **Nothing goes into the map until you say yes.**
+**Step 6. Approve the papers.** You get a checklist. Each paper has 4 to 5 lines of information and a link to the paper itself. You also see which keywords and pairs were used. Remove what does not belong and add what is missing. The number of papers is not fixed: the app stops where more papers would add little, within sensible limits. It also looks for papers that disagree. **Nothing goes into the map until you say yes.**
 
 **Step 7. The map builds.** The app finds the main themes, collects the evidence for each, and only then looks for relationships between them. This takes minutes, not seconds. You can watch, or leave and come back.
 
