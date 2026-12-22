@@ -23,7 +23,7 @@
 | [1](#stage-1-from-your-question-to-good-keywords) | Keywords | Finished | [**Yes, 2026-12-22**](#stage-1-decision) |
 | [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Finished | [**Yes, 2026-12-22**, with your changes](#stage-2-decision) |
 | [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Finished | [**Yes, 2026-12-22**, with your changes](#stage-3-decision) |
-| [4](#stage-4-reading-the-papers-and-splitting-them-up) | Reading and splitting | Written, tests stopped early by you | [Waiting for your yes](#stage-4-decision) |
+| [4](#stage-4-reading-the-papers-and-splitting-them-up) | Reading and splitting | Finished (tests stopped early by you) | [**Yes, 2026-12-22**](#stage-4-decision) |
 | 5 | Finding passages | Not started | - |
 | 6 | Claims, evidence, disagreement | Not started | - |
 | 7 | Main themes | Not started | - |
@@ -1523,16 +1523,16 @@
 
 ### Stage 4: Decision
 
-**Final decision: none yet.** These are suggestions, and they wait for your yes.
+**Final decision (confirmed by you, 2026-12-22):**
 
-| # | Choice | Our suggestion | Your answer |
+| # | Choice | Decision | Your answer |
 |---|---|---|---|
-| **4-A** | Which tool reads the PDFs? | Our own light rules on top of PyMuPDF, and easy to swap. **Please note its licence (AGPL):** if people use the app online, its code must be open to them. If you want to keep the code closed later, we rebuild the rules on pypdfium2, which has a free licence | |
-| **4-B** | What do we do with background text? | Keep everything. The rules only add a label, and never delete | |
-| **4-C** | How do we split? | Whole paragraphs inside one section, with a size from the paper | |
-| **4-D** | How does a passage get its context? | Save title, section, pages and neighbours next to it. BGE reads the passage alone | |
-| **4-E** | Papers without a full text? | Keep them with a clear badge. You can add your own PDF. Papers with nothing to read are never evidence | |
-| **4-F** | Figures and tables? | No AI for pictures. Use the caption and the text about it. Read a table only when an exact number is needed | |
+| **4-A** | Which tool reads the PDFs? | Our own light rules on top of PyMuPDF, and easy to swap. **Please note its licence (AGPL):** if people use the app online, its code must be open to them. If you want to keep the code closed later, we rebuild the rules on pypdfium2, which has a free licence | **Yes** |
+| **4-B** | What do we do with background text? | Keep everything. The rules only add a label, and never delete | **Yes** |
+| **4-C** | How do we split? | Whole paragraphs inside one section, with a size from the paper | **Yes** |
+| **4-D** | How does a passage get its context? | Save title, section, pages and neighbours next to it. BGE reads the passage alone | **Yes** |
+| **4-E** | Papers without a full text? | Keep them with a clear badge. You can add your own PDF. Papers with nothing to read are never evidence | **Yes** |
+| **4-F** | Figures and tables? | No AI for pictures. Use the caption and the text about it. Read a table only when an exact number is needed | **Yes** |
 
 **Your words (2026-12-22):**
 > "just use tools which will also support deployemnt in free tier"
@@ -1541,11 +1541,13 @@
 
 > "Okay, stop this here and just tell me from whatever you have done, what is the finding, and just log things. You don't have to run full blown experiments."
 
-**What this would change in our plan**
+> "Approve Stage 4"
+
+**What this changes in our plan**
 1. **GROBID and Docling are out**, because they do not fit free hosting.
 2. **Semantic Scholar, Europe PMC and Crossref are used only to fill gaps.** Finding papers stays with OpenAlex alone, as you confirmed in Stage 2.
 3. **Free hosting is slow for big projects.** Reading must run in the background and go on where it stopped.
-4. **ASK-36 (read pictures or only captions?) gets an answer** if you say yes to 4-F.
+4. **ASK-36 (read pictures or only captions?) is answered** by 4-F: captions and the text about them, no AI for pictures.
 
 **How sure we are**
 - **Fairly sure:** heavy tools do not fit free hosting · fixed cuts give passages that do not make sense alone · captions alone are not enough · limits are missing in abstracts · rules alone cannot throw text away safely.
@@ -1582,3 +1584,4 @@
 | 2026-12-22 | Stage 3 changed after your question: the adaptive stopping rule leads, the fixed numbers stay as a guide (3-B). Test 9 and a list of every fixed number added. The other choices wait for your yes. |
 | 2026-12-22 | Stage 3 confirmed by you: 3-A to 3-F, with your change to 3-B (the adaptive rule leads, the fixed numbers stay as a guide). |
 | 2026-12-22 | Stage 4 written: findings, our own tests (stopped early by you), and suggested choices 4-A to 4-F. Only tools for free hosting, and only BGE small. Waiting for your yes. |
+| 2026-12-22 | Stage 4 confirmed by you: 4-A to 4-F. |
