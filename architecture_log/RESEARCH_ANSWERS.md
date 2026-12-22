@@ -23,7 +23,7 @@
 | [1](#stage-1-from-your-question-to-good-keywords) | Keywords | Finished | [**Yes, 2026-12-22**](#stage-1-decision) |
 | [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Finished | [**Yes, 2026-12-22**, with your changes](#stage-2-decision) |
 | [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Finished | [**Yes, 2026-12-22**, with your changes](#stage-3-decision) |
-| 4 | Reading and splitting | Not started | - |
+| [4](#stage-4-reading-the-papers-and-splitting-them-up) | Reading and splitting | Written, tests stopped early by you | [Waiting for your yes](#stage-4-decision) |
 | 5 | Finding passages | Not started | - |
 | 6 | Claims, evidence, disagreement | Not started | - |
 | 7 | Main themes | Not started | - |
@@ -1272,6 +1272,300 @@
 
 ---
 
+## Stage 4: Reading the papers and splitting them up
+
+**Main topic:** reading. How do we get clean text out of a paper, know what is a finding and what is background, and cut it into passages that lead back to the right page?
+
+### Stage 4: Research questions
+
+*Full text and searches: [RESEARCH.md, Stage 4](RESEARCH.md#stage-4-reading-the-papers-and-splitting-them-up)*
+
+- **4.1** Which tool reads research PDFs best, including two columns and tables?
+- **4.2** How do we tell the Results from the Background, even when headings are unclear?
+- **4.3** Which way of splitting works best on academic text, and with which passage size?
+- **4.4** How do we give a passage its context back (title, section, the text around it)?
+- **4.5** What do we lose when only the abstract can be read?
+- **4.6** Is it worth reading figures and tables, or are the captions enough?
+
+### Stage 4: Findings from the papers
+
+**4.1 Reading PDFs**
+
+- **[Ten PDF tools compared](https://arxiv.org/abs/2410.09871) (2024) 🟨**
+  - **Did:** compared 10 tools on many kinds of documents.
+  - **Found:** PyMuPDF and pypdfium were best in general. All simple tools were weaker on research papers and patents. Nougat, an AI reader, was better there.
+  - **Weak point:** mostly PDFs made on a computer, not scans.
+- **[Ten tools on arXiv papers](https://arxiv.org/abs/2303.09957) (2023) 🟨**
+  - **Did:** compared 10 tools on 500,000 pages of research papers.
+  - **Found:** GROBID was best (paragraphs 0.90, sections 0.74, where 1 is perfect). PyMuPDF got 0.51 for paragraphs. Tables were hard for all: the best got 0.47.
+- **[Tables in PDFs](https://arxiv.org/abs/2511.16134) (2025) 🟨**
+  - **Did:** compared tools for tables on 86,000 pages.
+  - **Found:** Docling was strong (about 0.7 to 0.99), GROBID weak. Tables are still hard.
+
+**4.2 Findings or background**
+
+- **[A trained model for sentence types](https://doi.org/10.18653/v1/d19-1383) (2019) 🟨**
+  - **Did:** trained a model to say what each sentence in an abstract does (background, method, result).
+  - **Found:** 83 to 93 on three sets, where 100 is perfect. People agreed with each other in only 75% of the cases.
+  - **Weak point:** only abstracts, not full papers.
+- **[The same with a large AI](https://doi.org/10.18653/v1/2024.findings-emnlp.944) (2024) 🟨**
+  - **Did:** let a large AI give one sentence more than one label.
+  - **Weak point:** needs a large AI, and again only abstracts.
+
+**4.3 Splitting**
+
+- **[36 ways to split](https://arxiv.org/abs/2603.06976) (2026) 🟨**
+  - **Did:** compared 36 ways in 6 fields, with 5 models.
+  - **Found:** groups of whole paragraphs were best (0.459). A size that adapts came second (0.441). Cutting after a fixed number of letters was worst (under 0.244).
+  - **Weak point:** an AI was the judge.
+- **[Is splitting by meaning worth it?](https://arxiv.org/abs/2410.13070) (2024) 🟨**
+  - **Found:** no. The gain is too small for the extra work.
+- **[Passage size](https://arxiv.org/abs/2505.21700) (2025) 🟨**
+  - **Found:** short passages (64 to 128 tokens) are good for short facts, long ones (512 to 1,024) for answers that are spread out. *(A token is a piece of a word.)*
+  - **Weak point:** checked only by matching words.
+
+**4.4 Giving context back**
+
+- **[Reconstructing Context](https://arxiv.org/abs/2504.19754) (2025) 🟨**
+  - **Did:** compared context written by an AI with "late chunking" (the model reads a long text first, and splits after).
+  - **Found:** AI context helps, but needs about 20 GB on a graphics card. Late chunking was mixed, and much worse with one model (0.630 down to 0.503).
+- **[Late chunking](https://arxiv.org/abs/2409.04701) (2024) 🟨**
+  - **Weak point for us:** it needs a model that can read long texts. BGE small reads only 512 tokens.
+
+**4.5 Abstract or full text**
+
+- **[Do abstracts match the full report?](https://doi.org/10.1186/s12874-017-0459-5) (2017) 🟨**
+  - **Did:** put together 17 studies about this.
+  - **Found:** abstracts did not match the full report in 39% of the cases (middle value, from 4% to 78%). Serious differences: 19% (from 5% to 45%).
+  - **Weak point:** medicine.
+- **[Abstracts and full texts are different](https://doi.org/10.1186/1471-2105-11-492) (2010) 🟨**
+  - **Found:** full texts have longer sentences and many more brackets. Many tools that work on abstracts work much worse on full texts.
+  - **Weak point:** biology and medicine only.
+
+**4.6 Figures and tables**
+
+- **[CharXiv](https://arxiv.org/abs/2406.18521) (2024) 🟨**
+  - **Did:** asked AI models hard questions about charts from research papers.
+  - **Found:** the best AI was right in 47% of the cases, the best open one in 29%, people in 80%.
+- **[Contextualized table extraction](https://arxiv.org/abs/2302.01451) (2023) 🟨**
+  - **Did:** made a collection of 75,000 pages with 35,000 tables. Useful for a later test, no answer to our question.
+
+#### Our own tests (2026-12-22)
+
+- **Topics:** the two from Stage 3: "Do people trust advice from algorithms?" (hard) and "Does remote work affect productivity?" (easy).
+- **Judge:** an AI (me) made every judgement by hand below. **No person checked it.**
+- **Only tools that fit free hosting**, as you asked. We used Render's free plan as the measure: 512 MB of memory and a tenth of a processor. **BGE small is the only text model.**
+- **You stopped the tests before all were done.** What is missing is listed under the decision.
+
+**Test 1: how many papers can we read?** *(120 good papers for each topic)*
+
+| | Hard topic | Easy topic |
+|---|---|---|
+| OpenAlex says there is an open copy | 76 | 74 |
+| Has an abstract in OpenAlex | 87 | 107 |
+| **Has an abstract, after asking Semantic Scholar, Europe PMC and Crossref too** | **101** | **110** |
+| No open copy, only an abstract (OpenAlex alone) | 25 | 36 |
+| No open copy and no abstract (OpenAlex alone) | 19 | 10 |
+| The same, after asking the three others | 14 | 9 |
+
+- **Semantic Scholar helps most with missing abstracts:** it gave 12 of the 46 that were missing. All three together gave 17.
+- **They give almost no new full texts:** one possible copy for 90 papers without an open link.
+- **"Open" does not mean "we can download it".** We really got 16 PDFs on the hard topic and 2 on the easy one. Many sites refuse automated readers, and many others were blocked in this test room. In a random sample of 40 open papers, 3 downloaded, 12 were refused, and 25 were not tried. **So the real share is not known.**
+- **Europe PMC gives some papers as clean text with real headings**, so no PDF is needed. It said this for 12 of the 197 papers we asked about. It was slow: we opened 2, and some of the others gave no answer in time.
+
+**Test 2: which tool reads best?** *(22 PDFs: one and two columns, a thesis, old scans. Plus a book of 307 pages.)*
+
+| Tool | Reading order right (18 checks) | Words cut at the line end, per 10,000 | Memory | Time per paper |
+|---|---|---|---|---|
+| **Our own reader (rules on top of PyMuPDF)** | **18** | 0.2 | about 60 MB | 0.04 to 0.22 s |
+| PyMuPDF | 17 | 67 | 60 MB | 0.1 to 0.25 s |
+| pypdfium2 | 17 | 0 | 23 to 27 MB | 0.03 to 0.12 s |
+| pypdf | 17 | 104 | 39 to 73 MB | 0.11 to 0.89 s |
+| PyMuPDF4LLM | 16 | 0.5 | 341 to 426 MB | 2.4 to 10 s |
+| Poppler | 10 | 0.1 | 18 MB | 0.01 to 0.4 s |
+| pdfplumber | 3 | 90 (and it glues words together) | up to 239 MB | 1 to 3 s |
+
+- **Under free-hosting limits:** our reader needs 1.4 to 1.6 s and 67 MB for a paper. PyMuPDF4LLM needed 87 s and 382 MB for one paper of 8 pages.
+- **GROBID and Docling do not fit free hosting.** GROBID used 3.6 GB of memory after one paper. Docling was never run: the install alone is over 4 GB.
+- **Headings:** our reader found 325 of the 337 headings that publishers put in their own PDFs (96%), 323 of them on the right page.
+- **Weak point:** we made the rules while looking at these papers. On 12 papers it had not seen, the result looked good, but one had table cells as headings and its references were not separated. A thesis gave many false headings.
+- **References:** they are taken out of the text as blocks, but not cut into single references. OpenAlex already has reference lists.
+- **Text inside a figure sometimes ends up in a paragraph** ("80% 70% 60% ..."). This is not solved.
+- **Old scans:** with hidden text they can be read, but the headings are poor. A scan that is only a picture gives nothing with any of these tools.
+- **Tesseract (reads text from pictures) worked on 3 pages of such a scan:** about 2 s a page, 88 to 97 MB, readable text with small mistakes. Not tested under free-hosting limits.
+
+**Test 3: findings, theory or background, without an AI**
+
+- **Did:** I labelled 240 random sentences from 8 papers before any rule ran. Then the rules were fixed, and tried on 100 new sentences from 10 other papers. "Good" is a finding, the paper's own theory, or a limit.
+
+| Way | First 240: good ones kept · kept ones that are good | 100 new ones: good ones kept · kept ones that are good |
+|---|---|---|
+| Use all text | 100% · 46% | 100% · 47% |
+| Section heading only | 82% · 59% | 83% · 58% |
+| Wording only ("we found", "we argue") | 96% · 64% | 87% · 54% |
+| **Section + wording** | 89% · 76% | **74% · 65%** |
+| Very careful: throw away only when both say no | 100% · 54% | 98% · 51% |
+| BGE small, trained on 700 abstracts | 37% · 60% | not tried |
+
+- **On new papers, the best rules lose 1 of 4 good sentences.** The exact label was right in 73% of the first set, and 60% of the new set.
+- **The careful way is safe, but almost useless:** it takes away only 14% and 9% of the sentences.
+- **Unclear headings:** in the first set, the kept sentences were good in 84% of the cases with a clear heading, and 58% with an unclear one. In the new set there was no such drop (14 of 23 and 21 of 31).
+- **Theory papers were hardest.** They have few normal headings, and theory and background sound alike.
+
+**Test 4: ways to split** *(28 papers, 40 questions written in other words than the paper uses)*
+
+| Way | Makes sense alone (of 15, judged without knowing the way) | Right passage in the first 5 | In the first 10 | Ends in the middle of a sentence |
+|---|---|---|---|---|
+| Every 200 words, 40 words overlap | 0 | 18 of 40 | 25 of 40 | 90% |
+| One paragraph, cut at 200 words | 6 | 15 | 21 | 12% |
+| **Whole paragraphs, size from the paper** | **11** | **18** | **26** | **6%** |
+| By meaning (BGE small) | 12 | 13 | 21 | 4% |
+
+- **For finding a passage, the ways are close.** With 40 questions, these differences can be luck. **For reading a passage, whole paragraphs are clearly better than fixed cuts.**
+- **Size:** the middle passage has 100 words, the longest 350. Each paper sets its own size.
+- **Looking inside the right paper only**, the right passage was in the first 10 for 30 of 40.
+- **So search by meaning alone misses about 1 of 3 passages.** That is work for Stage 5.
+
+**Test 5: giving context back** *(same passages, same questions, BGE small)*
+
+| What BGE reads | First 5 | First 10 |
+|---|---|---|
+| **The passage alone** | 18 of 40 | **26 of 40** |
+| Title + passage | 19 | 19 |
+| Title + section + passage | 19 | 23 |
+| Title + section + sentence before + passage | 15 | 21 |
+| Single sentences, then show the paragraph | 19 | 22 |
+
+- **Adding context did not help to find passages, and may hurt.** All passages of one paper start to look alike.
+
+**Test 6: does each passage lead back to its page?** *(2,010 passages)*
+
+- **All have paper, section and page.** For 1,881 (94%) the first words were found on the kept page. 21 (1%) pointed to a wrong page. For 108 (5%) this simple check could not find the words.
+- **233 passages (12%) end on a later page.** So we must keep the first **and** the last page.
+
+**Test 7: abstract or full text** *(12 papers: I read the abstract, and parts of the results and discussion)*
+
+- **The main result was in the abstract in all 12.** "No effect" results were often there too.
+- **Limits were in none of the 12.** The words "limitation" and "threats" were never near the start, but are in all 12 full texts.
+- **In 4 of the 12, something important was only in the full text:**
+  - A link was weak (0.17), but the abstract only says "significant positive".
+  - Home working was worse in general, but the text names an exception at one company.
+  - The abstract says flexible work lowers performance. The text also says the effect is not significant.
+  - Most developers (85%) showed no difference. The abstract only says it varies.
+
+**Test 8: are captions enough?** *(23 figures and tables)*
+
+- **The caption alone told the result in 0 of 23.** It only says what the figure is about.
+- **The text of the paper told the main message in 21 of 23.**
+- **In about half (11), some exact numbers were only in the figure or table.**
+- **Tables:** PyMuPDF found all 6 tables on 4 pages, with the right cells. But it took up to 375 MB, which is close to the free limit.
+
+**Test 9: how long does a project take?** *(reading, splitting and BGE small. Without download time.)*
+
+| If all papers have a full text | 70 papers | 170 papers | 300 papers |
+|---|---|---|---|
+| This 4-core computer | about 2 min | about 4 min | about 7 min |
+| Free hosting (a rough guess) | about 1 hour | about 2 hours | about 4 hours |
+
+- **How we got this:** on this computer we ran 28 papers: 1.4 s each, with 80 passages on average. Under free-hosting limits we ran only 3 papers: 17, 16 and 47 s. The rest is multiplied. Free hosting could be half as long or one and a half times as long.
+- **Memory was fine:** 190 to 230 MB under free-hosting limits.
+- **We use a smaller file of the same BGE small.** It is about 3 times faster, and put the same passage first for 36 of 40 questions.
+
+### Stage 4: What we take from all of this
+
+**In short:** we read PDFs with our own small set of rules on top of a light tool. It fits free hosting, and heavy tools do not. We keep whole paragraphs together, and the paper sets the size. Every passage remembers its paper, section and pages. **We do not throw text away because a rule thinks it is background:** on new papers the rules lose 1 of 4 good sentences. They only add a label, and the AI decides later. Captions are never enough, but the text around a figure mostly is. A paper with only an abstract still helps, but its limits and exceptions are missing, so the app must say so.
+
+| Question | What we take | What we should experiment with |
+|---|---|---|
+| **4.1** | Our own light reader. Europe PMC's clean text first, when it exists. Tesseract for scans that are only pictures | More papers it has not seen, and Tesseract under free limits (Stage 12) |
+| **4.2** | Section + wording give a label: finding, theory, background, method, limit. A label never deletes anything | If the AI labels better while it reads the paper (Stage 6) |
+| **4.3** | Whole paragraphs inside one section. The size comes from the paper | Searching by words and by meaning together (Stage 5) |
+| **4.4** | BGE reads the passage alone. Title, section and the text around it are saved next to it, for you and for the AI | If the AI makes fewer mistakes with this context (Stage 6) |
+| **4.5** | Use the abstract when there is nothing else, with a clear badge. Never say "this paper has no limits" from an abstract | If abstract-only papers pull the themes in a wrong direction (Stage 7) |
+| **4.6** | The text that talks about a figure, plus its caption. No AI for pictures. Tables are read only when they are needed | Reading a table when a claim needs the exact number (Stage 6) |
+
+#### Our rules for reading and splitting
+
+*It starts with the papers you kept in Stage 3.*
+
+| # | Who | What happens |
+|---|---|---|
+| 1 | 🔢 | For each paper, look for a free and legal copy: Europe PMC's clean text, then the open links from OpenAlex. If a site refuses, we do not try to get around it. |
+| 2 | 🔢 | No abstract in OpenAlex: ask Semantic Scholar, Europe PMC and Crossref. |
+| 3 | 🔢 | Give every paper a badge: **full text**, **abstract only**, or **nothing to read**, with the reason. |
+| 4 | 🧑 | **Your part:** look at the list of papers without a full text. If you have a PDF, for example from your library, you can add it. You can also skip this. |
+| 5 | 🔢 | Read the PDF: order, headings, pages. Take out page headers and references. Captions are kept apart. |
+| 6 | 🔢 | A page without text is a scan: read it with Tesseract, and mark it "scan, may have mistakes". |
+| 7 | 🔢 | Put whole paragraphs together, never across two sections, and never cut a sentence. |
+| 8 | 🔢 | Save with each passage: paper, section, **first and last page**, its place in the paper, and its label. A click opens the source on that page. |
+| 9 | 🔢 | BGE small turns each passage into numbers. Save the result at once, so that work is not lost when the free server sleeps. |
+| 10 | 🔢 | Show what was skipped: "12 pages read, 3 tables not read". |
+
+**AI calls:** none.
+
+**What happens to papers we cannot read?** They stay in your project. With an abstract, they count as "abstract only". With nothing, they are shown in the list and never used as evidence.
+
+#### Every fixed number that is left
+
+| Number | What it does | Does it adapt to the paper? |
+|---|---|---|
+| Passage size | A passage is full at about the paper's own middle paragraph (three quarters of it is enough). The top is twice the middle one, or the paper's longest tenth | **Yes** |
+| 350 words | No passage is longer, because BGE small reads at most 512 tokens | No. It comes from the model |
+| 25 words | Shorter paragraphs do not count when we measure the middle one | No |
+| Body text size and font | Everything is compared with this: headings are bigger or different, footnotes are smaller | **Yes**, measured in each paper |
+| 5% bigger, 7% smaller | From when a line counts as a heading, or as small print | It compares with the paper's own size |
+| 14 words | The longest heading line | No |
+| 15% of the pages, at least 2 | A line that comes back this often at the edge is a page header | It follows the number of pages |
+| Top 12% and bottom 10% of a page | Where we look for page headers | It follows the page size |
+| 15% of the text on each side | From when a page counts as two columns | It follows the page |
+
+*There are a few more small distances inside the reader, for example how close two pieces of a heading must be. All of them go into one settings file.*
+
+### Stage 4: Decision
+
+**Final decision: none yet.** These are suggestions, and they wait for your yes.
+
+| # | Choice | Our suggestion | Your answer |
+|---|---|---|---|
+| **4-A** | Which tool reads the PDFs? | Our own light rules on top of PyMuPDF, and easy to swap. **Please note its licence (AGPL):** if people use the app online, its code must be open to them. If you want to keep the code closed later, we rebuild the rules on pypdfium2, which has a free licence | |
+| **4-B** | What do we do with background text? | Keep everything. The rules only add a label, and never delete | |
+| **4-C** | How do we split? | Whole paragraphs inside one section, with a size from the paper | |
+| **4-D** | How does a passage get its context? | Save title, section, pages and neighbours next to it. BGE reads the passage alone | |
+| **4-E** | Papers without a full text? | Keep them with a clear badge. You can add your own PDF. Papers with nothing to read are never evidence | |
+| **4-F** | Figures and tables? | No AI for pictures. Use the caption and the text about it. Read a table only when an exact number is needed | |
+
+**Your words (2026-12-22):**
+> "just use tools which will also support deployemnt in free tier"
+
+> "i think its gonna be BGE only"
+
+> "Okay, stop this here and just tell me from whatever you have done, what is the finding, and just log things. You don't have to run full blown experiments."
+
+**What this would change in our plan**
+1. **GROBID and Docling are out**, because they do not fit free hosting.
+2. **Semantic Scholar, Europe PMC and Crossref are used only to fill gaps.** Finding papers stays with OpenAlex alone, as you confirmed in Stage 2.
+3. **Free hosting is slow for big projects.** Reading must run in the background and go on where it stopped.
+4. **ASK-36 (read pictures or only captions?) gets an answer** if you say yes to 4-F.
+
+**How sure we are**
+- **Fairly sure:** heavy tools do not fit free hosting · fixed cuts give passages that do not make sense alone · captions alone are not enough · limits are missing in abstracts · rules alone cannot throw text away safely.
+- **Less sure:** how well our reader works on new papers · that context does not help BGE (40 questions) · the times on free hosting (3 papers).
+- **Not known:** how many open papers really download · Tesseract under free limits · books, theses and other languages in general · if a person would judge as I did.
+
+**What we did not finish, because you stopped the tests**
+- The download test for the random sample of 40 open papers. 25 were not tried.
+- A check by a person, and a bigger test of our reader on new papers.
+
+**What we could not read**
+- **[Beyond genes, proteins, and abstracts](https://doi.org/10.1016/j.jbi.2009.11.001) (2009)**, **[Text extraction benchmark](https://doi.org/10.1109/jcdl.2017.7991564) (2017)** and **[Chunking on academic texts](https://doi.org/10.1109/acit69831.2026.11700108) (2026):** not read.
+- **[Graph-aware late chunking](https://arxiv.org/abs/2603.22633) (2026):** downloaded, but not read.
+- **Sites that refused or were blocked:** PMC (asks if you are a person), ScienceDirect, SAGE, Oxford, parts of AIS, MDPI's file server, and many university sites.
+- **Papers marked 🟨:** I read the method and main results, not every page.
+
+**Code licences:** PyMuPDF and PyMuPDF4LLM (AGPL-3, or a paid licence) · pypdfium2 (BSD and Apache-2.0) · pypdf (BSD) · pdfplumber, onnxruntime and BGE small (MIT) · Tesseract and tokenizers (Apache-2.0) · Docling (MIT)
+
+---
+
 ## Change history
 
 | Date | Change |
@@ -1287,3 +1581,4 @@
 | 2026-12-22 | Stage 3 written: findings, our own tests on two topics, and suggested choices 3-A to 3-F. Waiting for your yes. |
 | 2026-12-22 | Stage 3 changed after your question: the adaptive stopping rule leads, the fixed numbers stay as a guide (3-B). Test 9 and a list of every fixed number added. The other choices wait for your yes. |
 | 2026-12-22 | Stage 3 confirmed by you: 3-A to 3-F, with your change to 3-B (the adaptive rule leads, the fixed numbers stay as a guide). |
+| 2026-12-22 | Stage 4 written: findings, our own tests (stopped early by you), and suggested choices 4-A to 4-F. Only tools for free hosting, and only BGE small. Waiting for your yes. |
