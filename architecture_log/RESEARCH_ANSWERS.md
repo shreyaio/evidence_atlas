@@ -21,7 +21,7 @@
 |---|---|---|---|
 | [0](#stage-0-whole-frameworks-close-to-ours) | Whole frameworks | Finished | [**Yes, 2026-12-22**](#stage-0-decision) |
 | [1](#stage-1-from-your-question-to-good-keywords) | Keywords | Finished | [**Yes, 2026-12-22**](#stage-1-decision) |
-| 2 | Getting the papers | Not started | - |
+| [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Findings ready | [**Waiting for your yes**](#stage-2-decision) |
 | 3 | Ranking and how many to show | Not started | - |
 | 4 | Reading and splitting | Not started | - |
 | 5 | Finding passages | Not started | - |
@@ -573,6 +573,326 @@
 
 ---
 
+## Stage 2: Getting the papers from OpenAlex and DOAJ
+
+**Main topic:** getting the papers. How do we search both sources, what do they miss, and how do we fill the gaps?
+
+### Stage 2: Research questions
+
+*Full text and searches: [RESEARCH.md, Stage 2](RESEARCH.md#stage-2-getting-the-papers-from-openalex-and-doaj)*
+
+- **2.1** How complete are OpenAlex and DOAJ compared with paid databases, and how often is the abstract missing?
+- **2.2** What finds more of the right papers: search by words, search by meaning, or both?
+- **2.3** How much does following citations add after a keyword search?
+- **2.4** How do we recognise the same paper when it comes from two sources?
+- **2.5** Does using mostly open papers make the map one-sided?
+- **2.6** Does a journal ranking (Q1, Q2) really say something about the quality of a paper?
+- **2.7** How do we find papers that were withdrawn?
+
+### Stage 2: Findings from the papers
+
+**2.1 How complete the sources are, and missing abstracts**
+
+- **[OpenAlex against Web of Science and Scopus](https://doi.org/10.1007/s11192-025-05293-3) (2025) ✅**
+  - **Did:** compared 16.8 million papers from 2015 to 2022 that are in all three.
+  - **Found:** the reference lists in OpenAlex are about as complete as in the two paid databases. It had fewer abstracts (87% at that time).
+  - **Weak point:** data from 2023, before many abstracts were removed. It did not check if each reference points to the right paper.
+- **[OpenAlex for one health review](https://doi.org/10.1002/cesm.70038) (2025) ✅**
+  - **Did:** took a finished review with 131 papers from 26 sources, and tried to find them again with OpenAlex only.
+  - **Found:** 128 of 131 (98%) are in OpenAlex. A keyword search found 126. After Elsevier's abstracts were removed, the same search found 123: the three lost papers had lost their abstract. Following references brought those three back. OpenAlex gave far more wrong papers than PubMed (21,747 results against 2,854).
+  - **Weak point:** one health topic with clear names.
+- **[59 databases compared](https://doi.org/10.1002/jrsm.1729) (2024) ✅**
+  - **Did:** checked for 259 papers which references and later citations each database shows.
+  - **Found:** OpenAlex had all 259 papers. It showed 68% as many later citations as Google Scholar (Scopus 66%, Web of Science 58%). Its reference lists were weaker: score 69%, against 90% for Scopus and 94% for Web of Science.
+  - **Weak point:** it counts references, it does not check them one by one. This does not fully agree with the first study above, which used newer papers only.
+- **[Where the abstracts went, Kramer](https://doi.org/10.59350/vy0mr-wcc38) (2024) ✅** and **[a follow-up by Aaron Tay](https://aarontay.substack.com/p/the-petrol-tank-for-ai-discovery) (2025) 🟨**
+  - **Did:** counted abstracts by publisher, before and after two big publishers asked for removal. Both are blog posts by experts.
+  - **Found:** Springer Nature's closed papers lost their abstracts in OpenAlex in November 2022, and Elsevier's in November 2024. Elsevier fell from about 82% with an abstract to 22.5%. What is left is only from open papers.
+- **[Open journals in three databases](https://doi.org/10.1371/journal.pone.0320347) (2025) 🟨**
+  - **Did:** looked for 62,701 open journals.
+  - **Found:** OpenAlex has 34,217, Scopus 7,351, Web of Science 6,157. Africa and Asia are still missing more than others.
+- **[Is OpenAlex good enough for counting?](https://arxiv.org/abs/2404.17663) (2024) 🟨**
+  - **Found:** it holds nearly everything Scopus holds, and more, but with fewer references.
+  - **Weak point:** partly written with the OpenAlex team.
+- **[Languages in OpenAlex](https://arxiv.org/abs/2409.10633) (2025) 🟨**
+  - **Did:** people checked 6,836 papers by hand.
+  - **Found:** it covers more languages than Web of Science, but the language label is often wrong.
+
+**2.2 Words, meaning, or both**
+
+- **[LitSearch](https://arxiv.org/abs/2407.18940) (2024) ✅**
+  - **Did:** 597 literature questions on 64,183 AI papers.
+  - **Found:** on broad questions, search by words found 40% of the right papers in the first 20, the best search by meaning 71%, and with an AI re-sorting the list 75%. Using the full text did not help every time.
+  - **Weak point:** only AI papers, and only 1 or 2 right papers for each question. So it tells us about a good first page, not about finding everything.
+- **[Sparse Meets Dense](https://arxiv.org/abs/2401.04055) (2024) ✅**
+  - **Did:** 100 questions on 1,239 medical papers.
+  - **Found:** words and meaning were about equal. Both together were best.
+  - **Weak point:** one small, old set.
+- **[The hunt for the last relevant paper](https://doi.org/10.1080/20008066.2025.2546214) (2025) ✅**
+  - **Did:** one psychology topic, eight ways of searching, 126 good papers in the end.
+  - **Found:** no way found everything. Full-text search, following references, and search by meaning in OpenAlex **each found one good paper that nothing else found**. The AI-assisted steps, searching and checking together, added 10 good papers. The extra searches brought 3,822 more papers to check.
+  - **Weak point:** one topic, with a very careful keyword search in up to six databases at the start.
+
+**2.3 Following references** *(backward = the papers it cites, forward = the papers that cite it)*
+
+- **[Automated citation searching](https://doi.org/10.1017/rsm.2024.15) (2025) ✅**
+  - **Did:** 27 reviews in health, environment and social policy. Only following references, in OpenAlex and Semantic Scholar, **without** a keyword search.
+  - **Found:** alone it is weak: it found 36% of the good papers (the middle review). But 2.6% of what it returned was good, against 0.8% for the normal searches. OpenAlex and Semantic Scholar were about equal.
+  - **Weak point:** it started from background papers, on purpose, and not from good papers. That is the hardest case.
+- **[BibliZap](https://doi.org/10.1017/rsm.2026.10079) (2026) ✅**
+  - **Did:** 66 medical reviews. First a keyword search, then following references two steps deep, sorted by the number of links.
+  - **Found:** good papers found rose from 75% to **91%** with only the first 500 linked papers, and to 97% with all of them (about 6,450 more to read).
+  - **Weak point:** by its own makers, only medicine, and it started from all the good papers the keywords had found.
+- **[CoCites, first test](https://doi.org/10.1186/s12874-015-0077-z) (2015) ✅ and [second test](https://doi.org/10.1186/s12874-020-0907-5) (2020) ✅**
+  - **Did:** started from only 2 known papers, and sorted other papers by how often they are **cited together** with them. 52 and 250 medical reviews.
+  - **Found:** 75% to 82% of the good papers (the middle review). It works badly for mixed topics, and misses new papers and papers nobody cites (48% found if never cited, 89% if cited over 50 times).
+  - **Weak point:** by its own maker, who asked for a patent on the method.
+- **[TARCiS, rules made by experts](https://doi.org/10.1136/bmj-2023-078384) (2024) ✅**
+  - **Did:** experts agreed on ten rules, based on a review of the studies.
+  - **Found:** follow references when a topic is **hard to search**. It is not needed for easy topics with a strong keyword search. Start from all the good papers you have. Repeat if new ones appear. Never use it alone. They know of no study that says how many starting papers are enough.
+- **[Finding evidence on complex questions](https://doi.org/10.1136/bmj.38636.593461.68) (2005) 🟥**
+  - **Found** (as told in TARCiS): 44% of the good papers came from reference lists, 7% from later citations, and only 25% from keywords.
+- **[SnowBallSLR](https://doi.org/10.1016/j.softx.2026.103116) (2026) 🟥**
+  - **Found:** calculating how many papers are still missing gave numbers that were always too low. So it is not a safe rule for stopping.
+- **[citationchaser](https://github.com/nealhaddaway/citationchaser) (code) 🟨**
+  - **Found:** follows references one step, through Lens.org, which needs its own key. It does not sort the results.
+
+**2.4 The same paper from two sources**
+
+- **[ASySD](https://doi.org/10.1186/s12915-023-01686-z) (2023) ✅ and its [code](https://github.com/camaradesuk/ASySD) 🟨**
+  - **Did:** compared fixed rules with people and two other tools, on five sets of 1,845 to 79,880 records.
+  - **Found:** the rules found 95% to nearly 100% of the double records, and wrongly removed almost none. People missed more (they found 95% overall). The rules compare title, authors, year, journal, pages and DOI. **Pairs it is not sure about go to a person.** From each pair it keeps the record that has an abstract.
+  - **Weak point:** medicine only, by its own makers.
+- **[SRA-DM](https://doi.org/10.1186/2046-4053-4-6) (2015) ✅**
+  - **Did:** tested four versions of matching rules.
+  - **Found:** the final one found 84% to 90% with no wrong removals. In the ASySD test, the same tool wrongly removed many papers. So a rule that is perfect on one set can fail on another.
+- **[Rules for joining databases](https://doi.org/10.1093/database/bat086) (2014) ✅**
+  - **Did:** compared 6,265 medical records.
+  - **Found:** ID numbers alone found 727 doubles. Comparing similar titles and names found 92 more, all correct. A looser rule started to make mistakes.
+- **[Deduklick](https://doi.org/10.1186/s13643-022-02045-9) (2022) 🟨**
+  - **Found:** 99.5% of doubles found, no wrong removals.
+  - **Weak point:** a paid product, tested by its makers.
+
+**2.5 Open and closed papers**
+
+- **[Who can read closed papers](https://arxiv.org/abs/2509.08299) (2025) 🟨**
+  - **Did:** studied about 250 million papers, and asked researchers.
+  - **Found:** 37% to 38% had made a literature review smaller because they could not get papers.
+  - **Weak point:** about access for people, not about wrong conclusions.
+- **[Open and closed journals in depression research](https://orbi.uliege.be/handle/2268/334356) (2025) ✅** *(a poster)*
+  - **Did:** compared 199 results from open journals with 268 from closed ones.
+  - **Found:** open journals had bigger studies and **smaller effects**. So a map with only one kind can look different.
+  - **Weak point:** one topic, a poster, and it cannot say why.
+- **[Closed papers and clinical reviews](https://doi.org/10.5281/zenodo.23349989) (2026) 🟥**
+  - **Found:** says that missing closed papers can make a review one-sided. The public part has no data behind it.
+- **No study found** that makes the same review twice, with and without closed papers.
+
+**2.6 Journal ranking and quality**
+
+- **[Impact factor and quality in psychology](https://doi.org/10.1098/rsos.220334) (2022) ✅**
+  - **Did:** checked 45,144 papers for number mistakes and strength of proof, and 190 studies that were repeated by others.
+  - **Found:** journal impact and citations say almost nothing about quality. Papers in higher journals had slightly fewer number mistakes, but slightly weaker proof, and were if anything **less** often confirmed when repeated.
+  - **Weak point:** only parts of quality that can be counted. The repeated studies were not a fair sample.
+- **[Do top journals publish more reliable work?](https://doi.org/10.3389/fnhum.2018.00037) (2018) ✅**
+  - **Did:** collected the studies on this, from several fields.
+  - **Found:** none shows that higher journals are clearly more reliable. Some show the opposite.
+  - **Weak point:** not a systematic review, and the author is a known critic of journal ranking.
+- **[Impact factor and single papers](https://doi.org/10.5435/jaaosglobal-d-17-00007) (2017) ✅**
+  - **Did:** 74 bone surgery journals, 29,296 papers.
+  - **Found:** 85% of papers are cited less than their journal's number suggests. A few famous papers make the number.
+- **[Quality of surgery trials](https://doi.org/10.1007/s11192-013-0949-0) (2013) 🟥**
+  - **Found:** 212 studies, no clear link between quality and impact factor or citations.
+- **No study found** that tests Q1 and Q2 themselves. They are made from the same kind of citation numbers.
+
+**2.7 Withdrawn papers**
+
+- **[Withdrawn papers in seven databases](https://doi.org/10.1007/s11192-024-05034-y) (2024) ✅**
+  - **Found:** OpenAlex held 79% of all withdrawn papers and notices, Web of Science and Scopus 43% each.
+- **[Wrong marks in OpenAlex](https://doi.org/10.1177/01655515251322478) (2025) ✅**
+  - **Found:** for three months around the start of 2024, OpenAlex marked about 2,300 good papers as withdrawn. It was fixed later.
+- **[Finding withdrawn papers in health databases](https://doi.org/10.48448/7r8h-0005) (2025) 🟥**
+  - **Did:** 43,544 withdrawn papers, 8 databases.
+  - **Found:** no single way finds all. The databases' own marks found 94.6% in PubMed, but only 34% in PsycINFO.
+
+**Our own tests (real runs, OpenAlex and DOAJ, 2026-12-22)**
+
+*Harder topic: "Do people trust advice from algorithms?" We used your two reviews, [the first](https://openalex.org/W2981686111) and [the second](https://openalex.org/W3042817621). They cite 197 papers. I read the titles without knowing which search found them: only **63 are really about the topic**, and the rest is background. So we count both. (Stage 1 counted 137 for this topic, most likely only those with an abstract.) The words were written and locked before I saw the papers. The two reviews themselves were left out of every search.*
+
+**Test 1: which search finds more?**
+
+- **Did:** the same kinds of search as in Stage 1, for papers up to 2020. An AI (me) judged 287 titles from the first pages, mixed together. **Wide words** are single words such as *algorithm* or *automation*. **Exact phrases** are names such as *"algorithm aversion"* or *"decision aid"*. Both are joined with the words for trust.
+- **Found, in OpenAlex:**
+
+| Search | Papers returned | Of all 197 | Of the 63 on topic | Good in first 20 |
+|---|---|---|---|---|
+| Wide words, title + abstract | 90,625 | 37 | 32 (51%) | 15 |
+| Same, with OpenAlex's AI re-sorting | 90,625 | 37 | 32 | 19 |
+| Wide words, title only | 3,531 | 19 | 18 (29%) | 17 |
+| Wide words, title + abstract + tags | 92,789 | 40 | 34 (54%) | 9 |
+| Wide words, all text | 1,706,462 | 60 | 37 (59%) | 6 |
+| Exact phrases, title + abstract | 5,718 | 22 | 20 (32%) | 18 |
+| **Exact phrases, with AI re-sorting** | 5,718 | 22 | 20 | **20** |
+| Plain question, all text | 48,633 | 12 | 10 | 6 |
+| **Search by meaning, plain question** | 50 (the limit) | - | 4 | 15 |
+| Two groups of narrow tags | 156 | - | - | 9 |
+| OpenAlex topic label only | 63,919 | - | - | 5 |
+
+- **On the easy topic of Stage 1, keywords found 96%. Here they found 51%.** The authors use many other names ("appreciation", "robots", "persuasiveness"), and 11 of the 63 have no abstract.
+- **Search by meaning is good for a first page, not for collecting.** Even 15 searches (other wordings, and split by year), 600 papers in total, found only 23 of the 63. It shared only 2 good papers with the first page from keywords.
+- **It also depends on the wording.** Three wordings of the question and one good paper's abstract gave 12 to 20 good papers in the first 20.
+- **DOAJ was weak here.** Its best first page had 6 good papers of 12. The plain question gave 0 results.
+
+**Test 2: following references**
+
+- **Did:** took good papers as a start, and collected all papers they cite and all papers that cite them. One step only.
+- **Found:**
+
+| Start | On-topic papers before → after (of 63) | Extra papers |
+|---|---|---|
+| Best case: all 32 that keywords found | 32 → **57 (90%)** | 6,685 |
+| **Real use: 44 papers marked as good on three first pages** | 9 → **50 (79%)** | 6,227 |
+| Same, without the one review among them | 9 → 46 (73%) | 4,552 |
+| Nobody marks anything: first 20 title results | 4 → 46 (73%) | 6,018 |
+
+- **Both directions are needed.** In real use, backward alone added 27 and forward alone added 28.
+- **How many starting papers?** On average 3 papers reached 21 of the 63, 10 reached 21, and 20 reached 43 (from 30 to 49 in five tries).
+- **On the easy topic it added nothing:** 44 of 46 before, and 44 after.
+- **Sorting by links works.** Of the 20 most linked papers, 14 were good. Of 40 random papers from the keyword results, only 1 or 2 were.
+- **What do you get for the same amount of reading?**
+
+| What we collect | Papers | Of the 63 on topic |
+|---|---|---|
+| First 1,000 of the wide keyword search | 1,000 | 20 (32%) |
+| Keywords and meaning together, no references | 929 | 25 (40%) |
+| **200 exact phrases + 200 title + 50 meaning + 200 most linked** | **585** | **37 (59%)** |
+| The same with 300 of each | 857 | 41 (65%) |
+
+- "Most linked" here joins two counts: direct links, and how often papers are cited together. Joined was a little better than either alone. It costs no extra searches.
+
+**Test 3: missing abstracts**
+
+- **Found:** 37% of all English journal papers in OpenAlex have no abstract. For 2023 to 2026 it is 18%.
+
+| Papers from 2015 to 2026 | No abstract, open papers | No abstract, closed papers |
+|---|---|---|
+| **Elsevier** | 46% | **100%** |
+| **Springer Nature** | 20% | **88%** |
+| Wiley | 3% | 13% |
+| SAGE | 3% | 12% |
+| Taylor & Francis | 2% | 6% |
+
+- **It hits our field hard.** Decision Support Systems 95%, Information & Management 93%, Computers in Human Behavior 90%. But MIS Quarterly 15%, and Journal of MIS 1%. (Papers from 2000 to 2026.)
+- **It is hard to repair.** We looked at 14,765 papers without an abstract from five such Elsevier journals: 22% have an open copy, 1% are in PubMed, 0% in DOAJ.
+- **They can still be found.** Of the 59 cited papers without an abstract, 58 have tags. References also reach them.
+
+**Test 4: is DOAJ worth it?**
+
+| | Exact phrases, algorithms | Remote work |
+|---|---|---|
+| Papers from DOAJ | 176 | 822 |
+| Already in our OpenAlex keyword results | 150 (85%) | 685 (83%) |
+| Not in OpenAlex at all | 7 (4%) | 54 (7%) |
+| Of those, on topic (by title) | about 2 | about 5 to 7 |
+
+- **DOAJ gave an abstract that OpenAlex did not have only once.** OpenAlex already marks which papers are in DOAJ.
+- **For question 2.4:** the DOI alone matched 153 of 176 and 703 of 822. A clean title found 16 and 69 more.
+- **Weak point:** I did not check these title matches by hand.
+
+**Test 5: without a key, with a free key, with a paid plan**
+
+| | No key | Free key | Paid |
+|---|---|---|---|
+| Free use each day | $0.10, shared by everyone on the same network | $1 | $20 for $5,000 a year. Or buy extra from $1 |
+| Results we can page through | 10,000 | no limit | no limit |
+| PDFs from OpenAlex | no | about 100 a day | more |
+| Search by meaning | often refused | rationed | not rationed |
+| **How we know** | tested, but the $0.10 and the PDFs are only read | read, not tested | read, not tested |
+
+- **Works without a key:** single papers, reference lists, filters, search, AI re-sorting, counting by field. **Refused:** more than 10,000 results, and very long searches.
+- **Search by meaning is not reliable.** Of 43 tries in 19 minutes, only 16 gave an answer. In the end it was paused completely.
+- **Cost, my estimate:** about $0.05 for one project. So about 2 projects a day without a key, and about 20 with a free key. Following references is almost free (71 calls, under one cent).
+- **OpenAlex's rules:** one app uses one key. Users may bring their own. The data may be used freely, also to earn money.
+- **Weak point:** this server gets a much bigger free amount than a normal user. So I tested what is allowed, but not when the money runs out. I made no account, and did not use your email.
+
+**Test 6: withdrawn papers, open papers, journal numbers**
+
+- **Withdrawn:** I took 807 withdrawn papers from the Retraction Watch list, also very new ones. **All 802 that are in OpenAlex were marked.** In the older ones, only 48 of 196 had "RETRACTED" in the title. OpenAlex does not mark papers with an official *warning* (expression of concern).
+  - **Weak point:** OpenAlex uses the same list, so we cannot see what both miss.
+- **Open papers only:** we would lose 46 of the 63 on-topic papers. On the easy topic we would lose only 7 of 46. The open ones are newer (middle year 2018, against 2007). So open-only mostly loses **the older, basic papers**.
+- **Journal numbers:** for the 63 papers, the journal's citation number and the paper's own citations go together only weakly (0.23, where 1 is perfect).
+
+**Weak points of all our tests:** two topics. One AI (me) wrote the words and judged the papers. Some reworded questions for search by meaning were written after I had seen the good titles. I tried several mixes on the same topic, so 59% may be a little too good.
+
+### Stage 2: What we take from all of this
+
+**In short:** no single search is enough on a hard topic. We take a small mix: exact phrases, words in the title, and search by meaning for a good first page. You mark the good ones, and code follows their references once in both directions. That gave more on-topic papers from 585 papers than the first 1,000 results of a normal search. OpenAlex is our main source. DOAJ adds very little. The biggest gap is not missing papers but **missing abstracts**, and it is worst for the big Elsevier journals in our field.
+
+| Question | What we take | What we should experiment with |
+|---|---|---|
+| **2.1** | OpenAlex is complete enough to be the main source. Papers without an abstract stay, with a mark | Where else to get abstracts, such as Semantic Scholar. If a title and tags are enough to rank a paper (Stage 3). What a map loses without the text (Stage 4) |
+| **2.2** | Both, but for different jobs: keywords collect, meaning helps the first page. The app must also work when search by meaning is down | Our own search by meaning on the collected papers (Stage 3) |
+| **2.3** | One round of references, in both directions, sorted by links. Never alone | A second round. How many papers you must mark: 10, 20 or 40? More topics (Stage 12) |
+| **2.4** | First the DOI, then title + year + first author. Unsure pairs are shown, not deleted | How often a title match is wrong: check 100 by hand (Stage 3) |
+| **2.5** | Yes, it can. Closed papers stay in the list, and the map shows the share of open and closed papers | The same map with and without closed papers (Stage 12) |
+| **2.6** | No. The ranking never decides which papers are good or shown first | Better signs of quality from the paper itself: kind of study, number of people (Stages 3 and 6) |
+| **2.7** | Use the mark in OpenAlex, and check again each time a project is opened | Adding the *warnings* from the Retraction Watch list |
+
+#### Our rules for step 2
+
+*This is step 2 of the 13 steps, and the start of step 3, in detail.*
+
+| # | Who | What happens |
+|---|---|---|
+| 1 | 🔢 | Run the approved searches of Stage 1 in OpenAlex in three ways: **exact phrases** in title + abstract with AI re-sorting, words in the **title only**, and **search by meaning** with your plain question. The extra "against" search runs too. |
+| 2 | 🔢 | Join the first pages (about 60 papers) and remove doubles. |
+| 3 | 🧑 | You mark the good ones. **Aim for 20.** If you skip this, code starts from the first 20 title results. |
+| 4 | 🔢 | Follow the references of the marked papers, **one step, backward and forward**. Sort by the number of links and by "cited together". |
+| 5 | 🔢 | Collect about 200 from each list. That gives **about 600 papers for Stage 3 to rank**. The full number of results is still shown. |
+| 6 | 🔢 | Remove doubles: same DOI, or same clean title + year + first author. Keep the record with an abstract. An early version and the final version become one paper with two links. Unsure pairs are shown to you. |
+| 7 | 🔢 | Mark every paper: withdrawn, no abstract, open or closed. Withdrawn papers go to the list "Left out because...". |
+| 8 | 🔢 | Show what came from where, and how many papers have no abstract. If references added almost nothing new, say so: the keywords were probably good enough. |
+| 9 | 🔢 | Save every search, the date and the results. If search by meaning is down, go on without it and say it. |
+
+**AI calls:** none of our own. The re-sorting and the search by meaning run at OpenAlex.
+
+### Stage 2: Decision
+
+**Final decision: none yet.** These are my suggestions. They wait for your yes.
+
+| # | Choice | My suggestion | Your answer |
+|---|---|---|---|
+| **2-A** | How do we collect papers? | The 9 rules above: three searches, you mark about 20 good papers, one round of references | - |
+| **2-B** | Do we search DOAJ too? | Not by default. Keep it as an extra switch. OpenAlex already marks DOAJ papers | - |
+| **2-C** | Which OpenAlex plan? | A free key for the app, and users may add their own. No paid plan for now | - |
+| **2-D** | What about papers with no abstract, or closed papers? | Keep them, mark them, and show their share on the map. You can upload the PDF | - |
+| **2-E** | Do we use journal rankings (Q1, Q2)? | Never to filter or to sort. At most as a fact you can see (ASK-08, ASK-09) | - |
+| **2-F** | What about withdrawn papers? | Leave them out, in a list you can see. Check again when a project is opened | - |
+
+**What this changes in our plan** *(only if you say yes)*
+1. **Step 2 of the 13 steps names OpenAlex and DOAJ.** With 2-B, DOAJ becomes an option there. The 13 steps stay as they are.
+2. **Stage 1 suggested title keywords on DOAJ** in "What we take from the second test". 2-B replaces that. The search by meaning stays.
+3. **You mark good papers once before the references are followed.** Stage 1 had this as an optional round for new keywords (rule 7). It can be the same click.
+4. **A free key needs an account.** I will not make one. You would make it yourself, when we start to build.
+
+**How sure we are**
+- **Fairly sure:** abstracts are missing for closed Elsevier and most closed Springer Nature papers · references help on hard topics and must not be used alone · journal rank is not a sign of quality · DOI alone is not enough to find doubles.
+- **Less sure:** the numbers 20, 200 and 600. They come from one hard topic · that DOAJ is not needed. In other fields, countries or languages it may matter more · the cost of one project.
+- **Not known:** how a free key behaves in real use · how much a map changes without closed papers · if withdrawn papers are missed by both OpenAlex and Retraction Watch.
+
+**What we could not read**
+- **SnowBallSLR (2026), Finding evidence on complex questions (2005):** you allowed the sites, but ScienceDirect and BMJ refuse automated readers. For the TARCiS rules I found a free copy.
+- **Quality of surgery trials (2013):** behind a paywall, only the summary.
+- **[Finding withdrawn papers in health databases](https://doi.org/10.48448/7r8h-0005) (2025):** only the long summary exists.
+- **[Closed papers and clinical reviews](https://doi.org/10.5281/zenodo.23349989) (2026):** the full answer is on another website. The public file has three sentences.
+- **[Eight tools for double records](https://doi.org/10.1017/rsm.2026.10100) (2026):** found late, not read. It matters for 2.4.
+- **[Citation tracking, an overview of studies](https://doi.org/10.1002/jrsm.1635) (2023):** not read. TARCiS is built on it.
+- **Not finished:** search by meaning split by year on the remote work topic, because OpenAlex paused the service.
+- The code of citationchaser and ASySD was read, not run. Of pyalex I read the guide and parts of the code.
+
+**Code licences:** [pyalex](https://github.com/J535D165/pyalex) (MIT) · [citationchaser](https://github.com/nealhaddaway/citationchaser) and [ASySD](https://github.com/camaradesuk/ASySD) (GPL-3: we may use the idea, but copying the code brings duties) · BibliZap and the Retraction Watch list: licence not checked yet
+
+---
+
 ## Change history
 
 | Date | Change |
@@ -583,3 +903,4 @@
 | 2026-12-22 | Stage 1 confirmed by you: 1-A, 1-B and 1-C. |
 | 2026-12-22 | The whole file reorganised in your format: questions, findings paper by paper, what we take, decision. |
 | 2026-12-22 | Stage 1: second test added (keywords, filters, search by meaning, DOAJ), with what we take from it. |
+| 2026-12-22 | Stage 2 written: findings, our own tests on a harder topic, and suggested choices 2-A to 2-F. Waiting for your yes. |
