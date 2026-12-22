@@ -462,7 +462,10 @@ Also: [PaperQA](https://github.com/Future-House/paper-qa), [OpenScholar](https:/
 
 **Step:** [P02](PLAN.md) · **Status:** Research written · **Last updated:** 2026-12-22
 
-**Final decision:** none yet. Waiting for you: OPEN-11, OPEN-12 and ASK-52, in [DECISIONS.md](DECISIONS.md) and [QUESTIONS.md](QUESTIONS.md).
+**Final decision:**
+- **No decision models** (DEC-046). A model that judges must also explain why.
+- **Open papers may be used in full** (DEC-047). We show only short quotes with their source. Papers behind a paywall: summary only.
+- *Still open:* Google's real daily limit (ASK-52).
 
 **How sure we are:** ✅ read on the official page, or counted by us · 🟨 from other websites only · ❓ not known yet
 
@@ -566,7 +569,7 @@ These models do not write text. They answer **yes or no, pick one from a list, o
 
 Google also advises: ask one thing per question, avoid questions with "not", and send only the text that is needed [9].
 
-**Not decided (OPEN-12):** whether we test it, next to the small checkers. It could be the writer's independent checker, but it must first show that it does not let unsupported claims through.
+**Decided (DEC-046): we do not use these models**, because they give no explanation. What we found stays here as a record. Our idea was that it could be the writer's independent checker, but it must first show that it does not let unsupported claims through.
 
 ### How many AI calls does one project need?
 
@@ -598,7 +601,9 @@ The first estimate was 45 calls. It did not include reading every paper for clai
 | Groq | Partly. 31 papers need about 420,000 tokens, and each model allows 200,000 a day | No |
 | OpenRouter without credits | No | No |
 
-**If judging needed a writing model too, one project would need about 565 to 675 calls**, more than any free writing plan above allows in a day. Small checkers on our own computer, or decision models, are what make the plan possible.
+**Update after DEC-046.** Judging must now come from a model that can explain itself, so the writing model does both. One call per judgement would need about 565 to 675 calls for one project, which is too many. Two ways to bring this down, both to be tested:
+- **Several judgements in one call.** With 10 papers or 5 claims in each call, the 500 judging calls become about 85. One project then needs about 150 to 260 calls. That fits in a day only if Google's reported 500 is right 🟨.
+- **A small checker on our own computer goes first** and removes the clear cases. It gives no explanation, so it can never give the final verdict.
 
 ### Where papers come from
 
@@ -621,7 +626,7 @@ One project of 50 papers uses about a third of a day's OpenAlex allowance, mostl
 - **Papers with a Creative Commons licence:** reuse is allowed under conditions. Always name the source. NC means not for commercial use, and ND means no changed versions. Creative Commons says linking each AI answer to its source is ideal [19]. That is exactly what our app does.
 - **Free to read is not the same as free to reuse.** 53 of the 185 papers with full text had no clear open licence.
 
-**Not decided (OPEN-11):** which text we may send to an outside AI. If only papers with a clear open licence are sent in full, we lose about 9 full papers in every 50. PDFs that people upload themselves need their own rule later (S21).
+**Decided (DEC-047):** the full text of open papers may be used. So all of the about 31 full papers in every 50 can be read, not only the 22 with a clear licence. PDFs that people upload themselves need their own rule later (S21).
 
 ### What we could not read
 - **Google's daily limits for Flash and Flash-Lite:** only visible after sign-in (ASK-52)

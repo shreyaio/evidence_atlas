@@ -106,6 +106,9 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-094 | Requirement | Deep research on every internal part | S00 (also S03, S05, S11) | Answered | DEC-043, DEC-044 |
 | Q-095 | Question | Should the research come first? | S00 | Answered | DEC-044 |
 | Q-096 | Requirement | One research file, no new files | S00 | Answered | DEC-045 |
+| Q-097 | Requirement | The AI must explain its judgement | S07 (also S10, S11) | Answered | DEC-046 |
+| Q-098 | Requirement | Open papers may be used in full | S02 (also S13) | Answered | DEC-047 |
+| Q-099 | Requirement | Start the real research on the main frameworks | S00 (also S05, S07, S25) | Discussing | - |
 
 ---
 
@@ -1024,6 +1027,33 @@ You asked for these in their own section, because everything else is built on th
 - **Answer:** Done. The four separate research files are now one, and three folders are gone. The rule is in `CLAUDE.md`.
 - **Decision:** DEC-045
 
+#### Q-097: The AI must explain its judgement
+- **Type:** Requirement
+- **Section:** S07 (also S10, S11)
+- **In your words:** "no i dont think decision model is ok, because the model also has to give some explanation"
+- **What I understood:** A model that only answers yes, no or a score is not enough. Every judgement needs a reason.
+- **Status:** Answered
+- **Answer:** Decision models are out. This also changes the small checkers in P11: they give no explanation either, so they can at most be a first filter.
+- **Decision:** DEC-046
+
+#### Q-098: Open papers may be used in full
+- **Type:** Requirement
+- **Section:** S02 (also S13)
+- **In your words:** "if its open source then thats fine, we are not reproducing the whole paper anyways"
+- **What I understood:** If a paper is open to read, we may give its full text to the AI. The app only shows short quotes.
+- **Status:** Answered
+- **Answer:** Logged this way. Some open papers do not state a licence (RISK-45).
+- **Decision:** DEC-047
+
+#### Q-099: Start the real research on the main frameworks
+- **Type:** Requirement
+- **Section:** S00 (also S05, S07, S25)
+- **In your words:** "can we start answering some real research qs, directing the main frameworks"
+- **What I understood:** Research the questions that decide the main frameworks now, before the smaller steps.
+- **Status:** Discussing
+- **Answer:** Started with three: finding the evidence, checking it, and finding themes. Findings are in [RESEARCH.md](RESEARCH.md), and nothing is final yet.
+- **Decision:** -
+
 ---
 
 ## My questions for you
@@ -1138,6 +1168,7 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-42 | Keyword expansion can make the search worse | An AI model may add words that sound right but pull the search off the topic. It must be tested against a search without expansion. | Q-094 |
 | RISK-43 | Open papers are not a fair sample | Some publishers give much less full text than others, so the map may lean towards some publishers without anyone noticing. | Q-095 |
 | RISK-44 | Free AI services may use what we send | On Google's free plan, people may read it and Google may use it to improve its products. Unpublished PDFs must never go there without a clear warning. | Q-095 |
+| RISK-45 | Open to read, but no licence stated | 44 of the 185 full papers we counted are open without a stated licence. Reading them is fine, but the right to reuse them is unclear. We show only short quotes with the source, and keep the licence of each paper on file. | Q-098 |
 
 ---
 
@@ -1206,3 +1237,8 @@ I had added the research topics and suggested studying AI protocols right after 
 After the P02 research, I suggested the open-licence rule (OPEN-11) and testing decision models (OPEN-12). My question was: "Do you accept both suggestions?" You first gave this rule. The two suggestions are still waiting.
 
 > ok i will tell you this first of all dont keep creating new file for everything just update this in a specific file only like if there is research md, in the bottom keep updating with section and also what you fpund and only the finalised decsions after confirming with me, right now we have tooo many documents scattering and building up, so we dont want that all the research items go on updating reaserch md and as the plan keeps coming together, the plan.md gets updated and can you add these instructions to claude,md so that for evry session i dont have to specify
+
+After moving all research into one file, I asked again: "Do you accept the open-licence rule and testing decision models?"
+
+> no i dont think decision model is ok, because the model also has to give some explanation, and i dont know about the first one open liscnece, like if its open source then thats fine, we are not reproducing the whole paper anyways
+> log these for p02 and then can we start answering some real research qs, directing the main frameworks

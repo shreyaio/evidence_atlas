@@ -95,8 +95,10 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Added:** count full texts and summaries separately. *(DEC-039)*
 - **Why so early:** if most papers offer only a summary, or the free calls run out, the design must change. This is cheap to learn now and expensive later.
 - **Done when:** we have real counts, and a yes or no on whether the plan still fits
-- **Research:** written, see [P02 research](RESEARCH.md#findings-p02-reality-check). It fits, with conditions. Waiting for OPEN-11, OPEN-12 and ASK-52.
-- **Closes:** ASK-50, ASK-52, ASK-53 · RISK-33, RISK-43, RISK-44
+- **Research:** written, see [P02 research](RESEARCH.md#findings-p02-reality-check). It fits, with conditions.
+- **Confirmed:** no decision models, because every judgement needs an explanation (DEC-046). Open papers may be used in full, shown only as short quotes (DEC-047).
+- **Still missing:** Google's real daily limit (ASK-52)
+- **Closes:** ASK-50, ASK-52, ASK-53 · RISK-33, RISK-43 to RISK-45
 
 **P03. Answer key and scoring rules**
 - **Research first:** how experts mark evidence and themes, how many questions we need, which review papers and public tests to use. [Topics](RESEARCH.md#4-all-other-steps)
@@ -163,6 +165,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Research first:** checkers for scientific text, sentence or passage, checking numbers and directions. [Topics](RESEARCH.md#4-all-other-steps)
 - **Compare:** small checking models (NLI) that run without a GPU, and an AI model doing the same job
 - **Measure:** precision, recall and F1, separately for "supports", "goes against" and "neither"
+- **Rule:** the final verdict must come with an explanation (DEC-046). A small checker gives none, so it can only be a first filter.
 - **Added:** also try the small checker first and the AI model second. Always show missed and false contradictions separately. *(DEC-039)*
 - **First test:** a few sentences with obvious answers, to prove the scores are read in the right order. This is the old mistake B-44.
 - **Closes:** Q-071 · S07 "the separate checker" · RISK-08

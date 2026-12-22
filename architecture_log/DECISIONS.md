@@ -53,6 +53,8 @@ These come from what you have told me directly.
 | DEC-043 | 2026-12-22 | **The research goes deep, not short.** Every part is studied before it is tested, including the best keywords, keyword pairs, keyword expansion, AI protocols and instructions. *(Q-094, ASK-45)* | S00, S03, S11 |
 | DEC-044 | 2026-12-22 | **The research topics in [RESEARCH.md](RESEARCH.md) are accepted, and each step is researched before it is tested.** Topics P12.1 to P12.5 and P12.10 (AI protocols) are studied right after P03. The limit of 3 to 5 options is only for tests, and a second round is allowed when the first gives no clear answer. *(Q-094, Q-095, was OPEN-10)* | S00, S11 |
 | DEC-045 | 2026-12-22 | **No new documents. All research goes into [RESEARCH.md](RESEARCH.md)**, at the bottom, one section for each step, with test results. A final decision is written only after your yes, and then [PLAN.md](PLAN.md) is updated. The rule is in `CLAUDE.md`, so it holds in every session. *(Q-096)* It replaces the parts of the documentation protocol that made a file for each section, step and test. | S00 |
+| DEC-046 | 2026-12-22 | **No decision models.** An AI that judges something must also explain why, and these models only give a yes, a choice or a score. *(Q-097, was OPEN-12)* | S07, S10, S11 |
+| DEC-047 | 2026-12-22 | **We may use the full text of open papers with an outside AI.** The app shows short quotes with their source, never the whole paper. Papers behind a paywall: summary only. *(Q-098, was OPEN-11)* | S02, S10, S13 |
 
 ## Waiting for you
 
@@ -70,8 +72,8 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 | OPEN-08 | Do you approve the main objective in [PLAN.md](PLAN.md), part 1? | Yes. **Approved, see DEC-036** | S01 |
 | OPEN-09 | Do you accept the suggested additions to the plan in [RESEARCH.md](RESEARCH.md#findings-p00-similar-work), and is P00 finished? | Yes. The order of the steps stays the same. **Approved, see DEC-039** | S00, S05 |
 | OPEN-10 | Do you accept the research topics in [RESEARCH.md](RESEARCH.md), and studying AI protocols right after P03 instead of at P12? | Yes. P04 and P05 already use an AI model, so they need first protocols. **Approved, see DEC-044** | S00, S11 |
-| OPEN-11 | Which paper text may we send to an outside AI company? | Full text only when the paper has a clear open licence. For all others, the summary, shown with the "Summary only" badge. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). | S02, S10, S13 |
-| OPEN-12 | Do we add "decision models" (AI that only answers yes or no, a choice or a score) to our tests? | Yes, as one candidate for judging jobs, not as the choice. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). | S03, S05, S07, S10 |
+| OPEN-11 | Which paper text may we send to an outside AI company? | Full text only when the paper has a clear open licence. For all others, the summary, shown with the "Summary only" badge. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). **Answered: all open papers are fine, see DEC-047** | S02, S10, S13 |
+| OPEN-12 | Do we add "decision models" (AI that only answers yes or no, a choice or a score) to our tests? | Yes, as one candidate for judging jobs, not as the choice. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). **Rejected, see DEC-046** | S03, S05, S07, S10 |
 
 ## Places where our own documents disagree
 
@@ -87,7 +89,7 @@ We must settle these, so they do not become hidden mistakes.
 
 ## Notes to remember
 
-- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039, DEC-043 to DEC-045 do not change the product, only how we work. DEC-040 and DEC-041 were added to the spec. DEC-042 needs no change there, because the spec never used codes. Where something is agreed but its details are open, the spec says so.
+- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039, DEC-043 to DEC-047 do not change the product, only how we work. DEC-040 and DEC-041 were added to the spec. DEC-042 needs no change there, because the spec never used codes. Where something is agreed but its details are open, the spec says so.
 - **If we reuse the old checking code, fix this first.** `utils/nli_verifier.py` reads the checking model's three scores in the wrong order: it takes the "neutral" score as "supports", and "supports" as "neutral". The [model's documentation](https://github.com/UKPLab/sentence-transformers/blob/master/docs/cross_encoder/pretrained_models.md) gives the order as contradiction, entailment, neutral. Past groundedness results are therefore unreliable. Not fixed, because the old code is not carried over. See B-44 in [UNDERSTANDING.md](../UNDERSTANDING.md).
 
 ## Form for a full entry
