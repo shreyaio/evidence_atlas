@@ -494,7 +494,7 @@ For the extra features: *Read these first* belongs to S03, *Shaky ground* to S07
 
 ## Suggested order of work
 
-> **A newer, more detailed order is proposed in [PLAN.md](PLAN.md)** (OPEN-07). If you approve it, it replaces this list. The main differences: a simple version of the whole chain is built early, and the framework test (R8) moves to the end.
+> **Replaced by [PLAN.md](PLAN.md)** (DEC-035). The list below is kept as a record. The main differences: a simple version of the whole chain is built early, and the framework test (R8) moves to the end.
 
 1. **S00** foundation: the move to the new repository is done. The carry-over list and the research plan are approved.
 2. **S01** scope, and the sign-in question from **S21**

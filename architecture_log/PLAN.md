@@ -1,12 +1,12 @@
 # Plan: proving the base before building the app
 
-**Status:** Proposed, waiting for your yes (OPEN-07) · **Last updated:** 2026-12-22
+**Status:** Approved (DEC-035) · **Last updated:** 2026-12-22
 
 This is the working list. It says what we confirm, in which order, and what "confirmed" means. How each result gets written down is in the [documentation protocol](README.md#documentation-protocol).
 
 ---
 
-## 1. Main objective (proposed, OPEN-08)
+## 1. Main objective (approved, DEC-036)
 
 > **Given a research question, Evidence Atlas shows what the papers really say, for and against, with every point traceable to its exact quote, and says so when it does not know.**
 
@@ -43,6 +43,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 | Done | Step | What we confirm | Section | Research | Result |
 |---|---|---|---|---|---|
 | | **Stage 1: agree and check the ground** | | | | |
+| [ ] | P00 | Papers with similar frameworks and retrieval frameworks | S00, S05 | - | - |
 | [ ] | P01 | Main objective, first field, size of Version 1 | S01 | - | - |
 | [ ] | P02 | Reality check: papers, full texts, free AI limits | S02, S10 | - | - |
 | [ ] | P03 | Answer key and scoring rules | S22 | R1 | - |
@@ -77,10 +78,15 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 
 ### Stage 1: agree and check the ground
 
+**P00. Papers with similar frameworks and retrieval frameworks**
+- **Find out:** who has already built something close to Evidence Atlas, how it works, how it was tested, and where it failed. Also how strong retrieval systems for papers are built.
+- **Done when:** the closest papers are read in full, and each lesson points to the step it changes
+- **Closes:** Q-091
+
 **P01. Main objective, first field, size of Version 1**
-- **Settle:** the sentence in part 1, which field we test in, and how deep the research goes
-- **Done when:** you have agreed to all three
-- **Closes:** Q-078 · OPEN-01, OPEN-02, OPEN-08 · ASK-45, ASK-49
+- **Settle:** which field we test in, and how deep the research goes
+- **Done when:** you have agreed to all of them. The objective itself is already agreed (DEC-036).
+- **Closes:** OPEN-01, OPEN-02 · ASK-45, ASK-49
 
 **P02. Reality check**
 - **Find out:** for about 50 papers in our field, how many give full text and how many only a summary. How many AI calls each free service really allows per day. How many calls one project needs with everything asked for since the first estimate of 45.
@@ -234,3 +240,4 @@ Not started until P20 is done. Everything stays logged, so nothing gets lost.
 | Date | Change |
 |---|---|
 | 2026-12-22 | Created as a proposal, from batch 5 |
+| 2026-12-22 | Plan and main objective approved. P00 added at the start (DEC-037). |
