@@ -213,8 +213,8 @@ From thematic synthesis:
 
 ### What we could not read
 
-- **CGT revisited** and **Nanopublications:** only their summaries. The sites are blocked here.
-- **Nelson's paper (2017):** blocked. I read her code instead, which shows all three steps.
+- **CGT revisited** and **Nanopublications:** only their summaries. You allowed the sites (SAGE and VU Amsterdam), but they refuse automated readers. [CGT revisited](https://doi.org/10.1177/20539517221080146) is free to read, so you could open it in your browser and give me the PDF. It matters most, because it criticises calculated themes. A [later study](https://arxiv.org/abs/2604.03643) sums up its message the same way as we do: a person must direct and check every calculated step.
+- **Nelson's paper (2017):** the same problem. I read her code instead, which shows all three steps.
 - **AutoTheme** (2026): only the summary.
 - PARIS, RSCE and the others were read, not run.
 
