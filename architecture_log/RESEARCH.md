@@ -50,7 +50,7 @@ A paper that is never found can never appear in the map. So this comes before ev
 |---|---|---|
 | P05.9 | **Pairing.** Split the question into its main ideas, put similar words together with OR, and join the ideas with AND. Is it better to use pairs, three together, or many small searches? | ⬜ |
 | P05.10 | **Excluding words.** NOT can silently remove good papers and opposing evidence. When is it safe? | ⬜ |
-| P05.11 | **What OpenAlex can really do.** Exact phrases, words near each other, which fields are searched, and the longest search allowed. Also DOAJ. | 🟨 |
+| P05.11 | **What OpenAlex can really do.** Exact phrases, words near each other, which fields are searched, and the longest search allowed. Also DOAJ. Known: searches with more than 5 AND, OR or NOT are limited to 1 or 2 a second ([P02](research/P02-reality-check.md)). | 🟨 |
 | P05.12 | **Weights.** How much the question, scope and keywords each count *(Q-004)*. | ⬜ |
 | P05.13 | **Fair keywords.** "Benefits of remote work" finds mostly good news. Which neutral and opposing words must be added so both sides are found? | ⬜ |
 
@@ -129,7 +129,7 @@ The same method applies. These lists grow when a step starts.
 
 | Step | What we find out first |
 |---|---|
-| **P02** Reality check | Limits of each free AI service and data source, now and what they did when limits changed · how many papers in our field are open · what publishers allow · quality of ready-parsed text |
+| **P02** Reality check · 🟨 [findings](research/P02-reality-check.md) | Limits of each free AI service and data source, now and what they did when limits changed · how many papers in our field are open · what publishers allow · quality of ready-parsed text |
 | **P03** Answer key | How experts mark evidence, claims and themes · how many questions give a trustworthy score · how to mark alone without fooling yourself · which review papers and public tests we can use · when two themes count as the same |
 | **P04** Simple chain | The plainest respected choice for each step · which records to keep so a test can be repeated · how RSCE is built |
 | **P06** Reading papers | Two columns, tables, figures, footnotes, scanned pages · finding Methods and Results · page numbers for quotes · hidden text |

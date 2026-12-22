@@ -12,7 +12,7 @@ S25 and S26 were added after your second batch of questions. They have the highe
 |---|---|---|---|
 | S00 | [Foundation](sections/S00-foundation.md) | Start | In discussion |
 | S01 | Product scope | Start | In discussion |
-| S02 | Paper sources and connections | A | Not started |
+| S02 | Paper sources and connections | A | In discussion |
 | S03 | Understanding the question and choosing papers | A | Collecting questions |
 | S04 | Reading papers and splitting them up | A | Collecting questions |
 | S05 | Search and retrieval | A | Collecting questions |
@@ -21,7 +21,7 @@ S25 and S26 were added after your second batch of questions. They have the highe
 | S25 | Main themes | B | Collecting questions |
 | S08 | Knowledge graph | B | Collecting questions |
 | S09 | Custom relationships | B | Collecting questions |
-| S10 | AI models and keys | C | Not started |
+| S10 | AI models and keys | C | In discussion |
 | S11 | Prompts and custom instructions | C | Collecting questions |
 | S12 | Asking, checking claims and checking drafts | C | Collecting questions |
 | S13 | AI safety | C | Not started |

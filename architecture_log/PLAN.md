@@ -95,7 +95,8 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Added:** count full texts and summaries separately. *(DEC-039)*
 - **Why so early:** if most papers offer only a summary, or the free calls run out, the design must change. This is cheap to learn now and expensive later.
 - **Done when:** we have real counts, and a yes or no on whether the plan still fits
-- **Closes:** ASK-50 · RISK-33
+- **Research:** written, see [P02 research](research/P02-reality-check.md). It fits, with conditions. Waiting for OPEN-11, OPEN-12 and ASK-52.
+- **Closes:** ASK-50, ASK-52, ASK-53 · RISK-33, RISK-43, RISK-44
 
 **P03. Answer key and scoring rules**
 - **Research first:** how experts mark evidence and themes, how many questions we need, which review papers and public tests to use. [Topics](RESEARCH.md#4-all-other-steps)
@@ -276,3 +277,4 @@ Not started until P20 is done. Everything stays logged, so nothing gets lost.
 | 2026-12-22 | P00 finished. The additions are written into P02 to P16, marked DEC-039. |
 | 2026-12-22 | P01 finished (DEC-040 to DEC-043). "Research first" added to every step, with the topics in RESEARCH.md. Studying AI protocols earlier is proposed in OPEN-10. |
 | 2026-12-22 | OPEN-10 accepted (DEC-044): AI protocols are studied before P04. P02 started with its research. |
+| 2026-12-22 | P02 research written: real counts of open papers, free AI limits and publisher rules. |

@@ -69,6 +69,8 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 | OPEN-08 | Do you approve the main objective in [PLAN.md](PLAN.md), part 1? | Yes. **Approved, see DEC-036** | S01 |
 | OPEN-09 | Do you accept the suggested additions to the plan in [S00-similar-work](sections/S00-similar-work.md), part 4, and is P00 finished? | Yes. The order of the steps stays the same. **Approved, see DEC-039** | S00, S05 |
 | OPEN-10 | Do you accept the research topics in [RESEARCH.md](RESEARCH.md), and studying AI protocols right after P03 instead of at P12? | Yes. P04 and P05 already use an AI model, so they need first protocols. **Approved, see DEC-044** | S00, S11 |
+| OPEN-11 | Which paper text may we send to an outside AI company? | Full text only when the paper has a clear open licence. For all others, the summary, shown with the "Summary only" badge. See part 7 of the [P02 research](research/P02-reality-check.md). | S02, S10, S13 |
+| OPEN-12 | Do we add "decision models" (AI that only answers yes or no, a choice or a score) to our tests? | Yes, as one candidate for judging jobs, not as the choice. See part 4 of the [P02 research](research/P02-reality-check.md). | S03, S05, S07, S10 |
 
 ## Places where our own documents disagree
 

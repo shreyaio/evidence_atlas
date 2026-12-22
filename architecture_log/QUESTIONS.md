@@ -1071,8 +1071,10 @@ Logged only. No need to answer now. The ones marked "Yes" shape the rest, so the
 | ASK-47 | Correct order | In the details tab, what should come first: the passage closest to the question, the strongest evidence, or for and against side by side? | Q-084 | Yes | Waiting |
 | ASK-48 | Marking before looking | Are you willing to write down the themes and evidence you expect before you see the app's answer? | Q-083, Q-085 | Yes | Waiting |
 | ASK-49 | Codes | In the old project, "codes" were short labels on passages. The spec uses claims and themes instead. Do these replace codes, or do you want codes as a separate layer? | Q-082 | Yes | Answered: claims and themes replace codes (DEC-042) |
-| ASK-50 | Where the tests run | On your own computer, or in Claude's cloud session? On 2026-12-22 the cloud session could not reach OpenAlex, DOAJ, Hugging Face, Groq or OpenRouter. You would have to allow them first. | Q-083 | Yes | Waiting |
+| ASK-50 | Where the tests run | On your own computer, or in Claude's cloud session? On 2026-12-22 the cloud session could not reach OpenAlex, DOAJ, Hugging Face, Groq or OpenRouter. You would have to allow them first. Update: you allowed OpenAlex and DOAJ the same day. The others are still closed. | Q-083 | Yes | Waiting |
 | ASK-51 | Product name | MIT Media Lab has a similar tool called "Atlas of Human-AI Interaction". Do you want to keep the name "Evidence Atlas"? | Q-091 | No | Waiting |
+| ASK-52 | Google's free limit | Google shows your daily limit only after you sign in, at aistudio.google.com/rate-limit. What does it say for Flash and Flash-Lite, in requests per day? Never paste a key here. | Q-095 | Yes | Waiting |
+| ASK-53 | Users in Europe | Will the app be open to people in the EU's wider economic area, Switzerland or the UK? For them, Google allows only its paid plan. | Q-095 | No | Waiting |
 
 ---
 
@@ -1114,7 +1116,7 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-30 | Results from others may not hold for us | Most published tests use AI or medical papers. Our field, papers and small computer are different. | Q-071, Q-074 |
 | RISK-31 | Research without end | There is always a newer method. Each step needs a clear stopping point. | Q-074 |
 | RISK-32 | A small test set can mislead | With few questions, or only one person marking them, a tool can win by luck. | Q-074 |
-| RISK-33 | Services change or shut down | All three AI models set in the old project have been retired. Models must be easy to swap. | Q-070, Q-075 |
+| RISK-33 | Services change or shut down | All three AI models set in the old project have been retired. Models must be easy to swap. Seen again in P02: GitHub Models closed, and Groq now allows 100 free calls a day where most websites still say 1,000. | Q-070, Q-075 |
 | RISK-34 | Copying old mistakes | If we copy old code, its hidden defects come along. We carry over ideas and write new code. | Q-072, Q-075 |
 | RISK-35 | Mistakes add up along the chain | A small loss at each step becomes a large loss at the end, and a single final score hides where it began. | Q-085 |
 | RISK-36 | Learning the test by heart | If we keep adjusting until our own test questions score well, the score stops meaning anything. Some questions must stay locked away. | Q-085 |
@@ -1124,6 +1126,8 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-40 | Test questions that copy the paper's words | They make word search look better than it is. Questions must be written in our own words, before looking at the passages. | Q-091 |
 | RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. **Handled:** the licence of each project is listed in [S00-similar-work](sections/S00-similar-work.md). Check it again before reusing anything. | Q-092 |
 | RISK-42 | Keyword expansion can make the search worse | An AI model may add words that sound right but pull the search off the topic. It must be tested against a search without expansion. | Q-094 |
+| RISK-43 | Open papers are not a fair sample | Some publishers give much less full text than others, so the map may lean towards some publishers without anyone noticing. | Q-095 |
+| RISK-44 | Free AI services may use what we send | On Google's free plan, people may read it and Google may use it to improve its products. Unpublished PDFs must never go there without a clear warning. | Q-095 |
 
 ---
 
