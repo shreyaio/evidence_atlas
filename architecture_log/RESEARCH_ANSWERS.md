@@ -21,7 +21,7 @@
 |---|---|---|---|
 | [0](#stage-0-whole-frameworks-close-to-ours) | Whole frameworks | Finished | [**Yes, 2026-12-22**](#stage-0-decision) |
 | [1](#stage-1-from-your-question-to-good-keywords) | Keywords | Finished | [**Yes, 2026-12-22**](#stage-1-decision) |
-| [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Findings ready | [**Waiting for your yes**](#stage-2-decision) |
+| [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Finished | [**Yes, 2026-12-22**, with your changes](#stage-2-decision) |
 | 3 | Ranking and how many to show | Not started | - |
 | 4 | Reading and splitting | Not started | - |
 | 5 | Finding passages | Not started | - |
@@ -195,7 +195,7 @@
 | # | Step | Who | What happens | Borrowed from | Details in |
 |---|---|---|---|---|---|
 | 1 | **Question to keywords** | 🤖 once, 🧑 | Split the question into its parts. Give each part synonyms and words to leave out. You edit and approve. | TrialMind, PARIS | Stage 1 |
-| 2 | **Search** | 🔢 | Code joins the words into searches, sends them to OpenAlex and DOAJ, reads every results page, and logs every search. One extra search looks for papers that disagree. | PARIS (what went wrong there) | Stage 2 |
+| 2 | **Search** | 🔢 | Code joins the words into searches, sends them to OpenAlex *(DOAJ removed by you, [2-B](#stage-2-decision))*, reads every results page, and logs every search. One extra search looks for papers that disagree. | PARIS (what went wrong there) | Stage 2 |
 | 3 | **Clean, rank, set the limit** | 🔢 | Remove duplicates, compare summaries with the question by meaning, and find the point where more papers add little. | Duplicates: PARIS. **The limit: our own** | Stages 2, 3 |
 | 4 | **You choose the papers** | 🧑 | Code waits for your click. The AI cannot approve for you. | PARIS | Stage 3 |
 | 5 | **Read and split** | 🔢 | Take the text, split it into passages, and mark the sentences with what the paper itself adds: **findings and theory** (also its arguments, concepts and conclusions). Each gets the label "finding" or "theory". Skip background and methods. | Thematic synthesis, RSCE | Stage 4 |
@@ -506,7 +506,7 @@
 
 **What we take from the second test** *(added at your request on 2026-12-22. Stage 2 tests it further before the search is final)*
 
-1. **Collect** with our keywords in title + abstract on OpenAlex, plus title keywords on DOAJ.
+1. **Collect** with our keywords in title + abstract on OpenAlex. *(The title keywords on DOAJ were removed by you in [Stage 2](#stage-2-decision).)*
 2. **Add** the 50 papers from search by meaning, using the plain question.
 3. **Join** the lists, remove duplicates, and sort them ourselves (Stage 3).
 4. **Filter only by simple facts,** such as year, language and article type. Tags and topic labels are options you can choose. They never remove papers on their own.
@@ -825,16 +825,16 @@
 
 ### Stage 2: What we take from all of this
 
-**In short:** no single search is enough on a hard topic. We take a small mix: exact phrases, words in the title, and search by meaning for a good first page. You mark the good ones, and code follows their references once in both directions. That gave more on-topic papers from 585 papers than the first 1,000 results of a normal search. OpenAlex is our main source. DOAJ adds very little. The biggest gap is not missing papers but **missing abstracts**, and it is worst for the big Elsevier journals in our field.
+**In short:** no single search is enough on a hard topic. We take a small mix: exact phrases, words in the title, and search by meaning for a good first page. You mark the good ones, and code follows their references once in both directions. That gave more on-topic papers from 585 papers than the first 1,000 results of a normal search. OpenAlex is our only source, because DOAJ added very little. Nothing is filtered by journal while we collect: every paper keeps its metadata, and you filter later. The biggest gap is not missing papers but **missing abstracts**, and it is worst for the big Elsevier journals in our field.
 
 | Question | What we take | What we should experiment with |
 |---|---|---|
-| **2.1** | OpenAlex is complete enough to be the main source. Papers without an abstract stay, with a mark | Where else to get abstracts, such as Semantic Scholar. If a title and tags are enough to rank a paper (Stage 3). What a map loses without the text (Stage 4) |
+| **2.1** | OpenAlex is complete enough to be our only source for now. Papers without an abstract stay, with a mark | Where else to get abstracts, such as Semantic Scholar. If a title and tags are enough to rank a paper (Stage 3). What a map loses without the text (Stage 4) |
 | **2.2** | Both, but for different jobs: keywords collect, meaning helps the first page. The app must also work when search by meaning is down | Our own search by meaning on the collected papers (Stage 3) |
 | **2.3** | One round of references, in both directions, sorted by links. Never alone | A second round. How many papers you must mark: 10, 20 or 40? More topics (Stage 12) |
-| **2.4** | First the DOI, then title + year + first author. Unsure pairs are shown, not deleted | How often a title match is wrong: check 100 by hand (Stage 3) |
+| **2.4** | First the DOI, then title + year + first author. Unsure pairs are shown, not deleted. Still needed without DOAJ: for early and final versions, and for PDFs you upload | How often a title match is wrong: check 100 by hand (Stage 3) |
 | **2.5** | Yes, it can. Closed papers stay in the list, and the map shows the share of open and closed papers | The same map with and without closed papers (Stage 12) |
-| **2.6** | No. The ranking never decides which papers are good or shown first | Better signs of quality from the paper itself: kind of study, number of people (Stages 3 and 6) |
+| **2.6** | No. It is metadata on the paper, and you can filter by it later. It never removes or sorts papers on its own | Which Q1/Q2 list we may use, because OpenAlex has none (Stage 3). Better signs of quality from the paper itself: kind of study, number of people (Stages 3 and 6) |
 | **2.7** | Use the mark in OpenAlex, and check again each time a project is opened | Adding the *warnings* from the Retraction Watch list |
 
 #### Our rules for step 2
@@ -847,9 +847,9 @@
 | 2 | 🔢 | Join the first pages (about 60 papers) and remove doubles. |
 | 3 | 🧑 | You mark the good ones. **Aim for 20.** If you skip this, code starts from the first 20 title results. |
 | 4 | 🔢 | Follow the references of the marked papers, **one step, backward and forward**. Sort by the number of links and by "cited together". |
-| 5 | 🔢 | Collect about 200 from each list. That gives **about 600 papers for Stage 3 to rank**. The full number of results is still shown. |
+| 5 | 🔢 | Collect about 200 from each list. That gives **about 600 papers for Stage 3 to rank**. **You do not go through these 600.** Stage 3 sorts them and finds where more papers add little. You see only that shorter list, and can still open the rest. This cut is about how well a paper fits, never about its journal. |
 | 6 | 🔢 | Remove doubles: same DOI, or same clean title + year + first author. Keep the record with an abstract. An early version and the final version become one paper with two links. Unsure pairs are shown to you. |
-| 7 | 🔢 | Mark every paper: withdrawn, no abstract, open or closed. Withdrawn papers go to the list "Left out because...". |
+| 7 | 🔢 | **Save the metadata of every paper:** journal, publisher, year, type, language, authors, universities, countries, citations, topic, open or closed, and the journal ranking when we have a list for it. Mark papers with no abstract. **No journal filter here. You filter later.** Withdrawn papers go to the list "Left out because...". |
 | 8 | 🔢 | Show what came from where, and how many papers have no abstract. If references added almost nothing new, say so: the keywords were probably good enough. |
 | 9 | 🔢 | Save every search, the date and the results. If search by meaning is down, go on without it and say it. |
 
@@ -857,26 +857,34 @@
 
 ### Stage 2: Decision
 
-**Final decision: none yet.** These are my suggestions. They wait for your yes.
+**Final decision (confirmed by you, 2026-12-22, with your changes):**
 
-| # | Choice | My suggestion | Your answer |
+| # | Choice | Decision | Your answer |
 |---|---|---|---|
-| **2-A** | How do we collect papers? | The 9 rules above: three searches, you mark about 20 good papers, one round of references | - |
-| **2-B** | Do we search DOAJ too? | Not by default. Keep it as an extra switch. OpenAlex already marks DOAJ papers | - |
-| **2-C** | Which OpenAlex plan? | A free key for the app, and users may add their own. No paid plan for now | - |
-| **2-D** | What about papers with no abstract, or closed papers? | Keep them, mark them, and show their share on the map. You can upload the PDF | - |
-| **2-E** | Do we use journal rankings (Q1, Q2)? | Never to filter or to sort. At most as a fact you can see (ASK-08, ASK-09) | - |
-| **2-F** | What about withdrawn papers? | Leave them out, in a list you can see. Check again when a project is opened | - |
+| **2-A** | How do we collect papers? | The 9 rules above: exact phrases, title keywords and search by meaning, then you mark about 20 good papers, then one round of references. About 600 papers go to Stage 3, not to you | **Yes** |
+| **2-B** | Do we search DOAJ too? | No. OpenAlex only | **Yes, changed by you:** removed, not even as a switch |
+| **2-C** | Which OpenAlex plan? | A free key for the app, and users may add their own. No paid plan for now | **Yes** |
+| **2-D** | What about papers with no abstract, or closed papers? | Keep them, mark them, and show their share on the map. You can upload the PDF | **Yes** |
+| **2-E** | Do we use journal rankings (Q1, Q2)? | No filter while collecting. Ranking, publisher and the rest are saved as metadata, and you filter later | **Yes, changed by you** |
+| **2-F** | What about withdrawn papers? | Leave them out, in a list you can see. Check again when a project is opened | **Yes** |
 
-**What this changes in our plan** *(only if you say yes)*
-1. **Step 2 of the 13 steps names OpenAlex and DOAJ.** With 2-B, DOAJ becomes an option there. The 13 steps stay as they are.
-2. **Stage 1 suggested title keywords on DOAJ** in "What we take from the second test". 2-B replaces that. The search by meaning stays.
+**Your words (2026-12-22):**
+> "I don't think filters, we want filters like whatever paper is extracted. I just want it to have the metadata of the journal ranking, the publisher, and the other metadata. We can filter it out later using that metadata. So I think that is a better idea. So yeah, and I think we should remove Doge from our search base. We can work with OpenAlex. And yeah, for no abstract papers, you can, yes, you can include them, but mark them as well for the author."
+
+> "Approve with my changes"
+
+*("Doge" is DOAJ.)*
+
+**What this changes in our plan**
+1. **Step 2 of the 13 steps now uses OpenAlex only.** The 13 steps stay as they are.
+2. **Stage 1 suggested title keywords on DOAJ** in "What we take from the second test". That is removed. The search by meaning stays.
 3. **You mark good papers once before the references are followed.** Stage 1 had this as an optional round for new keywords (rule 7). It can be the same click.
-4. **A free key needs an account.** I will not make one. You would make it yourself, when we start to build.
+4. **Every paper carries its metadata from the start.** OpenAlex gives all of it except Q1/Q2. It only has a citation number for each journal. Stage 3 checks which ranking list we may use (ASK-08), and what a filter does with papers that have no ranking (ASK-09).
+5. **A free key needs an account.** I will not make one. You would make it yourself, when we start to build.
 
 **How sure we are**
 - **Fairly sure:** abstracts are missing for closed Elsevier and most closed Springer Nature papers · references help on hard topics and must not be used alone · journal rank is not a sign of quality · DOI alone is not enough to find doubles.
-- **Less sure:** the numbers 20, 200 and 600. They come from one hard topic · that DOAJ is not needed. In other fields, countries or languages it may matter more · the cost of one project.
+- **Less sure:** the numbers 20, 200 and 600. They come from one hard topic · that we lose little without DOAJ. In other fields, countries or languages it may matter more · the cost of one project.
 - **Not known:** how a free key behaves in real use · how much a map changes without closed papers · if withdrawn papers are missed by both OpenAlex and Retraction Watch.
 
 **What we could not read**
@@ -904,3 +912,4 @@
 | 2026-12-22 | The whole file reorganised in your format: questions, findings paper by paper, what we take, decision. |
 | 2026-12-22 | Stage 1: second test added (keywords, filters, search by meaning, DOAJ), with what we take from it. |
 | 2026-12-22 | Stage 2 written: findings, our own tests on a harder topic, and suggested choices 2-A to 2-F. Waiting for your yes. |
+| 2026-12-22 | Stage 2 confirmed by you: 2-A to 2-F, with your changes. DOAJ removed, no journal filters while collecting, metadata saved for every paper. |
