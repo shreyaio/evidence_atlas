@@ -105,6 +105,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-093 | Question | Does the project idea stay the same? | S00 (also S01) | Answered | - |
 | Q-094 | Requirement | Deep research on every internal part | S00 (also S03, S05, S11) | Answered | DEC-043, DEC-044 |
 | Q-095 | Question | Should the research come first? | S00 | Answered | DEC-044 |
+| Q-096 | Requirement | One research file, no new files | S00 | Answered | DEC-045 |
 
 ---
 
@@ -501,7 +502,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "are we having different architecture lanes for mind maps and the detail section, or are we going to have a base architecture and then two arms"
 - **What I understood:** Whether maps and details are two separate systems, or two arms of one shared base.
 - **Status:** New
-- **Answer:** not yet. First evidence is in [S00](sections/S00-foundation.md): graph search and normal search are good at different things. To be tested in R7.
+- **Answer:** not yet. First evidence is in [RESEARCH.md](RESEARCH.md#findings-foundation): graph search and normal search are good at different things. To be tested in R7.
 - **Decision:** -
 
 #### Q-042: RAG for mind maps
@@ -557,7 +558,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "I think Pydantic AI is good"
 - **What I understood:** You prefer Pydantic AI over LangGraph, because it is better at checking that answers fit a fixed structure (schema validation).
 - **Status:** New
-- **Answer:** not yet. A first comparison is in [S00](sections/S00-foundation.md), part 3. To be tested in R8.
+- **Answer:** not yet. A first comparison is in [RESEARCH.md](RESEARCH.md#findings-foundation). To be tested in R8.
 - **Decision:** -
 
 ---
@@ -782,7 +783,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "if the current framework actually good for, you know, going forward"
 - **What I understood:** Whether the old project's framework can carry Evidence Atlas.
 - **Status:** Answered
-- **Answer:** No. Its ideas are good, but it was built to group passages, not to find evidence for a question. The four biggest gaps are in [S00](sections/S00-foundation.md), part 1.
+- **Answer:** No. Its ideas are good, but it was built to group passages, not to find evidence for a question. The four biggest gaps are in [RESEARCH.md](RESEARCH.md#findings-foundation).
 - **Decision:** -
 
 #### Q-071: Better frameworks, and how they differ
@@ -791,7 +792,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "do we need to research some more better frameworks for retrieval quality, and how does it differ from our framework"
 - **What I understood:** Which better approaches exist for finding evidence, and how they compare with ours.
 - **Status:** Discussing
-- **Answer:** Yes, better approaches exist. A step-by-step comparison is in [S00](sections/S00-foundation.md), part 2. It is a first look. The final choice comes from our own tests.
+- **Answer:** Yes, better approaches exist. A step-by-step comparison is in [RESEARCH.md](RESEARCH.md#findings-foundation). It is a first look. The final choice comes from our own tests.
 - **Decision:** DEC-028
 
 #### Q-072: New repository or this one
@@ -800,7 +801,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "is it a good idea that I should continue working in this repository, or should I create a new repository with an entirely new project so that it is better that it does not mix"
 - **What I understood:** Whether to build Evidence Atlas here or start clean.
 - **Status:** Answered
-- **Answer:** Start a new one, and keep this one as an archive. Reasons are in [S00](sections/S00-foundation.md), part 4.
+- **Answer:** Start a new one, and keep this one as an archive. Reasons are in [RESEARCH.md](RESEARCH.md#findings-foundation).
 - **Decision:** DEC-027
 
 #### Q-073: Go through all the plans
@@ -818,7 +819,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "I think we need to do research on architecture behind retrieval quality"
 - **What I understood:** Do proper research on how good retrieval systems are built before we fix our design.
 - **Status:** Discussing
-- **Answer:** The plan has eight steps, and building the test comes first. See [S00](sections/S00-foundation.md), part 3. You approved it on 2026-12-22. The research itself has not started.
+- **Answer:** The plan has eight steps, and building the test comes first. See [RESEARCH.md](RESEARCH.md#findings-foundation). You approved it on 2026-12-22. The research itself has not started.
 - **Decision:** DEC-028, DEC-030
 
 #### Q-075: What we can reuse
@@ -836,7 +837,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "how do you think I should proceed here?"
 - **What I understood:** What the next steps are, and in which order.
 - **Status:** Answered
-- **Answer:** Five steps, in [S00](sections/S00-foundation.md), part 5.
+- **Answer:** Five steps, in [RESEARCH.md](RESEARCH.md#findings-foundation).
 - **Decision:** -
 
 #### Q-077: Update the files for the move
@@ -975,7 +976,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "i need you to also research for paper having very similiar frameworks and retrieval frameworks as well in start"
 - **What I understood:** Before the other steps, find papers that built something very similar to Evidence Atlas, and papers on retrieval frameworks, and learn from them.
 - **Status:** Answered
-- **Answer:** Added to the plan as step P00. Findings are in [S00-similar-work](sections/S00-similar-work.md): every part of the idea exists somewhere, but we did not find one project that does all of it with a score for each step. The suggested plan additions are accepted.
+- **Answer:** Added to the plan as step P00. Findings are in [RESEARCH.md](RESEARCH.md#findings-p00-similar-work): every part of the idea exists somewhere, but we did not find one project that does all of it with a score for each step. The suggested plan additions are accepted.
 - **Decision:** DEC-037, DEC-039
 
 #### Q-092: Search GitHub projects too
@@ -984,7 +985,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "also search for github repos"
 - **What I understood:** In P00, look for open projects on GitHub as well as papers.
 - **Status:** Answered
-- **Answer:** Done as part of P00. The closest one is RSCE. See [S00-similar-work](sections/S00-similar-work.md).
+- **Answer:** Done as part of P00. The closest one is RSCE. See [RESEARCH.md](RESEARCH.md#findings-p00-similar-work).
 - **Decision:** DEC-038, DEC-039
 
 #### Q-093: Does the project idea stay the same?
@@ -1013,6 +1014,15 @@ You asked for these in their own section, because everything else is built on th
 - **Status:** Answered
 - **Answer:** Yes. Each step starts with its research, and testing comes after. We research one step at a time, because the result of one step changes the questions of the next. P02 comes first: it shows which free AI services and papers we can really use, and that limits every later choice.
 - **Decision:** DEC-044
+
+#### Q-096: One research file, no new files
+- **Type:** Requirement
+- **Section:** S00
+- **In your words:** "dont keep creating new file for everything just update this in a specific file only"
+- **What I understood:** There are too many files. Research goes into RESEARCH.md, at the bottom, in sections. Final decisions are written only after you confirm them, and then the plan is updated. This must hold in every session.
+- **Status:** Answered
+- **Answer:** Done. The four separate research files are now one, and three folders are gone. The rule is in `CLAUDE.md`.
+- **Decision:** DEC-045
 
 ---
 
@@ -1124,7 +1134,7 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-38 | One score can look good and still mislead | Accuracy is high when most answers are "no link". F1 does not show whether themes were missed or invented. | Q-085 |
 | RISK-39 | Similar tools already exist | A map with quotes is no longer special by itself. What must set us apart is disagreement that is really found, and scores anyone can check. **Handled:** the plan now has extra tests for this in P10, P11 and P16 (DEC-039). | Q-091 |
 | RISK-40 | Test questions that copy the paper's words | They make word search look better than it is. Questions must be written in our own words, before looking at the passages. | Q-091 |
-| RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. **Handled:** the licence of each project is listed in [S00-similar-work](sections/S00-similar-work.md). Check it again before reusing anything. | Q-092 |
+| RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. **Handled:** the licence of each project is listed in [RESEARCH.md](RESEARCH.md#findings-p00-similar-work). Check it again before reusing anything. | Q-092 |
 | RISK-42 | Keyword expansion can make the search worse | An AI model may add words that sound right but pull the search off the topic. It must be tested against a search without expansion. | Q-094 |
 | RISK-43 | Open papers are not a fair sample | Some publishers give much less full text than others, so the map may lean towards some publishers without anyone noticing. | Q-095 |
 | RISK-44 | Free AI services may use what we send | On Google's free plan, people may read it and Google may use it to improve its products. Unpublished PDFs must never go there without a clear warning. | Q-095 |
@@ -1192,3 +1202,7 @@ I then gave four suggestions for P01: keep Version 1 small (1), test first in in
 I had added the research topics and suggested studying AI protocols right after P03. My question was: "Do you accept the research topics and this one change, so I can start P02?"
 
 > yes accept this and should we do the research first?
+
+After the P02 research, I suggested the open-licence rule (OPEN-11) and testing decision models (OPEN-12). My question was: "Do you accept both suggestions?" You first gave this rule. The two suggestions are still waiting.
+
+> ok i will tell you this first of all dont keep creating new file for everything just update this in a specific file only like if there is research md, in the bottom keep updating with section and also what you fpund and only the finalised decsions after confirming with me, right now we have tooo many documents scattering and building up, so we dont want that all the research items go on updating reaserch md and as the plan keeps coming together, the plan.md gets updated and can you add these instructions to claude,md so that for evry session i dont have to specify

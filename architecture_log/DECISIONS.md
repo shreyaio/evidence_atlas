@@ -37,7 +37,7 @@ These come from what you have told me directly.
 | DEC-027 | 2026-12-22 | **Evidence Atlas gets a new repository**, which you create. The planning files move there. The old code does not. The old repository stays as an archive. **Done:** it is `evidence_atlas`. *(Q-072, Q-077)* | S00, S24 |
 | DEC-028 | 2026-12-22 | **We research retrieval before choosing its design.** The tools named in earlier plans are candidates only. *(Q-071, Q-074)* | S00, S05, S22 |
 | DEC-029 | 2026-12-22 | **The carry-over list is approved** ([UNDERSTANDING.md](../UNDERSTANDING.md), Part A): keep the ideas, write new code. Tools marked "test first" or "open" still need their test or decision. *(Q-075, was OPEN-05)* | S00, S24 |
-| DEC-030 | 2026-12-22 | **The research plan is approved** (R1 to R8 in [S00](sections/S00-foundation.md)), starting with the test set (R1). *(Q-074, was OPEN-06)* | S00, S05, S22 |
+| DEC-030 | 2026-12-22 | **The research plan is approved** (R1 to R8 in [RESEARCH.md](RESEARCH.md#findings-foundation)), starting with the test set (R1). *(Q-074, was OPEN-06)* | S00, S05, S22 |
 | DEC-031 | 2026-12-22 | **The base comes before the screens.** We first prove in the terminal that finding evidence and themes works well. No frontend until then. *(Q-080, Q-083)* | S00, S20, S22, S24 |
 | DEC-032 | 2026-12-22 | **We measure the base** with accuracy, precision, recall and F1, and check that evidence comes back in the correct order. The researcher also validates the results personally. Extra scores may be added. *(Q-084, Q-085)* | S05, S22, S25 |
 | DEC-033 | 2026-12-22 | **Every confirmation follows a fixed documentation protocol**, with a router file for Claude. The architecture document is final only when every part is confirmed. *(Q-088 to Q-090)* | S00, S24 |
@@ -52,6 +52,7 @@ These come from what you have told me directly.
 | DEC-042 | 2026-12-22 | **Claims and themes replace the "codes" of the old project.** There is no separate layer of codes. *(ASK-49)* | S06, S25 |
 | DEC-043 | 2026-12-22 | **The research goes deep, not short.** Every part is studied before it is tested, including the best keywords, keyword pairs, keyword expansion, AI protocols and instructions. *(Q-094, ASK-45)* | S00, S03, S11 |
 | DEC-044 | 2026-12-22 | **The research topics in [RESEARCH.md](RESEARCH.md) are accepted, and each step is researched before it is tested.** Topics P12.1 to P12.5 and P12.10 (AI protocols) are studied right after P03. The limit of 3 to 5 options is only for tests, and a second round is allowed when the first gives no clear answer. *(Q-094, Q-095, was OPEN-10)* | S00, S11 |
+| DEC-045 | 2026-12-22 | **No new documents. All research goes into [RESEARCH.md](RESEARCH.md)**, at the bottom, one section for each step, with test results. A final decision is written only after your yes, and then [PLAN.md](PLAN.md) is updated. The rule is in `CLAUDE.md`, so it holds in every session. *(Q-096)* It replaces the parts of the documentation protocol that made a file for each section, step and test. | S00 |
 
 ## Waiting for you
 
@@ -64,13 +65,13 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 | OPEN-03 | Where does the graph live: Neo4j (a graph database), or Postgres (a regular database)? | Decide in S08. The earlier plan leaned to Postgres because free Neo4j goes to sleep when unused. | S08, S19 |
 | OPEN-04 | Do people need to sign in, or is Version 1 for one person on their own machine? | Decide early, because it changes how keys and data are stored | S21 |
 | OPEN-05 | Do you approve the carry-over list in [UNDERSTANDING.md](../UNDERSTANDING.md), Part A? | Yes: keep the ideas, write new code. **Approved, see DEC-029** | S00, S24 |
-| OPEN-06 | Do you approve the research plan (R1 to R8) in [S00](sections/S00-foundation.md)? | Yes, starting with the test set (R1). **Approved, see DEC-030** | S00 |
+| OPEN-06 | Do you approve the research plan (R1 to R8) in [RESEARCH.md](RESEARCH.md#findings-foundation)? | Yes, starting with the test set (R1). **Approved, see DEC-030** | S00 |
 | OPEN-07 | Do you approve the 20 steps and their order in [PLAN.md](PLAN.md)? | Yes, with a look at the order again after P04. **Approved, see DEC-035** | S00, S24 |
 | OPEN-08 | Do you approve the main objective in [PLAN.md](PLAN.md), part 1? | Yes. **Approved, see DEC-036** | S01 |
-| OPEN-09 | Do you accept the suggested additions to the plan in [S00-similar-work](sections/S00-similar-work.md), part 4, and is P00 finished? | Yes. The order of the steps stays the same. **Approved, see DEC-039** | S00, S05 |
+| OPEN-09 | Do you accept the suggested additions to the plan in [RESEARCH.md](RESEARCH.md#findings-p00-similar-work), and is P00 finished? | Yes. The order of the steps stays the same. **Approved, see DEC-039** | S00, S05 |
 | OPEN-10 | Do you accept the research topics in [RESEARCH.md](RESEARCH.md), and studying AI protocols right after P03 instead of at P12? | Yes. P04 and P05 already use an AI model, so they need first protocols. **Approved, see DEC-044** | S00, S11 |
-| OPEN-11 | Which paper text may we send to an outside AI company? | Full text only when the paper has a clear open licence. For all others, the summary, shown with the "Summary only" badge. See part 7 of the [P02 research](research/P02-reality-check.md). | S02, S10, S13 |
-| OPEN-12 | Do we add "decision models" (AI that only answers yes or no, a choice or a score) to our tests? | Yes, as one candidate for judging jobs, not as the choice. See part 4 of the [P02 research](research/P02-reality-check.md). | S03, S05, S07, S10 |
+| OPEN-11 | Which paper text may we send to an outside AI company? | Full text only when the paper has a clear open licence. For all others, the summary, shown with the "Summary only" badge. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). | S02, S10, S13 |
+| OPEN-12 | Do we add "decision models" (AI that only answers yes or no, a choice or a score) to our tests? | Yes, as one candidate for judging jobs, not as the choice. See the [P02 findings](RESEARCH.md#findings-p02-reality-check). | S03, S05, S07, S10 |
 
 ## Places where our own documents disagree
 
@@ -86,7 +87,7 @@ We must settle these, so they do not become hidden mistakes.
 
 ## Notes to remember
 
-- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039, DEC-043 and DEC-044 do not change the product, only how we work. DEC-040 and DEC-041 were added to the spec. DEC-042 needs no change there, because the spec never used codes. Where something is agreed but its details are open, the spec says so.
+- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039, DEC-043 to DEC-045 do not change the product, only how we work. DEC-040 and DEC-041 were added to the spec. DEC-042 needs no change there, because the spec never used codes. Where something is agreed but its details are open, the spec says so.
 - **If we reuse the old checking code, fix this first.** `utils/nli_verifier.py` reads the checking model's three scores in the wrong order: it takes the "neutral" score as "supports", and "supports" as "neutral". The [model's documentation](https://github.com/UKPLab/sentence-transformers/blob/master/docs/cross_encoder/pretrained_models.md) gives the order as contradiction, entailment, neutral. Past groundedness results are therefore unreliable. Not fixed, because the old code is not carried over. See B-44 in [UNDERSTANDING.md](../UNDERSTANDING.md).
 
 ## Form for a full entry

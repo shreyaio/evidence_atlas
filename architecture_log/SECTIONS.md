@@ -10,7 +10,7 @@ S25 and S26 were added after your second batch of questions. They have the highe
 
 | Section | Name | Group | Status |
 |---|---|---|---|
-| S00 | [Foundation](sections/S00-foundation.md) | Start | In discussion |
+| S00 | [Foundation](RESEARCH.md#findings-foundation) | Start | In discussion |
 | S01 | Product scope | Start | In discussion |
 | S02 | Paper sources and connections | A | In discussion |
 | S03 | Understanding the question and choosing papers | A | Collecting questions |
@@ -63,7 +63,7 @@ This picture is a first sketch. Whether maps and details share one base is still
 ## Start
 
 ### S00: Foundation
-The base for everything else: the framework, the tools and the new repository. Details are in [its own file](sections/S00-foundation.md).
+The base for everything else: the framework, the tools and the new repository. Details are in [RESEARCH.md](RESEARCH.md#findings-foundation).
 
 **To settle:**
 - Whether the old framework is good enough *(Q-070, answered: no)*

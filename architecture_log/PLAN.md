@@ -2,7 +2,7 @@
 
 **Status:** Approved (DEC-035) · **Last updated:** 2026-12-22
 
-This is the working list. It says what we confirm, in which order, and what "confirmed" means. How each result gets written down is in the [documentation protocol](README.md#documentation-protocol). What we study before each test is in [RESEARCH.md](RESEARCH.md).
+This is the working list. It says what we confirm, in which order, and what "confirmed" means. How each result gets written down is in the [documentation protocol](README.md#documentation-protocol). What we study and find is in [RESEARCH.md](RESEARCH.md). Only choices you confirmed are written here as final (DEC-045).
 
 ---
 
@@ -39,12 +39,12 @@ The app screens come after both are proven in the terminal (DEC-031).
 
 ## 3. The board
 
-Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are the approved research steps in [S00](sections/S00-foundation.md).
+Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are the approved research steps in [RESEARCH.md](RESEARCH.md#findings-foundation).
 
 | Done | Step | What we confirm | Section | Research | Result |
 |---|---|---|---|---|---|
 | | **Stage 1: agree and check the ground** | | | | |
-| [x] | P00 | Papers and GitHub projects with similar frameworks and retrieval frameworks | S00, S05 | - | [Findings](sections/S00-similar-work.md), DEC-039 |
+| [x] | P00 | Papers and GitHub projects with similar frameworks and retrieval frameworks | S00, S05 | - | [Findings](RESEARCH.md#findings-p00-similar-work), DEC-039 |
 | [x] | P01 | Main objective, first field, size of Version 1 | S01 | - | DEC-036, DEC-040 to DEC-043 |
 | [ ] | P02 | Reality check: papers, full texts, free AI limits | S02, S10 | - | - |
 | [ ] | P03 | Answer key and scoring rules | S22 | R1 | - |
@@ -95,7 +95,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Added:** count full texts and summaries separately. *(DEC-039)*
 - **Why so early:** if most papers offer only a summary, or the free calls run out, the design must change. This is cheap to learn now and expensive later.
 - **Done when:** we have real counts, and a yes or no on whether the plan still fits
-- **Research:** written, see [P02 research](research/P02-reality-check.md). It fits, with conditions. Waiting for OPEN-11, OPEN-12 and ASK-52.
+- **Research:** written, see [P02 research](RESEARCH.md#findings-p02-reality-check). It fits, with conditions. Waiting for OPEN-11, OPEN-12 and ASK-52.
 - **Closes:** ASK-50, ASK-52, ASK-53 · RISK-33, RISK-43, RISK-44
 
 **P03. Answer key and scoring rules**
@@ -226,7 +226,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Research first:** pausing for approval, restarting, storage, cost and privacy. [Topics](RESEARCH.md#4-all-other-steps)
 - **Settle:** Pydantic AI or LangGraph, Neo4j or Postgres, sign-in or single user
 - **Why last:** these do not change whether the right evidence is found. Plain scripts are enough until here.
-- **Done when:** `ARCHITECTURE.md` is complete and you approve it. Then the screens begin.
+- **Done when:** all confirmed choices in this plan fit together and you approve them. Then the screens begin. Whether they also get a separate `ARCHITECTURE.md` is your choice at that point (DEC-045).
 - **Closes:** Q-014, Q-047, Q-074, Q-082, Q-090 · OPEN-03, OPEN-04 · ASK-15, ASK-22
 
 ---
@@ -278,3 +278,4 @@ Not started until P20 is done. Everything stays logged, so nothing gets lost.
 | 2026-12-22 | P01 finished (DEC-040 to DEC-043). "Research first" added to every step, with the topics in RESEARCH.md. Studying AI protocols earlier is proposed in OPEN-10. |
 | 2026-12-22 | OPEN-10 accepted (DEC-044): AI protocols are studied before P04. P02 started with its research. |
 | 2026-12-22 | P02 research written: real counts of open papers, free AI limits and publisher rules. |
+| 2026-12-22 | All research moved into RESEARCH.md. Confirmed choices are written in this plan (DEC-045). |

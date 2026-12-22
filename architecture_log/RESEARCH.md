@@ -1,4 +1,6 @@
-# Research plan: what we study before we test
+# Research: what we study, and what we found
+
+> **This is the only file for research** (DEC-045). Parts 1 to 5 say what we study. [The findings](#findings-step-by-step) are at the bottom, one section for each step.
 
 **Status:** Agreed (DEC-043, DEC-044) · **Last updated:** 2026-12-22
 
@@ -9,10 +11,10 @@
 ## 1. How we research one step
 
 1. **Study widely.** Read papers, GitHub projects and official documentation on every topic of the step.
-2. **Write it down** in `research/Pxx-short-name.md`: what works, what fails, for whom, how sure we are, and what we did not read. Always with links.
+2. **Write it down at the bottom of this file**, in the section of the step: what works, what fails, for whom, how sure we are, and what we did not read. Always with links.
 3. **Make a short list.** At most 3 to 5 options go on to the test, each with a reason. The others are listed with why they were left out.
 4. **Test them on our own questions**, as described in PLAN.md.
-5. **You decide.** Only then is the step confirmed.
+5. **You decide.** Only then does the final decision go into the step's section here, and into [PLAN.md](PLAN.md).
 
 **A topic is done when** we know the realistic options, at least one known weakness of each, and how we will test them.
 
@@ -50,7 +52,7 @@ A paper that is never found can never appear in the map. So this comes before ev
 |---|---|---|
 | P05.9 | **Pairing.** Split the question into its main ideas, put similar words together with OR, and join the ideas with AND. Is it better to use pairs, three together, or many small searches? | ⬜ |
 | P05.10 | **Excluding words.** NOT can silently remove good papers and opposing evidence. When is it safe? | ⬜ |
-| P05.11 | **What OpenAlex can really do.** Exact phrases, words near each other, which fields are searched, and the longest search allowed. Also DOAJ. Known: searches with more than 5 AND, OR or NOT are limited to 1 or 2 a second ([P02](research/P02-reality-check.md)). | 🟨 |
+| P05.11 | **What OpenAlex can really do.** Exact phrases, words near each other, which fields are searched, and the longest search allowed. Also DOAJ. Known: searches with more than 5 AND, OR or NOT are limited to 1 or 2 a second ([P02](#findings-p02-reality-check)). | 🟨 |
 | P05.12 | **Weights.** How much the question, scope and keywords each count *(Q-004)*. | ⬜ |
 | P05.13 | **Fair keywords.** "Benefits of remote work" finds mostly good news. Which neutral and opposing words must be added so both sides are found? | ⬜ |
 
@@ -129,7 +131,7 @@ The same method applies. These lists grow when a step starts.
 
 | Step | What we find out first |
 |---|---|
-| **P02** Reality check · 🟨 [findings](research/P02-reality-check.md) | Limits of each free AI service and data source, now and what they did when limits changed · how many papers in our field are open · what publishers allow · quality of ready-parsed text |
+| **P02** Reality check · 🟨 [findings](#findings-p02-reality-check) | Limits of each free AI service and data source, now and what they did when limits changed · how many papers in our field are open · what publishers allow · quality of ready-parsed text |
 | **P03** Answer key | How experts mark evidence, claims and themes · how many questions give a trustworthy score · how to mark alone without fooling yourself · which review papers and public tests we can use · when two themes count as the same |
 | **P04** Simple chain | The plainest respected choice for each step · which records to keep so a test can be repeated · how RSCE is built |
 | **P06** Reading papers | Two columns, tables, figures, footnotes, scanned pages · finding Methods and Results · page numbers for quotes · hidden text |
@@ -157,7 +159,7 @@ The same method applies. These lists grow when a step starts.
 
 ---
 
-## Sources
+## Sources for parts 2 and 3
 *Seen on 2026-12-22. For 1 to 5 and 9 to 11 we read the summary (abstract). For 6 to 8 we only saw search results.*
 
 1. [AI query expansion fails for unfamiliar and ambiguous queries](https://arxiv.org/abs/2505.12694) (2025)
@@ -177,4 +179,477 @@ Tools named above: [litsearchr](https://github.com/elizagrames/litsearchr), [Key
 ## Change history
 | Date | Change |
 |---|---|
+| 2026-12-22 | Created: first answer on the old framework, first look at the evidence, research plan |
+| 2026-12-22 | Carry-over list and research plan approved |
+| 2026-12-22 | Files moved to the new repository |
+| 2026-12-22 | Linked to the new plan. The base comes before the screens (DEC-031). |
+| 2026-12-22 | Plan approved. Similar papers are researched first (DEC-037). |
+| 2026-12-22 | Similar work written up in its own file |
+| 2026-12-22 | Similar work accepted, P00 finished (DEC-039) |
+| 2026-12-22 | Research goes deep (DEC-043), with topics for every step in RESEARCH.md |
+| 2026-12-22 | Created: papers and GitHub projects compared, changes to the plan suggested |
+| 2026-12-22 | Additions accepted, P00 finished (DEC-039) |
 | 2026-12-22 | Created, with a first look at keywords and AI instructions |
+| 2026-12-22 | All research moved into this one file (DEC-045): the foundation, similar work (P00) and the reality check (P02) |
+
+---
+
+# Findings, step by step
+
+*New findings go at the bottom. Each step has one section, and source numbers such as [1] belong to that section only.*
+
+---
+
+## Findings: Foundation
+
+**Status:** In discussion · **Last updated:** 2026-12-22
+
+This section comes before all others. It answers three things: is the old framework good enough, where do we build, and what must we research before choosing our tools?
+
+**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-095 · **Decisions:** DEC-027 to DEC-031, DEC-033, DEC-035, DEC-037 to DEC-039, DEC-043, DEC-044
+
+**Final decisions:** a new repository (DEC-027), tools are chosen only after a test (DEC-028), the carry-over list (DEC-029), the research steps R1 to R8 (DEC-030)
+
+### Is the old framework good enough for retrieval?
+
+**No. Its ideas are good, but its retrieval is not enough for Evidence Atlas.**
+
+The main reason is that it was built for a different job. The old project **grouped** passages into themes. It never had to find the best passages for a question somebody typed. That is the heart of Evidence Atlas, and it does not exist there.
+
+The four biggest gaps:
+
+1. **No real question search.** It has no word search inside papers and no careful second ranking. The file meant for this (`retrieval/rag.py`) is empty.
+2. **It throws text away before searching.** It keeps at most 15 passages from a full paper, then drops every passage that scores below a cut-off. Evidence that was dropped can never be found.
+3. **Its search for opposing evidence looks in the wrong place.** It looks for passages that are only slightly similar to a claim. But a paper that disagrees usually talks about the same thing in the same words, so it is very similar. The old plan admits this weakness.
+4. **Its checking step reads the wrong score.** See defect B-44 in [UNDERSTANDING.md](../UNDERSTANDING.md).
+
+**The later proposal in [PRODUCT_DIRECTION_V2.md](../PRODUCT_DIRECTION_V2.md) is much better.** It adds word search, a second ranking and a separate search for opposing evidence. But its tools were picked by reasoning, and nothing was tested on our kind of papers. So we treat it as a list of candidates, not as the answer.
+
+### How the options compare
+
+| Step | Old project | Later proposal (V2) | What a first look at current evidence says |
+|---|---|---|---|
+| **Find papers** | One word search per topic, first 50 results | OpenAlex and DOAJ, then a relevance filter | OpenAlex now also offers search by meaning. It is still in beta, with at most 50 results per search [1]. On a test with AI papers, the best meaning-based search found far more of the right papers than word search did [2]. |
+| **Read papers** | Plain text only, no sections | Find sections such as Methods and Results | In a 2023 test of tools, only GROBID did well at finding sections (score 0.74 of 1). The old tool, PyMuPDF, could not find them at all [3]. OpenAlex says it offers ready-parsed text for many open papers [1], which could save us this work. |
+| **Split into passages** | Fixed size, may cut mid-sentence | Compare five methods | A large 2026 test found that simple fixed-size cutting did poorly, and grouping whole paragraphs did best [4]. Another found that the best method depends on the task [5]. |
+| **Search by meaning** | SPECTER2 on passages | bge-small, with SPECTER2 as a comparison | SPECTER2 was made for whole papers (title and summary), not for passages. For short questions it needs a special add-on [6], which the old project did not use. Newer small models exist and should be tested. |
+| **Search by words** | None inside papers | Yes, merged with search by meaning | Worth keeping as a partner, since it catches exact terms and names. To be tested on our papers. |
+| **Second ranking** | None | Small ranking model | Ai2 ScholarQA and OpenScholar, two leading research assistants, both use one [7][8]. |
+| **Follow citations** | None | Yes, through OpenAlex | PaperQA2, another strong system, uses citations to find extra papers [9]. |
+| **Find opposing evidence** | Slightly similar passages | Search for the opposite of the claim | Still hard for everyone. Systems that did well on a small test lost at least 15 points on a larger, more realistic one [10]. We must measure this honestly. |
+| **Use the graph in search** | No, the graph is only an output | Partly | Studies find that graph search and normal search are good at **different** things: graphs for broad questions, normal search for exact facts [11]. This matters for Q-041 and Q-042. |
+| **Measure quality** | Grouping quality only | Test each step on and off | Nothing measured whether the right evidence was found. This comes first in the new project. |
+
+This was a **first look, not full research**. Most points come from summaries of the sources, and none has been tested by us.
+
+### What we need to research
+
+*Plan approved on 2026-12-22 (DEC-030). The detailed topics for each step are in parts 2 to 4 above.*
+
+**The most important rule: build the test before choosing the tools.** Otherwise we are only guessing.
+
+| Step | What we find out | How |
+|---|---|---|
+| **R1. Build the test set** | What "good retrieval" means for us | Our own questions, with the right papers and passages marked by a person. Public tests too: LitSearch for finding papers, SciFact for checking claims. |
+| **R2. Finding papers** | Word search, meaning search, or both? | Count how many of the right papers each one finds |
+| **R3. Reading and splitting** | Can we use OpenAlex's parsed text? Which splitting method? | Compare on the same papers |
+| **R4. Search and second ranking** | Which small models work best without a GPU? | Test candidates on quality, speed and memory |
+| **R5. Opposing evidence and checking** | Which method finds real disagreement, and which checker can we trust? | SciFact, plus our own marked examples |
+| **R6. Finding themes** | Is the old grouping method (BERTopic) good, or is there a better one? | Compare with themes marked by people |
+| **R7. Using the graph** | Does it improve answers, and for which questions? | Same questions, with and without the graph |
+| **R8. App framework** | Pydantic AI, LangGraph, both or neither? | Build one small task that pauses for approval and survives a restart |
+
+**How we choose:**
+- Change one thing at a time.
+- It must run on a normal laptop without a GPU.
+- If two options are nearly equal, take the simpler one.
+- Write down what failed, not only what won. This becomes part of the public trust page.
+
+**On Pydantic AI and LangGraph (Q-047):** they overlap less than it seems. Pydantic AI is strongest at making sure answers fit a fixed form. LangGraph is strongest at running long steps that pause and continue. According to several comparisons, both now support pausing for approval and surviving a restart [12]. So Pydantic AI looks possible as the only one, but R8 should prove it.
+
+### Same repository or a new one?
+
+**A new one (DEC-027).**
+
+- The product is different: a tool for researchers, not a pipeline for one study.
+- The core has to be rebuilt anyway.
+- All three AI models set in the old code have been shut down by Groq [13], at least for free accounts, so it cannot run as it is.
+- The old README describes a different project and would confuse visitors.
+- A clean start lets every decision in this log lead to the code.
+
+**Keep the old repository. Do not delete it.** Mark it as archived. The old plans now exist only in its history.
+
+### How to proceed
+
+> The detailed steps are now in [PLAN.md](PLAN.md) (DEC-035). It keeps R1 to R8 and says where each one belongs.
+
+1. ~~Create the new repository and copy the files listed in the [log README](README.md#moving-to-the-new-repository).~~ Done on 2026-12-22.
+2. The size of Version 1 is settled (DEC-040). The carry-over list and the research plan are already approved (DEC-029, DEC-030).
+3. Do R1, then R2 to R5. These decide the base.
+4. Then design the other sections in the order given in [SECTIONS.md](SECTIONS.md). R6 goes with S25, R7 with S08, and R8 with S20.
+
+### Still open
+- ASK-43, ASK-44
+- What score is good enough for each test? To be agreed in P03, before any test runs.
+
+### Sources
+1. OpenAlex: [semantic search](https://developers.openalex.org/guides/semantic-search), [announcements](https://blog.openalex.org)
+2. [LitSearch](https://arxiv.org/abs/2407.18940) (2024)
+3. [Benchmark of PDF extraction tools for academic papers](https://arxiv.org/abs/2303.09957) (2023)
+4. [Study of 36 splitting methods](https://arxiv.org/abs/2603.06976) (2026)
+5. [Study on repeating chunking results](https://arxiv.org/abs/2602.16974) (2026)
+6. [SPECTER2](https://github.com/allenai/SPECTER2)
+7. [Ai2 ScholarQA](https://arxiv.org/abs/2504.10861) (2025)
+8. [OpenScholar](https://arxiv.org/abs/2411.14199) (2024)
+9. [PaperQA2](https://arxiv.org/abs/2409.13740) (2024)
+10. [SciFact-Open](https://arxiv.org/abs/2210.13777) (2022)
+11. [RAG vs. GraphRAG](https://arxiv.org/abs/2502.11371) and [When to use Graphs in RAG](https://arxiv.org/abs/2506.05690) (2025)
+12. [Pydantic's own comparison](https://pydantic.dev/docs/ai/comparisons/vs-langchain-langgraph/) and [ZenML's](https://www.zenml.io/blog/pydantic-ai-vs-langgraph). The first is written by the makers of Pydantic AI.
+13. [Groq's list of retired models](https://console.groq.com/docs/deprecations)
+
+---
+
+## Findings: P00 similar work
+
+**Status:** Finished (DEC-039) · **Last updated:** 2026-12-22
+
+This is the result of step P00 in the [plan](PLAN.md). It answers three things: who already built something like Evidence Atlas, what worked and what failed for them, and what that changes for us.
+
+**Questions:** Q-091, Q-092 · **Final decision:** the additions under "What changes in the plan" are accepted (DEC-039)
+
+**We tested nothing ourselves here.** Every score below was reported by the makers, on their own data. Scores from different projects cannot be compared with each other.
+
+### The short answer
+
+1. **The idea is not new. Every single part of it exists somewhere.** At least one small open project, RSCE, already goes from a question to a graph of supporting and conflicting claims with checked quotes.
+2. **We did not find one project that does all of it together**: themes, for and against, exact quotes, editing by the researcher, and a published score for each step. This was one round of searching, so it means "we did not find", not "nobody has".
+3. **The weak spot is the same almost everywhere: finding and judging disagreement.** Several projects have a "contradicts" link. The ones that measured it honestly often got poor scores.
+4. **So our difference cannot be the map. It has to be proof**: disagreement that is really found, and scores anyone can check. This supports our plan to prove the base first.
+
+### The closest matches
+
+| Project | What it does | What it reports | What is missing for us |
+|---|---|---|---|
+| **RSCE** [G1], code, biomedical | Question → PubMed papers → claims with a checked quote → similar claims paired → small checker → AI judge → graph | Its checker found only **44%** of real contradictions, but 87% of what it flagged was right (338 pairs) | No themes. Only the checker was scored, not the whole chain. |
+| **Atlas of Human-AI Interaction** [1], MIT Media Lab | 308,802 findings from 31,741 papers, as "X increases Y". Every finding links to its source sentence. Overview first, then details. | Small user study: 5 people with it, 5 without. The makers claim no statistical difference. | A fixed collection, not your own question. The authors say experts still need to check the extracted findings. |
+| **AskChem** [2][G2], chemistry | 2.4 million claims, each with exact quote and DOI. The **claim** is what gets searched. | 97.9% of 146 checked links had the right type. How many links were missed was not measured. | Search tool for one field, not a map per question |
+| **ClaimSpect** [3][G3] | Takes one claim, splits it into a tree of aspects, and shows for, neutral and against for each, with papers | 85 to 89% of the viewpoints checked by people had a supporting passage, but only 28 were checked at that setting | Starts from a claim, not a question |
+| **Typed Claim Network** [4] | 8,260 links that say how one paper judges another | Better for summarising opinions about a paper. **No clear gain** for answering questions. | About papers judging papers, not findings against findings |
+| **claim-conflict-finder** [G4], code | Compares claims and says **why** papers differ: other people studied, other data, other method | No score given | An add-on for AI coding tools. Nothing measured. |
+| **ClaimTrace** [G5], code | Claims and quotes in plain files. A script rejects any quote that is not in the source. A person approves before saving. | Used on 1,124 papers, says the maker. No accuracy score. | No question search, no map |
+| **DimInd** [5] and **MindTrellis** [6] | Tables and theme trees from papers; a graph that user and AI build together | Less effort for users (23 and 12 people) | They study the screen, not whether the content is right |
+
+**Two things you should know:**
+- **The name and the field overlap.** The MIT "Atlas" covers human-AI interaction, which sits inside our first field (DEC-041, was OPEN-02). I still suggested that field: it gives us something to compare with. The name is a separate choice (ASK-51).
+- **What we can reuse.** RSCE, AskChem, claim-conflict-finder and ClaimTrace allow reuse (MIT licence), as do ClaimSpect, Ai2 ScholarQA, PaperQA and OpenScholar (Apache 2.0). Four projects below have **no licence**, so we may learn from them but not copy their code (RISK-41).
+
+### What we learned, step by step
+
+#### Finding the right passages (P03, P07, P08, P09)
+
+- **How the test questions are written can decide the winner.** In one project [G6], word search put the right passage first for 63% of questions that an AI wrote while looking at the passage, but only 20% of questions in a person's own words. Meaning search did the reverse: 39% and 60%. The second set had only 15 questions, so this is a hint, not proof.
+- **Merging both searches is not always better.** In three projects the usual merging method (RRF) did **worse** than word search alone [G6][G7][G8]. But their test questions were close to the paper's own wording, which helps word search. On questions in a person's own words, merging did better [G6]. One project now hands the best 10 of each search to the second ranking, without merging the scores [G6].
+- **The second ranking was the biggest gain in one project** (right passage first: 27% to 71%) [G8]. But it is slow without a GPU: about 3 seconds for 16 passages on a laptop [G6], about 12 seconds for 50 [G7].
+- **Passage size mattered less than the search method** [G7]. Good sizes were around 200 to 350 words [G6][G7]. Ai2 ScholarQA uses 480 word pieces, cut at sentence and section ends [7]. Adding the paper title and section name to each passage helped word search a little [G7].
+
+#### Finding opposing evidence (P10)
+
+- **Searching for the opposite of a claim, which is our plan, did very badly in the one direct test we found** [8]. Merging 25 opposite-worded searches scored 0.02 of 1 for opposing evidence. Fetching many passages by word search and then filtering for words like "not" and "no effect" scored 0.75.
+- That was biomedical text. A filter for "not" would also miss disagreement written without such words, for example "decreased" against "increased". So we test it, we do not copy it.
+
+#### Checking: does the quote back the claim? (P11, P14)
+
+- **A small checker alone is not enough.** Used without training, small checkers failed in opposite ways. One missed over half of the contradictions [G1]. Another found 89% of them, but only 15% of its alarms were right [9].
+- **A free, mid-sized AI model did better**: Qwen3 8B scored 0.78 (F1) on contradictions in the same test [9]. Making both agree did **not** help.
+- **A very small AI model did badly.** In one project only 5 of 25 "contradicts" links were right. 17 of the 25 really agreed [G9]. We recounted this from its label file.
+- **Short passages beat whole papers.** Given the full paper, the AI models found at most 1 of 13 known contradictions. Given only the right section, the best found 12 of 13 [10].
+- **"Goes against" is chosen too rarely when the AI is free to choose.** In one study only 0.4% of links inside a paper were labelled "contradicts" [11].
+
+#### Claims and quotes (P12, P13)
+
+- **Exact quotes can be enforced by a simple script.** In one project 99.3% of quotes were word-for-word correct after one repair round [G10]. But a real quote can still be used for the wrong point, so P11 stays necessary.
+- **Direction is easy to get wrong.** The same project mixed up "increases" and "decreases" so often that its author does not trust the signs in the graph [G10]. We should store the direction as its own field and test it separately.
+- **Store who was studied and how.** In that project's expert labels, one idea was supported in 25 of 34 observation studies but only 4 of 13 experiments [G10]. Without the study type, that looks like disagreement when it may not be.
+- **Bad claims cause bad links.** Paper titles were mistaken for claims and later became false contradictions [G9].
+
+#### Themes and the map (P03, P15, P16)
+
+- **Expert-made themes already exist to test against.** TaxoBench has 72 survey papers with their theme trees and 3,815 papers [12]. CS-TaxoBench has 460 trees [13]. Both are computer science.
+- **This is hard.** The best AI research agent found only 20.9% of the papers that experts used [12].
+- **A graph can lose to a simpler or a broader method.** The Typed Claim Network did not clearly beat normal search for questions, and lost to GraphRAG on variety of sources, though at about one twentieth of the cost [4].
+
+#### Scoring (P03, P19)
+
+- **Locked questions matter.** One project improved from 53% to 67% on its practice set, then **fell** from 49% to 42% on questions it had not seen [G11].
+- **AI judges are too kind.** One rated 85.5% of answers correct when 74.8% were [G10].
+
+### What changes in the plan (accepted, DEC-039)
+
+The order of the steps stays the same. These are extra things to test or rules to add. They are now written into [PLAN.md](PLAN.md). No tool is chosen by this: every option still needs its test.
+
+| Step | Change |
+|---|---|
+| P02 | Count full texts **and** summaries separately. The MIT Atlas got full text for 81% of the open papers it wanted. |
+| P03 | Write test questions in your own words **before** looking at the passages. Mark claim direction, who was studied, and study type. |
+| P07 | Test passages of about 200 and 350 words, cut at sentence and section ends, with and without title and section name. |
+| P08 | Always show word search alone as a comparison. Test "best 10 of each" beside the usual merging. |
+| P09 | Test how many passages to re-rank (about 16, 20 and 50), and report seconds per question. |
+| P10 | Add a third option: fetch many passages, then filter and check them sentence by sentence. Treat "search for the opposite" as the doubtful option. |
+| P11 | Compare a small checker, a free mid-sized AI model, and small checker first with AI second. Always show missed and false contradictions separately. |
+| P13 | Reject any claim whose quote is not word for word in the paper. Store direction, people studied and method as separate fields. |
+| P14 | Add the reason for a difference: other people, other method, other conditions, or a real conflict. |
+| P15 | Use TaxoBench or CS-TaxoBench as a public test beside our own marked themes. |
+| P16 | Count missed links too, not only wrong ones. AskChem measured only the wrong ones. |
+
+**One thing to try early:** run RSCE on one of its own topics, as an extra comparison in P04. It is the nearest thing to our chain, it runs from the terminal, and its licence allows it. It needs a free Gemini key and only covers biomedical papers.
+
+### What was read, and how closely
+
+| How closely | Which |
+|---|---|
+| Main text of the paper, not every appendix | [1] to [4], [7], [8], [9], PaperQA2 [14] |
+| Only the parts about contradictions | [10], [11] |
+| Only the opening pages | [5], [6], [12], [13], OpenScholar [15], and four more: ResearchPulse, SciRerankBench, Crase, DeepSciVerify |
+| Project description, plus some code or result files | [G1], [G2], [G4], [G7], [G9], [G10] |
+| Project description only | [G3], [G5], [G6], [G8], [G11] |
+
+**Limits:** we did not run any of these projects. Paid tools such as Elicit, Consensus and scite were not studied. GitHub search shows only what its words match, so good projects may be missing. ScholarLens [G8] mixes expected values with measured ones in its tables, so we used only its measured search scores.
+
+**Bigger projects worth knowing:** PaperQA (about 9,800 stars) and OpenScholar (about 1,700) for answering questions from papers, Ai2 ScholarQA for a full open chain, and DeTAILS and pakhom for finding themes in text with a person in control.
+
+### Sources
+
+**Papers**
+1. [Atlas of Human-AI Interaction](https://arxiv.org/abs/2509.25499)
+2. [AskChem](https://arxiv.org/abs/2607.28618) (2026)
+3. [ClaimSpect](https://arxiv.org/abs/2506.10728) (2025)
+4. [Typed Claim Network](https://arxiv.org/abs/2605.30966) (2026)
+5. [DimInd](https://arxiv.org/abs/2504.18496) (2025)
+6. [MindTrellis](https://arxiv.org/abs/2604.23129) (2026)
+7. [Ai2 ScholarQA](https://arxiv.org/abs/2504.10861) (2025)
+8. [Negation is Not Semantic](https://arxiv.org/abs/2603.17580) (2026)
+9. [Small checkers and AI models for claim checking](https://arxiv.org/abs/2611.03093) (2026)
+10. [AI and experts reading biomedical papers](https://arxiv.org/abs/2608.07250) (2026)
+11. [Beyond Imitation](https://arxiv.org/abs/2610.11087) (2026)
+12. [TaxoBench](https://arxiv.org/abs/2601.12369) (2026)
+13. [TaxoAlign and CS-TaxoBench](https://arxiv.org/abs/2510.17263) (2025)
+14. [PaperQA2](https://arxiv.org/abs/2409.13740) (2024)
+15. [OpenScholar](https://arxiv.org/abs/2411.14199) (2024)
+
+Opening pages only: [ResearchPulse](https://arxiv.org/abs/2509.03565), [SciRerankBench](https://arxiv.org/abs/2508.08742), [Crase](https://arxiv.org/abs/2608.24809), [DeepSciVerify](https://arxiv.org/abs/2605.27710)
+
+**GitHub projects** (seen on 2026-12-22)
+
+| No. | Project | Licence |
+|---|---|---|
+| G1 | [RSCE](https://github.com/Laaksh1205/RSCE) | MIT |
+| G2 | [AskChem](https://github.com/bingyan4science/askchem) | MIT |
+| G3 | [ClaimSpect](https://github.com/pkargupta/claimspect) | Apache 2.0 |
+| G4 | [claim-conflict-finder](https://github.com/AppleBoiy/claim-conflict-finder) | MIT |
+| G5 | [ClaimTrace](https://github.com/hasibagen/claimtrace) | MIT |
+| G6 | [scholar-rag](https://github.com/Peanut2Butter9/scholar-rag) | **None** |
+| G7 | [paperscout](https://github.com/SarthakNarang123/paperscout) | **None** |
+| G8 | [ScholarLens](https://github.com/Priyanshuu-2109/ScholarLens) | **None** |
+| G9 | [litmus](https://github.com/swapnil-dhanke/litmus) | **None** |
+| G10 | [hypothesis-ledger](https://github.com/sayamrina/hypothesis-ledger) | MIT |
+| G11 | [Biomedical stance detection](https://github.com/MattiaToffolo/Biomedical-Stance-Detection-with-RAG-and-a-Local-LLM) | MIT |
+
+Also: [PaperQA](https://github.com/Future-House/paper-qa), [OpenScholar](https://github.com/AkariAsai/OpenScholar) and [Ai2 ScholarQA](https://github.com/allenai/ai2-scholarqa-lib) (Apache 2.0), [pakhom](https://github.com/abanoub-armanious/pakhom) (MIT), [DeTAILS](https://github.com/DaemonOnCode/DeTAILS) (GitHub lists GPL-3.0; its rules for reuse are stricter)
+
+---
+
+## Findings: P02 reality check
+
+**Step:** [P02](PLAN.md) · **Status:** Research written · **Last updated:** 2026-12-22
+
+**Final decision:** none yet. Waiting for you: OPEN-11, OPEN-12 and ASK-52, in [DECISIONS.md](DECISIONS.md) and [QUESTIONS.md](QUESTIONS.md).
+
+**How sure we are:** ✅ read on the official page, or counted by us · 🟨 from other websites only · ❓ not known yet
+
+### The short answer
+
+**Yes, the plan still fits, with four conditions.**
+
+1. **About 6 in 10 papers have full text.** The rest must be shown as "Summary only" or left out.
+2. **One project a day is realistic on free AI services, not many.** People with bigger projects need their own key, as the spec already says.
+3. **We must save every AI answer** and never pay for the same one twice. Otherwise testing alone uses up the free calls.
+4. **We need a rule for which paper text may be sent to an AI company** (OPEN-11).
+
+One number is still missing: Google's real daily limit for its free writing models (ASK-52). If it is much lower than reported, one project takes several days.
+
+### How many papers can we really read? ✅
+
+We counted in OpenAlex on 2026-12-22, with six example questions from our field. For each we took the **50 best matches**, and also **50 random matches**.
+
+| | 300 best matches | 300 random matches |
+|---|---|---|
+| **Full text** available in OpenAlex | 185 (62%) | 191 (64%) |
+| **Summary only** | 70 (23%) | 73 (24%) |
+| **Neither** | 45 (15%) | 36 (12%) |
+| Full text **and** a clear open licence | 132 (44%) | 138 (46%) |
+
+**So a project of 50 papers has about** 31 full papers, 12 summaries, and 7 with only a title. About 22 of the 31 have a clear open licence.
+
+**Full text for each question (best 50):**
+
+| Example question | Full text |
+|---|---|
+| Dark patterns | 38 |
+| Trust in AI advice | 37 |
+| Social media and wellbeing | 30 |
+| Remote work and productivity | 29 |
+| Technostress and performance | 26 |
+| Gamification and engagement | 25 |
+
+**It depends on the publisher.** Among the best matches, OpenAlex had full text for 32 of 39 papers from ACM, but only 4 of 16 from Emerald and 5 of 14 from Taylor & Francis. The map could therefore lean towards some publishers without anyone noticing (RISK-43).
+
+**What this count does not show**
+- We trusted OpenAlex when it said a file exists. We did not open the files. That is P06.
+- I chose the six questions. They are not your test questions.
+- Some papers without a file in OpenAlex may be free somewhere else, and people can upload their own PDFs.
+
+**A mistake I made and fixed:** my first count left out conference papers, which are important in this field. The numbers above include them.
+
+<details><summary>How to repeat the count</summary>
+
+OpenAlex `works`, `search.title_and_abstract`, filter `publication_year:2015-2026,type:article|conference-paper|review|preprint`, `per_page=50`. Random: `sample=50&seed=7`. Full text means `has_content.pdf` is true. Open licence means `best_oa_location.license` starts with `cc-` or is `public-domain`.
+
+- `("remote work" OR telework OR "working from home") AND productivity`
+- `(trust OR reliance) AND ("AI advice" OR "algorithmic advice" OR "AI-assisted decision")`
+- `"dark patterns"`
+- `"social media" AND (wellbeing OR "well-being")`
+- `gamification AND engagement AND (users OR employees)`
+- `technostress AND (performance OR productivity)`
+</details>
+
+### Free AI services
+
+| Service | Free limit | Sure? | Good to know |
+|---|---|---|---|
+| **Google Gemini**, writing models | About 20 calls a day for Flash and 500 for Flash-Lite | 🟨 | Google's page says these models are free, but shows the daily limit only after sign-in [1][2] |
+| **Google Gemini Decision**, judging models | **10,000 calls a day**, 200 a minute, 50,000 tokens a minute | ✅ | New. See "A new kind of AI model" below [1] |
+| **Groq** | **100 calls and 200,000 tokens a day for each model**, 8,000 tokens a minute | ✅ | Most websites still say 1,000 calls. Groq's own page says 100 [3] |
+| **OpenRouter** free models | **50 calls a day**, or 1,000 after buying at least 10 credits once | ✅ | Failed calls may count too 🟨 [4] |
+| **Cerebras** | No lasting free plan. $5 of trial credit for 30 days | ✅ | Needs a payment method [5] |
+| **Mistral** | No free API use | ✅ | Other websites still say it is free [6] |
+| **GitHub Models** | **Closed** since 30 July 2026 | ✅ | [7] |
+
+*A token is a piece of a word. 1,000 tokens are about 750 English words.*
+
+**What we learn**
+- **Free offers disappear quickly.** Of the six companies here, one closed its service, one gives only a trial, and one has no free API use. This confirms RISK-33: changing the AI model must be easy.
+- **Websites that list free limits are often out of date.** We only trust the official page.
+- **A whole paper does not fit into one Groq call.** 19 AI papers I had downloaded had about 13,600 tokens each (the middle value, without references). Groq allows 8,000 a minute.
+
+#### Two rules in Google's terms ✅ [8]
+- **Google may use what we send on the free plan** to improve its products, and people may read it. It says not to send private or confidential text. So a researcher's unpublished PDF must never go there without a clear warning (RISK-44).
+- **If the app is offered to people in the EU's wider economic area, Switzerland or the UK, only Google's paid plan is allowed** (ASK-53).
+
+### A new kind of AI model: decision models
+
+These models do not write text. They answer **yes or no, pick one from a list, or give a score**, with a probability. Gemini Decision 2 accepts up to 1,000 questions about one text in a single call [9].
+
+**Why this matters for us:** many of our AI jobs are judgements, not writing:
+- Does this paper fit the scope?
+- Does this quote support the claim, go against it, or say nothing about it?
+- Is this passage about the question?
+
+**What independent tests say.** They tested Jev, a similar model from another company, and not Gemini Decision.
+
+| Finding | Source |
+|---|---|
+| On 495 claims it did about as well as a much more expensive AI model | [10] |
+| **But it accepted 23% of the unsupported claims**, against 14% for the expensive model. The equal total score hid this. | [10] |
+| It is good at judging one text, and weak when several texts must be combined | [11] |
+| Its answers can change when asked again: 4 of 510 did | [12] |
+| It answered all 20 scientific choices correctly, but so did five other models. That is a very small test. | [13] |
+
+Google also advises: ask one thing per question, avoid questions with "not", and send only the text that is needed [9].
+
+**Not decided (OPEN-12):** whether we test it, next to the small checkers. It could be the writer's independent checker, but it must first show that it does not let unsupported claims through.
+
+### How many AI calls does one project need?
+
+This is **my estimate, not a measurement**. P04 will measure it. It assumes 50 papers: 31 full texts and 12 summaries.
+
+| Job | Kind | Calls |
+|---|---|---|
+| Suggest and expand keywords | writing | 2 to 5 |
+| Pull out claims from 31 papers, 1 to 3 calls each, plus the summaries | writing | 35 to 95 |
+| Merge the same claims | writing | 5 to 15 |
+| Propose and name themes | writing | 5 to 15 |
+| Propose links between themes | writing | 10 to 25 |
+| Explain labels and disagreements | writing | 10 to 20 |
+| **All writing** | | **about 65 to 175** |
+| Judge whether about 150 found papers fit | judging | about 150 |
+| Check about 300 claims, for and against | judging | about 300 |
+| Check links between themes | judging | about 50 |
+| **All judging** | | **about 500** |
+| Each question asked later | both | 2 to 4 |
+
+The first estimate was 45 calls. It did not include reading every paper for claims, looking for opposing evidence, or explaining labels.
+
+**Does it fit in one day?**
+
+| Service | Writing (65 to 175) | Judging (500) |
+|---|---|---|
+| Gemini Flash-Lite, if 500 a day is right 🟨 | Yes, 2 to 7 projects | Not needed there |
+| Gemini Decision | Cannot write | Yes |
+| Groq | Partly. 31 papers need about 420,000 tokens, and each model allows 200,000 a day | No |
+| OpenRouter without credits | No | No |
+
+**If judging needed a writing model too, one project would need about 565 to 675 calls**, more than any free writing plan above allows in a day. Small checkers on our own computer, or decision models, are what make the plan possible.
+
+### Where papers come from
+
+| Source | Limit | Sure? |
+|---|---|---|
+| **OpenAlex** with a free key | $1 of use a day. That is 1,000 searches **or** 100 PDF downloads | ✅ [14] |
+| OpenAlex without a key | $0.10 a day, shared by everyone on the same network | ✅ [14] |
+| OpenAlex, searches with more than 5 AND, OR or NOT | 1 a second without a key, 2 with a free key | ✅ [15] |
+| **DOAJ** | 2 requests a second | ✅ [16] |
+| **Semantic Scholar** with a key | 1 request a second | ✅ [17] |
+| Unpaywall, CORE | Their pages did not show the limits | ❓ |
+
+One project of 50 papers uses about a third of a day's OpenAlex allowance, mostly for PDFs. OpenAlex also offers papers already turned into structured text, which may save work in P06.
+
+### What publishers allow
+
+*This is not legal advice. The publisher rules come from a university library guide [18], not from the publishers themselves.*
+
+- **Papers behind a paywall:** Elsevier, ACM, SAGE, Springer Nature and others do not clearly allow sending the full text to an outside AI service, or ask for permission first. Taylor & Francis forbids mining with AI tools without a separate licence. IEEE forbids using content from its API to develop AI without permission.
+- **Papers with a Creative Commons licence:** reuse is allowed under conditions. Always name the source. NC means not for commercial use, and ND means no changed versions. Creative Commons says linking each AI answer to its source is ideal [19]. That is exactly what our app does.
+- **Free to read is not the same as free to reuse.** 53 of the 185 papers with full text had no clear open licence.
+
+**Not decided (OPEN-11):** which text we may send to an outside AI. If only papers with a clear open licence are sent in full, we lose about 9 full papers in every 50. PDFs that people upload themselves need their own rule later (S21).
+
+### What we could not read
+- **Google's daily limits for Flash and Flash-Lite:** only visible after sign-in (ASK-52)
+- **ACM's open access page:** the site refused automatic reading
+- **AIS eLibrary:** its front page does not say which journals and conferences are free
+- **Unpaywall and CORE:** limits not shown
+- **GitHub:** [jev-scifact-eval](https://github.com/aleksandryessin/jev-scifact-eval) tests decision models on scientific claims. This session was not allowed to open it. Worth reading before P11.
+- **The papers [10] to [13]:** I read the summaries and a few passages, not the full papers
+
+### Sources
+*All opened on 2026-12-22, unless noted above.*
+
+1. [Gemini limits](https://aistudio.google.com/docs/rate-limits)
+2. [Gemini prices](https://aistudio.google.com/docs/pricing). The 20 and 500 come from [other](https://www.aifreeapi.com/en/posts/gemini-api-rate-limits-per-tier) [websites](https://dev.to/yangkai/gemini-api-free-tier-the-real-limits-and-the-data-catch-ji1), seen in search results only.
+3. [Groq limits](https://console.groq.com/docs/rate-limits)
+4. [OpenRouter limits](https://openrouter.ai/docs/api-reference/limits)
+5. [Cerebras limits](https://inference-docs.cerebras.ai/support/rate-limits)
+6. [Mistral usage and limits](https://docs.mistral.ai/deployment/laplateforme/tier/)
+7. [GitHub Models](https://docs.github.com/en/github-models/use-github-models/prototyping-with-ai-models)
+8. [Gemini terms](https://aistudio.google.com/docs/terms), effective 23 March 2026
+9. [Gemini Decisions API](https://aistudio.google.com/docs/decisions-api)
+10. [Jev-as-a-Judge for claim verification](https://arxiv.org/abs/2610.20634) (2026)
+11. [What Can't Jev Decide?](https://arxiv.org/abs/2610.24929) (2026)
+12. [Typed Decision Models: an early evidence audit](https://arxiv.org/abs/2609.32160) (2026)
+13. [Jev for Scientific Decisions](https://arxiv.org/abs/2609.24965) (2026)
+14. [OpenAlex example costs](https://help.openalex.org/access/example-costs/)
+15. [OpenAlex keys and limits](https://help.openalex.org/api/authentication/)
+16. [DOAJ API](https://doaj.org/api/docs)
+17. [Semantic Scholar API](https://www.semanticscholar.org/product/api)
+18. [HKUST Library: publishers' rules for text mining](https://libguides.hkust.edu.hk/tdm), updated 22 December 2026
+19. [Creative Commons on AI](https://creativecommons.org/using-cc-licensed-works-for-ai-training-2/). It is written about training AI models, not about our use.

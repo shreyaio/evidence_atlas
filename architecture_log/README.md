@@ -5,18 +5,16 @@ This folder records how we design Evidence Atlas: every question, every decision
 | File | What it holds |
 |---|---|
 | [PLAN.md](PLAN.md) | The steps in priority order, what is done, and how we score |
-| [RESEARCH.md](RESEARCH.md) | What we study before each test, and what is done |
-| `research/` | One file per researched step, created when its research starts |
+| [RESEARCH.md](RESEARCH.md) | The only file for research: what we study, what we found for each step, and test results |
 | [QUESTIONS.md](QUESTIONS.md) | Every question you ask, in your own words, with its status |
 | [DECISIONS.md](DECISIONS.md) | What we agreed, why, and what it replaced. Also the choices still waiting for you. |
 | [SECTIONS.md](SECTIONS.md) | The project divided into sections, and what each must settle |
-| `sections/` | One detailed file per section, created when we start on it, from [the template](sections/_TEMPLATE.md) |
-| `experiments/` | One file per test, from [the template](experiments/_TEMPLATE.md) |
-| `../ARCHITECTURE.md` | Only confirmed parts. Created when the first part is confirmed. |
 
 The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SPEC.md). That file says **what** we build. This folder says **how**.
 
-**New here? Read in this order:** the spec, then [PLAN.md](PLAN.md), then [S00](sections/S00-foundation.md), then [DECISIONS.md](DECISIONS.md).
+**No new files** (DEC-045). Update one of the files above. If a new one really seems needed, Claude asks you first.
+
+**New here? Read in this order:** the spec, then [PLAN.md](PLAN.md), then [the first findings](RESEARCH.md#findings-foundation), then [DECISIONS.md](DECISIONS.md).
 
 ## Rules for keeping it up to date
 
@@ -32,8 +30,8 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 
 ### From a test to a confirmed part
 
-0. **Research the step first** (DEC-043). Write the findings in `research/Pxx-short-name.md`, and update the marks in [RESEARCH.md](RESEARCH.md).
-1. **Plan the test.** Create `experiments/EXP-001-short-name.md` from the template. Fill in "Before running", including the pass mark.
+0. **Research the step first** (DEC-043). Write the findings at the bottom of [RESEARCH.md](RESEARCH.md), in the step's section, and update the marks there.
+1. **Plan the test.** In the step's section in `RESEARCH.md`, add "Test EXP-001" with the "Before running" part of the format below, including the pass mark.
 2. **Run it.** Fill in "After running", with failures too.
 3. **Propose.** Add a row under "Waiting for you" in `DECISIONS.md` (`OPEN-xx`), linking to the test.
 4. **You say yes, no or change.** Nothing below happens without a yes.
@@ -42,11 +40,10 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 | Where | What to change |
 |---|---|
 | `DECISIONS.md` | Add the `DEC-xxx` row under "Agreed". In the `OPEN` row, add "**Approved, see DEC-xxx**" |
-| `PLAN.md` | Change `[ ]` to `[x]`, and link the test and decision under "Result" |
+| `RESEARCH.md` | Write the final decision at the top of the step's section, and add a line to the change history |
+| `PLAN.md` | Change `[ ]` to `[x]`, link the decision under "Result", and write the confirmed choice in the step |
 | `QUESTIONS.md` | Overview and entry: status "Answered", with the answer and decision. Same for each `ASK` it settles. For a `RISK`, add how it is handled |
 | `SECTIONS.md` | Update the section's status |
-| `sections/Sxx` | Update it if it exists, and add a line to its change history |
-| `../ARCHITECTURE.md` | Add or update the part, in the format below |
 | `../EVIDENCE_ATLAS_SPEC.md` | Only if the product itself changes |
 
 Before ticking a step, check that every item on its "Closes" line is answered, or parked with a reason.
@@ -59,22 +56,33 @@ Before ticking a step, check that every item on its "Closes" line is answered, o
 | You state a rule or requirement | The same, plus a `DEC` row |
 | Claude needs something from you | `QUESTIONS.md`: a new `ASK` |
 | A possible problem is noticed | `QUESTIONS.md`: a new `RISK` |
-| A decision changes | The old one becomes "Replaced by DEC-xxx". Reopen the step in `PLAN.md` and update `ARCHITECTURE.md` |
-| A test fails or shows nothing | Its file stays, marked Finished. The step stays open |
-| A file is added or moved | `ROUTER.md` |
+| A decision changes | The old one becomes "Replaced by DEC-xxx". Reopen the step in `PLAN.md` and correct its section in `RESEARCH.md` |
+| A test fails or shows nothing | It stays in `RESEARCH.md`, marked Finished. The step stays open |
+| A file is added (only after your yes) or moved | `ROUTER.md` |
 
 A new `Q`, `ASK` or `RISK` also gets a place in `PLAN.md`: on a step's "Closes" line, or in part 6.
 
-### Format of one confirmed part in ARCHITECTURE.md
+### Format of one step in RESEARCH.md
 
 ```
-## Part name (Pxx)
-- Confirmed: date, DEC-xxx, EXP-xxx
-- What we use: tool, version and settings
-- What goes in, what comes out:
-- Score: on which questions, compared with the simple version
-- What we rejected, and why:
-- Known limits:
+## Findings: Pxx step name
+**Status:** · **Last updated:**
+**Final decision:** none yet / what was decided (DEC-xxx), only after your yes
+### The short answer
+### What we found        (works, fails, how sure)
+### What we could not read
+### Test EXP-xxx         (only when a test was run)
+### Sources
+```
+
+**One test (EXP-xxx).** *Before running:* the question it answers · the 3 to 5 options, always with the simple one · what stays the same · which questions are used, never the locked ones before P19 · the measure and pass mark. *After running:* the command · one table with scores, speed, memory and AI calls · good and bad examples with the real text · who checked them · limits · the proposal.
+
+### Format of one confirmed choice in PLAN.md
+
+```
+- **Confirmed:** what we use, with version and settings (date, DEC-xxx, EXP-xxx)
+- **Score:** compared with the simple version
+- **Rejected, and why:** · **Known limits:**
 ```
 
 ## How one section gets finished
@@ -87,7 +95,7 @@ A new `Q`, `ASK` or `RISK` also gets a place in `PLAN.md`: on a step's "Closes" 
 
 ## Numbering
 
-`S05` section · `Q-001` your question · `DEC-001` decision · `OPEN-01` a choice waiting for you · `ASK-01` a question from me to you · `RISK-01` a problem to watch · `P01` step in the plan · `R1` research step in S00 · `EXP-001` test · `B-44` mistake in the old project
+`S05` section · `Q-001` your question · `DEC-001` decision · `OPEN-01` a choice waiting for you · `ASK-01` a question from me to you · `RISK-01` a problem to watch · `P01` step in the plan · `R1` research step in [RESEARCH.md](RESEARCH.md#findings-foundation) · `EXP-001` test · `B-44` mistake in the old project
 
 ## Moving to the new repository
 

@@ -1,7 +1,7 @@
 # PRODUCT_DIRECTION_V2.md — Two buildable candidates under real constraints
 
 > **Status, 2026-12-22: background only.** Candidate A, **Evidence Atlas**, was chosen. This file explains why. For anything newer, follow `EVIDENCE_ATLAS_SPEC.md` and `architecture_log/`. What has changed since:
-> - **Retrieval tools (section 3.4) are candidates, not decisions.** We test them first. See `architecture_log/sections/S00-foundation.md`.
+> - **Retrieval tools (section 3.4) are candidates, not decisions.** We test them first. See `architecture_log/RESEARCH.md`.
 > - **OpenAlex now needs a key**, and also offers search by meaning.
 > - **Relationship types** are no longer a fixed list of 8. Researchers can add their own.
 > - **The fields and "what to decide" in section 8** are now tracked as OPEN-02 and OPEN-03 in the decision log.

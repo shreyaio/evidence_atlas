@@ -14,17 +14,14 @@ Read this first in every session. It only points to files. It does not repeat th
 | How to write something down, and in which format | [architecture_log/README.md](architecture_log/README.md) |
 | What was agreed, and what waits for the owner | [architecture_log/DECISIONS.md](architecture_log/DECISIONS.md) |
 | The owner's questions and exact words, open questions, risks | [architecture_log/QUESTIONS.md](architecture_log/QUESTIONS.md) |
-| What a part of the project must settle | [architecture_log/SECTIONS.md](architecture_log/SECTIONS.md), then its file in `architecture_log/sections/` if there is one |
-| First evidence on retrieval, and research steps R1 to R8 | [architecture_log/sections/S00-foundation.md](architecture_log/sections/S00-foundation.md) |
-| What to study before testing a step (keywords, AI protocols and all other parts) | [architecture_log/RESEARCH.md](architecture_log/RESEARCH.md), then the step's file in `architecture_log/research/` if there is one |
-| Similar papers and GitHub projects, and what we learn from them | [architecture_log/sections/S00-similar-work.md](architecture_log/sections/S00-similar-work.md) |
-| Test results | `architecture_log/experiments/` |
+| What a part of the project must settle | [architecture_log/SECTIONS.md](architecture_log/SECTIONS.md) |
+| **All research:** what to study before a test, what we found for each step (at the bottom), similar projects, and test results | [architecture_log/RESEARCH.md](architecture_log/RESEARCH.md) |
 | What the product does for a researcher | [EVIDENCE_ATLAS_SPEC.md](EVIDENCE_ATLAS_SPEC.md) |
 | What we keep from the old project, and its known mistakes | [UNDERSTANDING.md](UNDERSTANDING.md), Part A. Part B only for details of the old code. |
 | Why this idea was chosen (background) | [PRODUCT_DIRECTION_V2.md](PRODUCT_DIRECTION_V2.md) |
-| The confirmed architecture | `ARCHITECTURE.md`, created when the first part is confirmed |
+| The confirmed choices | [architecture_log/PLAN.md](architecture_log/PLAN.md). A separate `ARCHITECTURE.md` is made only at the end (P20), if the owner says yes. |
 
-`QUESTIONS.md` and `UNDERSTANDING.md` are long. Search them by number, such as `Q-041` or `B-44`, instead of reading them whole.
+`QUESTIONS.md` and `UNDERSTANDING.md` are long. Search them by number, such as `Q-041` or `B-44`, instead of reading them whole. In `RESEARCH.md`, go straight to the step's heading, such as `Findings: P02`.
 
 **If two files disagree:** the newest agreed decision wins, then the spec, then the plan. Point out the conflict and fix it. Do not pick one silently.
 
