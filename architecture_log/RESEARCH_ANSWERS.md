@@ -450,6 +450,41 @@
 - **Words with two meanings show up in the fields.** "Agent" is mostly medicine (31%). "Conversational agent" is mostly computer science (47%). "Grounded" is spread over engineering and physics. "Grounded theory" is mostly social science.
 - **Weak points:** only 4 topics and one run. An AI (me) wrote the words, before looking at the good papers. Reviews also cite background papers, so 100% is not possible. A good paper that the reviews did not cite counts as a miss.
 
+**Our second test: keywords, filters or search by meaning? (real run, OpenAlex and DOAJ, 2026-12-22)**
+
+- **Did:** took one review, [Exploring the Impact of Remote Work on Productivity](https://openalex.org/W4404867723) (2024), which cites 46 papers. We ran each kind of search, for papers up to 2024, and measured two things. **Collecting:** how many of the 46 does it find? **First page:** how many of the first 20 are really about remote work *and* productivity? An AI (me) judged 223 titles with a short piece of the abstract, mixed together without showing which search they came from.
+- **Found, in OpenAlex:**
+
+| Search | Papers returned | Of the 46, found | Good in first 20 |
+|---|---|---|---|
+| **Our keywords, title + abstract** | 7,711 | **43** | 16 |
+| Same, with OpenAlex's AI re-sorting | 7,711 | 43 | 18 |
+| Our keywords, title only | 975 | 17 | **20** |
+| Our keywords, title + abstract + tags | 10,224 | 44 | 11 |
+| Our keywords, all text | 138,524 | 45 | 8 |
+| Plain question, all text | 272,013 | 26 | 15 |
+| **Search by meaning, plain question** | 50 (the limit) | 0 | **19** |
+| Search by meaning, one good paper's abstract | 50 | 5 | 12 |
+| OpenAlex tags (remote work + productivity) | 4,683 | 25 | 14 |
+| OpenAlex topic label only | 216,466 | 42 | 4 |
+
+- **Found, in DOAJ** (it holds only 12 of the 46 papers, and we found no search by meaning there):
+
+| Search | Papers returned | Good in first 20 |
+|---|---|---|
+| Our keywords, title only | 81 | **17** |
+| The authors' own keywords | 110 | 12 |
+| Our keywords, title or abstract | 580 | 5 |
+| Plain question | 4 | 1 (only 4 shown) |
+
+- **Search by meaning found 0 of the 46, but 19 of its first 20 were good.** It found good papers that this review did not cite. So "cited by a review" alone is not a fair test.
+- **Keywords and meaning bring different first pages.** The first 20 from meaning and the first 20 from title keywords shared no good paper. But 42 of the 50 papers from meaning were also somewhere in the keyword results.
+- **DOAJ added little here.** Of the 28 good papers on its first pages, 26 were already in the OpenAlex keyword results.
+- **Filters:** "English articles only" kept all 43. The two tags together lost 21 of the 46.
+- **Sorting is not solved.** We sorted the 7,711 papers by meaning with a small free model (all-MiniLM-L6-v2). 16 of the first 20 were good, no better than OpenAlex's normal order.
+- **Limits of the free service:** OpenAlex paused search by meaning several times, so our last few searches of that kind did not finish. Without a key, we can page through only the first 10,000 results.
+- **Weak points:** one easy topic with clear names, and one AI judge. In our first test, the same kind of keyword search found only 23% for "advice from algorithms and trust", so search by meaning may matter more there.
+
 ### Stage 1: What we take from all of this
 
 **In short:** the AI suggests words, code builds the search, and you approve the words. We take two ideas joined with AND, similar words joined with OR, and no "not" inside a search. Keywords alone are not enough: our best two-idea search still missed 30% to 77% of the good papers, so Stage 2 must add another way, such as following references. What we must experiment with is the number of similar words, the second round, the extra search for "against" papers, and the weights.
@@ -467,6 +502,23 @@
 | **1.9** | A neutral main search, and one extra search for "against" and "no effect". Tell you if few were found | **If the extra search really finds opposing papers. Not tested yet** |
 | **1.10** | Your question and keywords make the blocks. Your scope helps the ranking | The weights. Start with equal ones (Stage 3) |
 | **1.11** | Unwanted papers are handled after the search, where you can see them | A checking model for unwanted papers (Stage 3) |
+| **Which search type** (our second test) | Use both. Keywords collect, and search by meaning adds up to 50 papers. See the list below | The same test on a harder topic: advice from algorithms and trust (Stage 2, question 2.2) |
+
+**What we take from the second test** *(added at your request on 2026-12-22. Stage 2 tests it further before the search is final)*
+
+1. **Collect** with our keywords in title + abstract on OpenAlex, plus title keywords on DOAJ.
+2. **Add** the 50 papers from search by meaning, using the plain question.
+3. **Join** the lists, remove duplicates, and sort them ourselves (Stage 3).
+4. **Filter only by simple facts,** such as year, language and article type. Tags and topic labels are options you can choose. They never remove papers on their own.
+5. **Test in two ways:** papers cited by a review, and a judgement of the first page. One alone can mislead us.
+
+**What we should experiment with from the second test**
+
+- A harder topic, where the idea has no clear name.
+- Better sorting of the collected papers: a stronger model, or a second check that reads each paper (Stage 3).
+- Whether DOAJ adds enough to be worth it (Stage 2).
+- Whether a free OpenAlex key is enough, or the app needs a paid plan (Stage 2).
+- A person as second judge, next to the AI.
 
 #### Our rules for step 1
 
@@ -530,3 +582,4 @@
 | 2026-12-22 | Stage 1 written: findings, our own small test and suggested rules. |
 | 2026-12-22 | Stage 1 confirmed by you: 1-A, 1-B and 1-C. |
 | 2026-12-22 | The whole file reorganised in your format: questions, findings paper by paper, what we take, decision. |
+| 2026-12-22 | Stage 1: second test added (keywords, filters, search by meaning, DOAJ), with what we take from it. |
