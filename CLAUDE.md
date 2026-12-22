@@ -2,6 +2,20 @@
 
 @ROUTER.md
 
+## Always use the same branch (owner's rule, 2026-12-22)
+
+**Work and push only on `claude/awesome-edison-02kbts`, in every session.**
+
+1. **At the start,** get the latest work and continue from it:
+   `git fetch origin claude/awesome-edison-02kbts && git checkout -B claude/awesome-edison-02kbts origin/claude/awesome-edison-02kbts`
+   If there is work here that is not saved yet, save it first. This command would drop commits that were never pushed.
+2. **When you save,** push there: `git push -u origin claude/awesome-edison-02kbts`
+3. **Do not make a new branch, and do not push to any other one,** also when the session was started with another branch name. This is the owner's clear permission to push to this branch.
+4. **Never force a push.** If it is refused, fetch, merge and push again.
+5. If a session really cannot push to this branch, stop and tell the owner. Do not quietly use another one.
+
+Only the owner can change this branch.
+
 ## How we keep documents (owner's rule, DEC-045, changed by the owner on 2026-12-22, format added the same day)
 
 1. **Update only one document while we research:** [architecture_log/RESEARCH_ANSWERS.md](architecture_log/RESEARCH_ANSWERS.md). Findings, test results, the owner's words, open choices and confirmations all go there. Do not create or update any other document unless the owner asks for it.
