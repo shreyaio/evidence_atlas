@@ -1162,22 +1162,39 @@
 - **A filter "level 2 and 3 only" would leave 75 of 230, and 36 of 253.**
 - **Kind of study:** OpenAlex has a field for it. It was filled for 18 of 230 and 147 of 253 good papers. So it helps on some topics only.
 
+**Test 9: a stopping rule that adapts to the topic** *(added after your question about fixed numbers)*
+
+- **Did:** the app remembers your best page, the one where the most papers fit. It suggests stopping when a page has less than half as many. We tried it on the full recipe, with fixed kept places (3 and 2) and with places that change. A source gets one place more when its papers fit at least as well as the main list, and one less when they fit worse.
+- **Found** (BGE small):
+
+| Topic, and kept places | Papers you see | Good papers found | Good in the first 150 |
+|---|---|---|---|
+| Hard, fixed places | 325 | 193 | 103 |
+| **Hard, changing places** | 259 | 170 | 109 |
+| Easy, fixed places | 300 | 218 | 130 |
+| **Easy, changing places** | 271 | 213 | 134 |
+
+- *(The lists have 210 and 233 good papers, plus the new ones from the "against" search. The found numbers include both.)*
+- **It follows the topic.** We also made small topics by removing good papers (the mix only, 100 tries each). With 30 good papers left, you see 62 to 68 papers on average, and find 15 to 22 of the 30.
+- **Changing places were better:** more good papers in the first 150 on both topics. Links lost places, and the "against" search won some.
+- **Weak point:** on the hard topic the stop moves with the model: 221 to 259 papers. On these two big topics the rule stops far beyond 150.
+
 **Weak points of all our tests:** two topics, both in English. One AI (me) chose the 20 marked papers and judged all the others, from the title and the start of the abstract. No person checked it. I picked the mix and the page rule on the same two topics, so real results may be a little worse.
 
 ### Stage 3: What we take from all of this
 
-**In short:** a simple mix sorts best: OpenAlex's own order, joined with "how much is this like the papers you marked". Citations, year and journal do not sort anything. In Stage 2 you already looked at about 60 papers and marked about 20. Now you see pages of 25: at least 50 papers, normally at most 150, and never the whole 600. On each page, a few places are kept for well-linked papers and for papers that may disagree. You decide what stays. This is enough to see the subjects of a topic, but **it is not every good paper**. In our tests, about half of the good papers were still below the first 150. The app must say this openly.
+**In short:** a simple mix sorts best: OpenAlex's own order, joined with "how much is this like the papers you marked". Citations, year and journal do not sort anything. In Stage 2 you already looked at about 60 papers and marked about 20. Now you see pages of 25. **The topic decides how many:** the app suggests stopping when a page has less than half as many good papers as your best page. The fixed numbers stay as a guide: no stop before 50 papers, and a pause at 150 where you choose. On each page, a few places are kept for well-linked papers and for papers that may disagree. You decide what stays. This is enough to see the subjects of a topic, but **it is not every good paper**. In our tests, about half of the good papers were still below the first 150. The app must say this openly.
 
 | Question | What we take | What we should experiment with |
 |---|---|---|
 | **3.1** | BGE small: free, fast, and as good as bigger ones. It must be easy to swap | The same model for finding passages (Stage 5). More topics (Stage 12) |
 | **3.2** | Two signals with equal weight: OpenAlex's order, and likeness to your marked papers. Links only get kept places. Never citations, year or journal | Other weights, on new topics (Stage 12) |
 | **3.3** | Three simple questions, and you answer them. No AI checking for now: it changes too much with small changes, and costs calls | If one AI check of the title and abstract saves you work (Stage 11) |
-| **3.4** | Do not cut by the scores: they jump around. Cut by how many papers on a page fit | - |
-| **3.5** | Lowest 50, highest 150, in pages of 25. Stop earlier when fewer than a quarter of a page fits. You can always ask for more | If 150 papers give the same main themes as 300 (Stage 7) |
+| **3.4** | Do not cut by the scores: they jump around. Cut by how many papers on a page fit, compared with your own best page | Is "half" the right share? (Stage 12) |
+| **3.5** | The adaptive rule leads. 50 is the lowest, and 150 is a pause, not an end. You can always stop or go on | If 150 papers give the same main themes as 300 (Stage 7) |
 | **3.6** | Not as a stopping rule here: it stops while half of the good papers are unseen | "No new themes" with real themes (Stage 7) |
 | **3.7** | No exact number. If you want, 20 random papers from the rest give a rough idea | - |
-| **3.8** | Collect them with the "against" search, and keep 2 places on each page | If the map shows both sides fairly (Stages 6 and 12) |
+| **3.8** | Collect them with the "against" search, and keep places on each page: 2 at the start, never fewer than 1 | If the map shows both sides fairly (Stages 6 and 12) |
 | **3.9** | A short card with one line "why you see this". More detail only when you click | A test with real users (Stage 12) |
 
 #### Our rules for step 3
@@ -1189,15 +1206,28 @@
 | 1 | 🔢 | Join doubles: same DOI, or same clean title **and at least one shared author name**. Same title without a shared author: shown as "maybe the same", never joined. |
 | 2 | 🔢 | Turn every paper into numbers with BGE small: title + abstract. No abstract: title + tags. |
 | 3 | 🔢 | Make two lists: OpenAlex's own order, and likeness to your marked papers. Join them into one. If OpenAlex's order is missing, use the second list alone. If you marked nothing, use the first 20 title results as marks. |
-| 4 | 🔢 | Build pages of 25: **20 from the mix, 3 of the most linked, 2 from the "against" search.** |
+| 4 | 🔢 | Build pages of 25. **Page 1: 20 from the mix, 3 of the most linked, 2 from the "against" search.** After each page the last two change: one place more for a source that fits at least as well as the mix, one less if it fits worse (never under 1, never over 6). |
 | 5 | 🔢 | Each paper shows: title, authors, year, journal, publisher, kind of paper, open or closed, "no abstract", journal level, the start of the abstract, and one line **"why you see this"** (for example "like 3 papers you marked"). |
 | 6 | 🧑 | You go through the page and take away what does not fit. The rest stays. **Three questions help:** Is it about my question? Is it a study or a theory, and not just an opinion? Is it the right group or place, if my question names one? |
-| 7 | 🔢 | After 50 papers, look at the last page. If a quarter or more fit, show the next page. Stop at 150. |
-| 8 | 🔢 | Say it openly: "You saw 150 of 548. More good papers are probably below." Buttons: **show 25 more**, **check 20 random ones**, **go on**. |
+| 7 | 🔢 | **Adaptive rule:** from 50 papers on, compare the last page with your best page. If it has less than half as many papers you kept, suggest stopping. **At 150, pause** and show how the last pages went. You choose: go on or stop. |
+| 8 | 🔢 | Say it openly: "You saw 150 of 548. On the last page 16 of 25 still fit, so more good papers are probably below." Buttons: **show 25 more**, **check 20 random ones**, **go on**. |
 | 9 | 🧑 | You say "go on". Only the papers you kept go to Stage 4. |
 | 10 | 🔢 | Save the order, your choices and the rest of the list. Nothing is deleted. |
 
 **AI calls:** none. The small model runs on our own computer.
+
+#### Every fixed number that is left
+
+*All of them are settings in one place, not hidden in the code. You can change each one.*
+
+| Number | What it does | Can the topic change it? |
+|---|---|---|
+| 50 papers | The app does not suggest stopping before this | No, but you can stop any time |
+| 150 papers | The app pauses and asks you | No, but you can go on |
+| "Half of your best page" | When the app suggests stopping | Yes: it compares with your own page |
+| 3 and 2 kept places, from 1 to 6 | Start of the kept places | Yes: they change after each page |
+| 25 papers | Size of a page | No |
+| About 20 marks, about 200 from each search (Stage 2) | How much we collect | Not yet. To test in Stage 12 |
 
 ### Stage 3: Decision
 
@@ -1206,21 +1236,26 @@
 | # | Choice | My suggestion | Your answer |
 |---|---|---|---|
 | **3-A** | How do we sort? | OpenAlex's order + likeness to your marked papers, with BGE small. Never by citations, year or journal | - |
-| **3-B** | How many papers do you see? | Pages of 25. At least 50, normally at most 150, and you can ask for more | - |
-| **3-C** | Do we keep places for linked papers and for papers that may disagree? | Yes: 3 and 2 on each page of 25 | - |
+| **3-B** | How many papers do you see? | The adaptive rule decides. The fixed numbers stay as a guide: 50 is the lowest, 150 is a pause | **Yes, changed by you:** more weight on the adaptive rule, keep the fixed numbers too |
+| **3-C** | Do we keep places for linked papers and for papers that may disagree? | Yes: 3 and 2 on the first page, then they change with what you keep | - |
 | **3-D** | Who decides what stays? | You. A paper stays unless you take it away. No AI checking for now | - |
 | **3-E** | Which journal list? | The Finnish and Norwegian levels, as metadata. No Q1/Q2 from SCImago. Papers without a level are marked "no level known". A filter first tells you how many papers it would hide, and shows papers without a level as their own group | - |
 | **3-F** | How do we join doubles? | Same DOI, or same title + a shared author. This makes the Stage 2 rule (title + year + first author) a little looser, because early and final versions have different years | - |
+
+**Your words so far (2026-12-22):**
+> "are there any hard coded values?like values of papers that a human sees or anything like that coz thats not good"
+
+> "keep the fixed numbers as well, but yeah more attention to adaptive rule"
 
 **What this would change in our plan**
 1. **The filter shows levels 0 to 3, not Q1 and Q2.** That answers ASK-08 (which list) and ASK-09 (papers without a ranking).
 2. **The "against" search of Stage 1 becomes important.** It feeds 2 places on every page.
 3. **Marking 20 papers stays (2-A).** For sorting alone, 5 would be nearly enough. The 20 are needed to follow references well.
-4. **Stage 4 reads at most about 170 papers** in a normal project: the 20 you marked and up to 150 more.
+4. **Stage 4 reads about 70 to 170 papers** if you stop by 150: the 20 you marked and what you kept. On a big topic, if you go on, it can be close to 300. Stage 4 must plan for that.
 
 **How sure we are**
 - **Fairly sure:** sorting by citations is bad · the mix is better than one signal alone · the choice of small model matters little · simple stopping rules are not safe · the title alone is not enough to find doubles.
-- **Less sure:** the numbers 25, 50, 150 and "a quarter". They come from two topics · the kept places: they helped the hard topic, not the easy one · title + tags for papers without an abstract.
+- **Less sure:** the numbers 25, 50, 150 and "half", and the changing places. They come from two topics · the kept places: they helped the hard topic, not the easy one · title + tags for papers without an abstract.
 - **Not known:** if a main theme is lost below 150 · if a person would mark the papers as I did · how it works for other fields and languages · how long a page takes you.
 
 **What we could not read**
@@ -1248,3 +1283,4 @@
 | 2026-12-22 | Stage 2 written: findings, our own tests on a harder topic, and suggested choices 2-A to 2-F. Waiting for your yes. |
 | 2026-12-22 | Stage 2 confirmed by you: 2-A to 2-F, with your changes. DOAJ removed, no journal filters while collecting, metadata saved for every paper. |
 | 2026-12-22 | Stage 3 written: findings, our own tests on two topics, and suggested choices 3-A to 3-F. Waiting for your yes. |
+| 2026-12-22 | Stage 3 changed after your question: the adaptive stopping rule leads, the fixed numbers stay as a guide (3-B). Test 9 and a list of every fixed number added. The other choices wait for your yes. |
