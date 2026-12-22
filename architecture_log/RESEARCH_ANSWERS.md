@@ -25,7 +25,7 @@
 | [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Finished | [**Yes, 2026-12-22**, with your changes](#stage-3-decision) |
 | [4](#stage-4-reading-the-papers-and-splitting-them-up) | Reading and splitting | Finished (tests stopped early by you) | [**Yes, 2026-12-22**](#stage-4-decision) |
 | [5](#stage-5-finding-the-right-passages) | Finding passages | Finished | [**Yes, 2026-12-22**](#stage-5-decision) |
-| 6 | Claims, evidence, disagreement | Not started | - |
+| [6](#stage-6-claims-evidence-and-disagreement) | Claims, evidence, disagreement | Written, waiting for your yes | **Not yet** |
 | 7 | Main themes | Not started | - |
 | 8 | Relationships | Not started | - |
 | 9 | The map as a whole | Not started | - |
@@ -1812,6 +1812,412 @@
 
 ---
 
+## Stage 6: Claims, evidence and disagreement
+
+**Main topic:** claims. What is one claim, how do we keep its direction and conditions, how do we tell a paper's own finding from one it quotes, and how do we say honestly how solid the evidence is?
+
+### Stage 6: Research questions
+
+*Full text and searches: [RESEARCH.md, Stage 6](RESEARCH.md#stage-6-claims-evidence-and-disagreement)*
+
+- **6.1** What counts as one claim, and how are claims pulled out of papers?
+- **6.2** How do we keep the direction and conditions of a claim, such as "only in small teams"?
+- **6.3** How do we tell a paper's own finding from something it only cites?
+- **6.4** How do we merge the same claim when two papers word it differently?
+- **6.5** How do we check that a quote really backs the claim?
+- **6.6** How do we recognise two claims that contradict each other?
+- **6.7** Is it a real conflict, or did the papers study different people, methods or situations?
+- **6.8** How do other fields rate how solid the evidence is? This gives us the rules for our five labels.
+- **6.9** How should papers for and against be counted when there are no numbers to combine?
+
+### Stage 6: Findings from the papers
+
+**6.1 What counts as one claim**
+
+- **[SciClaim](https://aclanthology.org/2021.emnlp-main.381/) (2021) ✅**
+  - **Did:** two NLP researchers marked up 901 sentences from social and behaviour science, PubMed and CORD-19 papers. 12,738 labels in 20,070 words, the densest set of its kind. One **sentence** is the unit: each sentence becomes a small graph.
+  - **Found:** exact-match agreement between the two people was useless as a measure, because tiny choices about where a span starts change many other spans. They dropped it and used consensus, a rewritten schema, and re-marking of 250 shared examples instead.
+  - **Their numbers** (a trained model, averaged over 5 runs, where 100 is perfect): the plain parts are easy, the meaning-bearing parts are hard.
+
+    | Part of a claim | F1 | How often it appears |
+    |---|---|---|
+    | factor (the variable) | 90.6 | 2,756 |
+    | association (the linking phrase) | 90.3 | 1,290 |
+    | evidence (a named study or method) | 91.0 | 230 |
+    | magnitude ("significantly") | 88.0 | 613 |
+    | **epistemic (believed, assumed, observed)** | **80.5** | 299 |
+    | **qualifier (the conditions)** | **77.0** | 360 |
+    | arg0 / arg1 (what affects what) | 77.2 / 78.7 | 1,325 / 1,384 |
+    | comp_to (compared with what) | 62.8 | 187 |
+    | subtype | 36.0 | 156 |
+
+  - **Weak point:** one sentence only. A claim spread over two sentences is not covered.
+- **[Entity-anchored claim extraction](https://arxiv.org/abs/2610.40196) (2026) ✅**
+  - **Did:** 50 full papers on sentiment analysis. 43 of them gave 4,171 candidate sentences (each naming a task, dataset or method). They **sampled 300**, taking more from the abstract, conclusion and results, and fewer from the introduction, related work and methods, "which often contain procedural descriptions, standard definitions, and generic contribution statements that fall outside our claim definition". Four people marked them, 60 shared for agreement.
+  - **Their definition:** a claim is "a contestable and verifiable assertion about one or more scientific entities". A sentence counts if it asserts something about an entity's "performance, capabilities, limitations, comparative advantages, or intrinsic properties".
+  - **Found:** of the 300 sentences, **113 carried a claim** and gave 199 structured records. People agreed well (Krippendorff α = 0.80). Three AI models voting together reached α = 0.78 to 0.82 against the people, and F1 0.889 on the core part. Their 1,487 machine-made claims trained small models that **beat** models trained on the small human set.
+  - **How they did it:** three passes. (1) A "paper card": title, abstract, introduction, headings and conclusion go in, and the AI writes down the paper's main claims, methods and datasets. (2) Each sentence is judged inside its section, so "we" and "our model" can be resolved. (3) A plain code step replaces "we" and "our model" with the real method name from the card.
+  - **Weak point:** by design it only sees sentences that name a typed entity, so claims without one are missed. One field, one case study.
+- **[Claim Matching Beyond English](https://aclanthology.org/2021.acl-long.347/) (2021) ✅**
+  - **Did:** 5,066 messages in five languages, marked by three native speakers each.
+  - **Found, and this is the important one for us:** people agreed only **κ 0.30 to 0.63** on *"does this contain a claim at all"*, but **κ 0.64 to 0.91** on *"are these two claims the same"*. The authors say plainly that deciding whether something is a claim "is harder than determining the similarity of the statements".
+- **[Diagnosing the limits of large language models for structured scientific evidence extraction](https://doi.org/10.1007/s00799-026-00449-9) (2026) ✅**
+  - **Did:** 52 full papers across five fields (9 to 11 each), a fixed schema, and today's best commercial and open models. Two outside people checked the model that did the grading (they agreed with each other 93%, κ 0.906; the grading model agreed with them 85%, κ 0.80).
+  - **Found:** a clear ladder, and it is bad news for big claim forms.
+
+    | Task | F1 |
+    |---|---|
+    | Pull out **one** field (population, variable, method...) | 65.5 and 64.0 |
+    | Bind several fields into **one correct record** | 42.7 and 42.5 |
+    | Compute a number over all the records (exact answer) | 39.0, and 2.3 for the method-centred set |
+
+  - **Found:** small mistakes early on stop the later answer from ever being right ("error amplification"). Using a bigger model gave uneven gains and did not remove the problem.
+
+**6.2 Direction and conditions**
+
+- **SciClaim** (above) keeps direction as an attribute on the linking phrase: **sign+** (F1 92.6) and **sign-** (81.3), plus causation (46.2, but only 5 test cases), correlation (90.9), comparison (83.2) and "indicates" (80.2). It keeps conditions as a separate **qualifier** entity, which is its weakest entity at 77.0.
+- **LLM limits** (above) publishes the schema it used. It is close to what you asked for, and **conditions are a field of their own**:
+
+  | Their field | What it holds |
+  |---|---|
+  | Population | the people or unit studied |
+  | Geolocation | country or region |
+  | Sample Size | the main reported number |
+  | Independent Variable (+ unit) | what does the affecting |
+  | Dependent Variable (+ unit) | what is affected |
+  | Association Method | the statistical model |
+  | **Conditions** | **"optional contextual qualifier for an association estimate"** |
+  | Effect Size | the reported estimate |
+
+- **Entity-anchored** (above) uses a **closed list of 13 predicates** in four families: comparisons (outperforms, underperforms, is-comparable-to), changes (improves, degrades, achieves), where it applies (generalizes-to, fails-on, is-suited-for, is-standard-for), and cost (requires, is-more-efficient-than), plus OTHER.
+- **[CERQual paper 5, adequacy](https://doi.org/10.1186/s13012-017-0692-7) (2018) ✅** says a claim that explains or sets conditions needs **more and richer** data than a plain descriptive one, because "when a review finding is complex or explanatory, e.g. when it suggests associations between different factors, you are less likely to have confidence in that finding if it is based on data that is too superficial".
+
+**6.3 The paper's own finding, or one it cites**
+
+- **[SciCite](https://aclanthology.org/N19-1361/) (2019) ✅**
+  - **Did:** 9,159 marked citation contexts from computer science and medicine, plus a 1,861 test set marked by a trained expert. 850 crowd workers, each sentence marked 3.74 times on average.
+  - **Found:** three plain categories work (background, method, result comparison), macro F1 **84.0**. On the older six-category set it was only 67.9. An expert re-marked 100 and agreed with the crowd **86%** of the time.
+  - **The detail that matters to us:** they deliberately **delete the citation markers** from the sentences, "to not make the second task artificially easy by only detecting citation markers". In other words, the marker is a strong and cheap signal — so cheap that they had to remove it to make the task hard.
+- **Entity-anchored** (above) makes this the **first** decision for every claim: `own_claim` or `reported_claim`. For a reported claim, the person also links it to its citation marker.
+- **SciClaim** has a separate **evidence** entity for "an explicit mention of a study, theory, or methodology supporting an association", F1 91.0.
+
+**6.4 Merging the same claim worded differently**
+
+- **Claim Matching** (above) gives a usable definition: two items are "Very Similar" when **one fact-check could serve both**, and "Somewhat Similar" when one would partly serve both. People agreed on this well (κ 0.64 to 0.91). The lesson for us: define "the same claim" by *what one piece of evidence can cover*, not by how alike the words are.
+- **Atlas of Human-AI Interaction** (read in Stage 0) found **54 different names for one kind of chatbot**. Its method is a funnel: embeddings propose about 8 neighbours, then an AI decides. Embeddings never decide alone.
+- **Stage 5 of this project** found that BGE small puts a claim and its reverse at 0.99 alike, and that in 8 of 10 cases the *opposite* sentence was closer than a sentence with the same meaning.
+
+**6.5 Does the quote really back the claim**
+
+- **[SciFact-Open](https://aclanthology.org/2022.findings-emnlp.347/) (2022) ✅**
+  - **Did:** took claim checking out of its easy setting (about 5,000 abstracts, the right one usually present) and into a 500,000-abstract setting, pooling the top predictions of four systems and marking them.
+  - **Found:** the best system fell from **F1 72.5 to 52.4**. The paper's headline is "at least 15 F1" lost.
+  - **Found, and this is the key number for us:** for 206 claim/abstract pairs they also recorded how the claim and the evidence line up. **91 of 206 (44%) did not match in how specific they were**: 53 where the evidence was *more specific* than the claim, 18 where it was *more general*, 20 only closely related. Their example: the claim says "teaching hospitals provide better care", the evidence says teaching centres prolong survival in gynaecological cancer.
+  - **Found:** of the 81 claims with at least two pieces of evidence, **16 (20%) had evidence both for and against**.
+- **[ARSJoint](https://aclanthology.org/2021.emnlp-main.290/) (2021) ✅**
+  - **Did:** one model doing all three jobs together: find the abstract, pick the justifying sentence, decide the stance.
+  - **Found:** picking the right sentence *and* labelling it correctly reached only about **F1 55 to 57** for the best systems of the day (sentence level, selection + label). Abstract-level labelling with the right rationale reached about 60 to 62.
+
+**6.6 Recognising a contradiction**
+
+- **[Detecting Contradictory COVID-19 Drug Efficacy Claims](https://aclanthology.org/2023.acl-short.61/) (2023) ✅**
+  - **Did:** 1,000 claim pairs marked by clinically trained people (nurses and a biomedical researcher). Two warm-up rounds first: 64 pairs (Fleiss κ 0.83), then 75 pairs (κ 0.84) with better guidelines. Then each pair was marked by **one** person, because each takes a long time.
+  - **How they picked pairs to even look at**, with no AI: both claims had to name one of 7 drugs, be close to a topic word (mortality, effective treatment, toxicity), and have **non-zero sentiment of equal or opposite sign**.
+  - **Found:** the mix is lopsided — 610 neutral (61%), 266 entail (27%), **118 contradiction (12%)**.
+  - **Found:** their best trained model reached **F1 0.690 with contradiction recall 0.571**, so it misses over 4 in 10. Most simpler baselines "perform near chance". A model shown only one claim of the pair still got F1 0.485, which warns that part of the signal is in the wording, not the comparison.
+  - **In use:** from 5,336 pairs across 50 papers, it flagged 322 contradictions, ranked by the model's own confidence, for a person to read.
+- **RSCE** (read in Stage 0): small checker 87% right when it raised an alarm, but caught only 44% of contradictions.
+- **SciFact-Open** (above): 20% of claims with more than one piece of evidence had both sides.
+
+**6.7 Real conflict, or different studies**
+
+- **SciFact-Open** (above) is the best measured answer we found: **44% of claim/evidence pairs differ in how specific they are**. Most apparent disagreement is a mismatch of scope, not a true conflict.
+- **[CERQual paper 4, coherence](https://doi.org/10.1186/s13012-017-0691-8) (2018) ✅** separates two cases and names them:
+  - for a **descriptive** finding, data that does not fit the main pattern are **"outliers"**;
+  - for an **explanatory** finding, data that clash with the explanation are **"disconfirming cases"**.
+  - Their rule: "When a review finding can offer a cogent explanation for these conflicting data, we would **not** consider this a threat to coherence." So a conflict that the claim's own conditions already explain is not a conflict.
+  - They also warn about a third case: "plausible alternative descriptions, interpretations or explanations could be used to synthesise the underlying data" and have not been looked at.
+  - They say review authors must **go looking** for data that challenge their findings, citing a paper titled "Desperately seeking dissonance".
+- **Nanopublications** (Stage 0): where a claim came from helps explain *why* two claims conflict.
+- **What we could not find:** a method paper for information systems. `RESEARCH.md` already marked this search as weak, and our own searches returned reviews of single topics, not methods. **This question has the thinnest paper support of the nine.**
+
+**6.8 How other fields rate how solid evidence is**
+
+- **GRADE-CERQual, papers 1 to 5 ✅** (paper 6, relevance, could not be opened; see below). This is the clearest set of rules we have found anywhere in the project.
+  - **Four parts**, each judged on its own: methodological limitations · **coherence** (how clear and cogent the fit is between the data and the finding) · **adequacy** (richness and quantity of data) · relevance (how well the data fit the question's people, phenomenon and setting).
+  - **Four words of concern** for each part, in their exact wording: "No or very minor concerns ... that are unlikely to reduce confidence" · "Minor concerns ... that may reduce confidence" · "Moderate concerns ... that will probably reduce confidence" · "Serious concerns ... that are very likely to reduce confidence".
+  - **Four confidence levels:** high ("it is highly likely that the review finding is a reasonable representation"), moderate ("it is likely"), low ("it is possible"), very low ("it is not clear whether").
+  - **How you get from the four parts to one level, in their words:**
+    - "All review findings start off by default as **'high confidence'** and are then **'rated down'** by one or more levels ... if there are concerns regarding any of the CERQual components."
+    - "Typically, the overall assessment of confidence should be **rated down by at least one level for each component for which you have identified serious concerns**."
+    - "Where concerns in relation to a component are minor or moderate, it may not be necessary to rate down. However, if there are a number of such concerns, it may be appropriate to **rate down by one level to represent two or more** of these concerns."
+    - Every part carries **equal weight**, "because there is no evidence to suggest that the components should not be given equal importance".
+    - Do not count the same worry twice: "avoid downgrading a review finding twice for the same concern across components".
+  - **They refuse to turn it into a score:** "We do **not** recommend attempting to numerically score assessments for each component as this may give a false sense of precision regarding these assessments."
+  - **No fixed number of studies.** Paper 5 says plainly: "There are **no fixed rules** regarding what constitutes sufficiently rich data or an adequate quantity of data", and any judgement "is always relative and is judged according to 'what you are expecting the data to do'". Their own worked examples:
+
+    | What they had | What they concluded |
+    |---|---|
+    | 25 studies, 10 shallow but 9 detailed | minor concerns |
+    | 4 studies, thin data, but a simple descriptive finding | moderate concerns |
+    | 2 studies, superficial, and an explanatory finding | serious concerns |
+    | 2 studies, thin, finding was unexpected | serious concerns |
+
+  - They add that an **unexpected** claim, or one about a little-studied topic, needs *more* data than an ordinary one.
+  - **They say a person must do it:** at least two members of the review team, through discussion. "Because CERQual assessments are judgements, there is likely to be variation across assessors."
+- **[Automated Evidence Synthesis ... CogTale Platform: A Validation Study](https://doi.org/10.1007/s41465-026-00372-6) (2026) ✅**
+  - **Did:** ran an automated evidence platform against three published Cochrane reviews, and compared 18 outcomes on five criteria.
+  - **Found:** the **direction** of the effect reproduced almost perfectly, but the **confidence label did not**.
+
+    | What was compared | Agreement with the published review |
+    |---|---|
+    | Direction of the estimate | **17 of 18 (94.4%)** |
+    | Replication, lenient rule | 16 of 18 (88.9%) |
+    | Effect size in the same category (small/medium/large) | 13 of 18 (72.2%) |
+    | Replication, strict rule | 11 of 18 (61.1%) |
+    | **GRADE certainty label identical** | **7 of 18 (38.9%)** |
+    | GRADE certainty off by one category | 7 of 18 (38.9%) |
+    | GRADE certainty substantially different | 4 of 18 (22.2%) |
+
+**6.9 Counting papers for and against**
+
+- **[SWiM](https://doi.org/10.1136/bmj.l6890) (2020) ✅**
+  - **Did:** the reporting rules for reviews that cannot combine numbers.
+  - **Found:** "vote counting based on direction of effect" needs **only the direction** — no effect size, no variance, no p value. But it answers only one question: **"Is there any evidence of an effect?"** Not how big, not the average. SWiM says this plainly: "if the standardised metric is direction of effect, and vote counting is used, the question will ask 'is there any evidence of an effect?' rather than 'what is the average intervention effect?'"
+  - They warn that with vote counting, judging consistency for a certainty rating "may be difficult".
+- **[The effect direction plot revisited](https://doi.org/10.1002/jrsm.1458) (2020) ✅** — the most directly useful paper for us in this stage.
+  - **Did:** redid a Cochrane housing review under the 2019 Cochrane Handbook rules, and rebuilt the effect direction plot.
+  - **Found, from Cochrane chapter 12:** vote counting based on effect direction is acceptable, but **vote counting by statistical significance, and vote counting based on subjective rules, are not acceptable**. Statistical significance was therefore **removed** from their method.
+  - **Their rule inside one study:** if all outcomes point the same way, report that direction; if **70% ("a clear majority")** point the same way, report that direction; if under 70%, report "no clear effect / conflicting findings".
+  - **Across studies:** a two-tailed **sign test** against the null that the true share favouring the intervention is 0.5. Studies with conflicting direction are **left out of the test but still shown on the plot**.
+  - **Their real numbers:**
+
+    | Outcome | for | against | conflicting | sign test p |
+    |---|---|---|---|---|
+    | Housing condition | 9 | 0 | 1 | 0.0039 |
+    | General health | 5 | 1 | 1 | 0.2188 |
+    | Respiratory health | 5 | 1 | 4 | 0.2188 |
+
+    So **5 for against 1 against is not strong evidence** by this standard.
+  - **Their warnings:** the sign test is weak when there are few studies, and weaker still because conflicting studies are dropped. Their own example: 20 studies, 11 conflicting, 8 positive, 1 negative — the test runs on 9 of 20 and "will arguably misrepresent the synthesis". They also say not to call patterns "statistically significant", and not to use the sign test at all if publication bias is suspected.
+  - **What the plot shows:** an arrow for each study and outcome (up, down, or sideways for mixed), **arrow size = sample size** (over 300 · 50 to 300 · under 50), **row colour = study quality** (green, amber, red), and a small number beside the arrow for how many outcomes it stands for.
+
+#### Our own tests (2026-12-22)
+
+- **Small on purpose, as you asked.** No full experiments. All of these run in plain Python with **no model at all**, so nothing here needs a key, a graphics card or more than a few MB of memory.
+- **The set:** the old test files from Stages 4 and 5 were gone, so we rebuilt a small one with the Stage 4 rules. **9 open papers**, 4 on the hard topic (advice from algorithms and trust) and 5 on the easy one (remote work and productivity), cut into **873 passages**. We tried for 16 and got 9: PMC and two other sites refused automated readers for the rest. The 9 are the same two topics as Stages 3 to 5.
+- **Judge:** an **AI (me)** wrote every "gold" label below by hand, before running any rule. **No person has checked any of it.** Where a number compares a rule with "my labels", that is a comparison with an AI's reading, not with the truth.
+- **A real AI model was not used in any test.** I did not ask you for a key, because everything here could be answered without one. The one thing that genuinely needs a second model is marked in the table at the end.
+
+**Test 1: can code check that a quote is really in the paper, word for word?** *(83 cases)*
+
+| Kind of case | n | Passed the check | Should |
+|---|---|---|---|
+| A real quote, copied exactly | 30 | **30** | pass |
+| The same quote retyped cleanly (ﬁ → fi, broken words joined) | 13 | **13** | pass |
+| A real quote with one "not" added | 10 | **0** | FAIL |
+| A real quote with two digits changed | 10 | **0** | FAIL |
+| A real quote put under the wrong paper | 10 | **0** | FAIL |
+| A quote with words dropped and one added | 10 | **0** | FAIL |
+
+- **Nothing slipped through, and nothing honest was rejected.** 83 of 83 correct.
+- **But a plain string search is not enough.** 13 of the 43 true quotes (**30%**) matched only after normalising: PDF ligatures (ﬁ, ﬂ), curly quotes, dashes, and words split across a line end. A check that only did `quote in paper` would have **wrongly rejected 3 of every 10 honest quotes**.
+- **What this does not test:** whether the quote actually *backs* the claim. That is a different job, and the papers say it is much harder (SciFact-Open 52.4 F1, ARSJoint about 56).
+
+**Test 2: can code tell the paper's own claim from one it only cites?** *(60 sentences from the 9 papers)*
+
+I labelled 60 random sentences first, then ran a rule using citation markers, first-person cues and result numbers.
+
+| My label (an AI) | code said OWN | code said CITED | code said NEITHER | total |
+|---|---|---|---|---|
+| OWN | 5 | 0 | 18 | 23 |
+| CITED | 0 | **8** | 3 | 11 |
+| NEITHER | 3 | 1 | 22 | 26 |
+
+- **The "cited" side works.** When the code said CITED it was right **89%** of the time, and it caught **73%** of the cited claims. A citation marker really is a cheap, reliable signal, exactly as SciCite implies by deleting it.
+- **The "own" side fails.** It caught only **22%** of the paper's own findings. Most of them carry no first-person cue at all: *"By industry, the information and communications industry is the highest."* · *"The mean frequency of WFH implementation was 3.67 days per week."*
+- **The one good thing: the code never swapped the two.** Not one own claim was called cited, and not one cited claim was called own. It fails by saying "I don't know", which is the safe way to fail.
+- **So:** code can mark "this is someone else's claim". It cannot find "this is the paper's own claim". That must come from the AI's one reading, as Stage 0 decided.
+
+**Test 3: can word rules say for / against / both / neither?** *(30 claim–passage pairs, 3 claims)*
+
+| My label (an AI) | FOR | AGAINST | BOTH | NEITHER | total |
+|---|---|---|---|---|---|
+| FOR | 1 | 0 | 2 | 0 | 3 |
+| AGAINST | 0 | 2 | 1 | 0 | 3 |
+| BOTH | 0 | 0 | 3 | 1 | 4 |
+| NEITHER | 0 | 3 | 3 | 14 | 20 |
+
+- **20 of 30 agree (67%).** With 30 pairs this could easily be luck in either direction.
+- **The side was never flipped.** No "for" was called "against" and no "against" was called "for". The mistakes are **false alarms**: 6 of the 20 passages that say nothing were given a side.
+- **20 of 30 passages (67%) say nothing for or against the claim.** Stage 5 found about a third; here it is worse, because the search was by words only and some page headers were not stripped (below). Either way, **"neither" is the most common answer**, which matches the COVID contradiction paper (61% neutral).
+- **A fault we found by accident, and it matters:** for the claim *"Working from home lowers employee productivity"*, **7 of the top 10 passages were the running page header of one paper** — *"Effects of Working from Home on Employee Productivity, Journal of Academic Research for Humanities 3(2)"* — because the header contains the claim's words. Our Stage 4 reader did not strip that header from this paper. One unstripped header can take over a whole claim's evidence.
+
+**Test 4: can likeness tell "same claim, other words" from "the opposite claim"?** *(12 pairs, taken from the real papers)*
+
+We used plain word overlap, because it needs no model. Stage 5 already showed BGE fails at this; this asks whether anything cheap works.
+
+| | n | overlap, lowest to highest | middle |
+|---|---|---|---|
+| Same claim, different words | 6 | 0.08 to 0.62 | 0.21 |
+| Opposite claims | 6 | 0.00 to 0.56 | **0.40** |
+
+- **Opposite claims scored *higher* than the same claim worded differently.** The best single cut-off got 67% of 12 pairs right, barely above a coin flip.
+- **Two pairs tied exactly at 0.08:** *"Hybrid work lowered quitting"* against *"Attrition rates **dropped** by one third"* (same) and against *"Attrition rates **rose** by one third"* (opposite). No threshold can ever separate those two.
+- **With 12 pairs this is an illustration, not a measurement.** But it points the same way as Stage 5 and as two published papers, so we are fairly sure of the direction.
+
+**Test 5: do the five labels come out of a rule you can read?** *(4 claims from our papers)*
+
+We wrote the rule from CERQual (start high, rate down) and Cochrane chapter 12 (count direction, never significance) and printed every step. One example, exactly as the code printed it:
+
+```
+CLAIM C1: Working from home lowers employee productivity   kind=descriptive breadth=broad
+   evidence links: 3; the paper's own finding: 3; only cited: 0
+   counted by PAPER, not by passage: for=['B3'] against=['B1'] both/unclear=['B7']
+   sign test on 1 for vs 1 against: p = 1.0000
+     -> caution only: this split could be chance. It never sets the label
+   RULE 4: 50% of the papers that take a side are for it, under the clear majority
+           of 70% -> Disputed
+  >>> LABEL: Disputed
+```
+
+- **It works, and every line is readable.** No score, no hidden weight, no "the AI felt".
+- **Running it found a real fault in our own design.** On the first version, one single paper pointing the other way was enough to label a claim **"Contradicted"**. We added a guard: *one paper can never produce "Disputed" or "Contradicted"*; with one deciding paper the label is **Thin** and the card names that paper. This is the kind of mistake the papers warn about — the effect direction plot paper says the sign test "will arguably misrepresent the synthesis" when the numbers are small.
+- **We also learned the five labels are not one ladder.** CERQual has four levels of one thing (confidence). Ours mix two different things: **Disputed** and **Contradicted** are about *direction*, while **Well supported**, **Thin** and **Not enough evidence** are about *strength*. So the rule has to run in two steps — direction first, then rate down — and it cannot be a single four-rung ladder.
+
+**Test 6: how many AI calls, and does it fit a free plan?**
+
+Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filter, with no model, keeps **321 of 873 (37%)** as possibly carrying a claim, in **45 ms for the whole set** — about 36 candidate passages a paper.
+
+| | 70 papers | 170 papers | 300 papers |
+|---|---|---|---|
+| Claims: one call a paper, saved (DEC 0-B) | 70 | 170 | 300 |
+| Plus a "paper card" pass, if we add it | +70 | +170 | +300 |
+| Sides: **one call for each claim–paper pair** | **4,200** | **10,200** | **18,000** |
+| Sides: one call for each claim, 10 papers inside | 420 | 1,020 | 1,800 |
+
+- **This is the hard limit of the whole stage.** Groq's free plan allows about 100 calls a day for each model (from Stage 0, not re-measured). **Even the cheapest version — 70 papers, 490 calls — needs five free days.**
+- **So for and against cannot be an AI call.** The only version that fits is the one Stage 0 already pointed at: the AI reads each paper **once**, writes the direction into the claim, and "for or against" is then worked out by **code** from the stored directions. That costs **zero extra calls**.
+- **Not measured:** how long a real call takes, and whether a free plan gives enough tokens for a whole paper. Both need a key, which we have not asked for.
+
+### Stage 6: What we take from all of this
+
+**In short:** a claim is **one sentence's worth of meaning**, written into a small fixed form, and small is the point: the best models today bind several fields into one correct record only about **43%** of the time, so a big form would mostly be wrong. The AI reads a paper once and writes down the direction. **"For or against" is then worked out by code from the stored directions, not by a new AI call** — anything else breaks the free plan at 70 papers. Code can prove a quote is in the paper (83 of 83 in our test), but cannot prove it backs the claim. Code can spot "this is someone else's claim" from a citation marker (89% right), but cannot find the paper's own claim (22%). For the labels we copy CERQual almost exactly: **start at "well supported" and rate down**, with the reason written out; and we copy Cochrane's rule that **counting by statistical significance is not allowed**. The one number the field agrees on is that most apparent disagreement is not disagreement: **44% of claim/evidence pairs differ only in how specific they are**.
+
+| Question | What we take | What we should experiment with |
+|---|---|---|
+| **6.1** | One claim = one assertion, anchored to one sentence, in a **small** fixed form. Candidate sentences come from the abstract, results, discussion and conclusion first | Whether a two-pass "paper card" is worth one extra call a paper (Stage 11) |
+| **6.2** | Direction and conditions are **fields of their own**, from a closed list. The AI fills them; code never guesses them | Whether conditions can be filled well enough to be shown. It is the weakest field in every paper we read (SciClaim 77.0) |
+| **6.3** | The AI marks **own** or **cited** while it reads, as its first decision. Code adds a "cited" flag from citation markers, and **never removes** anything | Whether our 73% recall on "cited" holds on more papers (Stage 12) |
+| **6.4** | Two claims are the same when **one piece of evidence could serve both**. Embeddings propose neighbours, they never decide. **Opposite directions can never merge, whatever the likeness** | How many names one thing really gets on our topics |
+| **6.5** | Code checks the quote is in the paper, after normalising ligatures and line breaks. **Whether it backs the claim is a separate, weaker judgement** and is shown as such | A small checking model against the AI, if you want it (needs a key) |
+| **6.6** | A possible disagreement is **two claims on the same thing with opposite stored directions**. Never from likeness. "Neither" is the most common answer and must be allowed | How many real contradictions we miss (Stage 12) |
+| **6.7** | Before calling it a conflict, compare the **conditions**. CERQual's rule: if the claim's own conditions explain the clash, it is not a conflict | **This is our weakest question. No method paper was found for our field** |
+| **6.8** | CERQual's ladder: start at the top, rate down one level for each serious concern, one more for two or more smaller ones, equal weight, never score it numerically, always write the reason | Whether your reading of a label matches the rule's (Stage 12) |
+| **6.9** | Count **papers, not passages**, by direction only. A clear majority is 70%. Show a sign test as a caution, never as the decision. Conflicting papers are left out of the test but **always shown** | Whether 70% suits our field |
+
+#### Our rules for steps 9 and 10
+
+*These are steps 9 and 10 of the 13 steps, in detail. They start with the passages from Stage 4 and the search from Stage 5.*
+
+| # | Who | What happens |
+|---|---|---|
+| 1 | 🔢 | A cheap word filter marks which passages may carry a claim. In our set it keeps 37% of them, in 45 ms. **It only marks; it never deletes**, as in Stage 4. |
+| 2 | 🤖 **once a paper, saved** | The AI reads the paper's marked passages and writes out its claims in the fixed form below. One call. The same paper gives back the saved answer. |
+| 3 | 🔢 | For every claim, code checks the quote **is in that paper, word for word**, after normalising ligatures, curly quotes, dashes and words broken at a line end. A claim whose quote fails is **dropped, and counted on the "what we skipped" list**. |
+| 4 | 🔢 | Code checks the page: the quote's first words must be on the page the claim names (the Stage 4 check, 94% in that test). |
+| 5 | 🔢 | Code adds a **"cited" flag** when the passage holds a citation marker, and compares it with what the AI said. If the two disagree, the claim is shown with a warning, not deleted. |
+| 6 | 🔢 | Claims are grouped: BGE small proposes near neighbours **only as candidates**. Two claims may be joined only if, in addition, **the subject and object agree and the directions agree**. **Opposite directions are never joined, at any likeness.** |
+| 7 | 🔢 | A possible disagreement is recorded when two claims share a subject and object but store **opposite directions**. No AI call. |
+| 8 | 🔢 | Before it is called a disagreement, code compares the stored **conditions, people and place**. If they differ, it is shown as **"studied different situations"**, not as a conflict. |
+| 9 | 🔢 | The label is worked out by the printed rule (below), counting **papers, not passages**. Every step is kept and shown behind "how was this found?". |
+| 10 | 🧑 | **Your part:** you see each claim with its quote, its direction, its conditions, its own/cited badge and its label. You can dispute any of them, and your dispute is stored next to it. **On conflicts you decide** whether it is a real conflict or different situations. |
+
+**The fixed form of a claim** *(kept deliberately small, because binding many fields into one record is where models fail)*
+
+| Field | What it holds | Where it comes from |
+|---|---|---|
+| subject | what does the affecting | 🤖 |
+| object | what is affected | 🤖 |
+| direction | up · down · no effect · mixed | 🤖, from a closed list |
+| relation | causes · is associated with · compares · predicts | 🤖, from a closed list |
+| who | the people or unit studied | 🤖 |
+| conditions | "only in small teams", "after seeing it err" | 🤖, may be empty |
+| quote | the exact words | 🤖, **then checked by code** |
+| page | first and last page | 🔢 from Stage 4 |
+| source | **own finding** or **cited from others** | 🤖, cross-checked by code |
+| belief | observed · argued · hypothesised | 🤖, from a closed list |
+
+**The rule for the five labels** *(direction first, then rate down)*
+
+1. No paper states it as its own finding → **Not enough evidence**.
+2. Only **one** paper decides → **Thin**, and the card names that paper. One paper never makes "Disputed" or "Contradicted".
+3. More papers against than for → **Contradicted**.
+4. Papers take both sides and the "for" share is under 70% → **Disputed**.
+5. Otherwise the direction holds. Start at **Well supported** and rate down:
+   - one level for each part with **serious** concerns;
+   - one more level if there are **two or more** minor or moderate concerns;
+   - two levels down or more → **Thin**.
+   The four parts, from CERQual: **paper strength** · **fit** (papers that report both sides) · **enough evidence** (papers, judged against how broad and how explanatory the claim is) · **closeness** (do the papers' people and conditions match the claim's).
+6. A **sign test** on the for/against counts is shown as a caution when the split could be chance. **It never sets the label**, and the app never writes "statistically significant".
+
+#### Every fixed number that is left
+
+| Number | What it does | Can the topic or claim change it? |
+|---|---|---|
+| **70% for a clear majority** | Under it, both sides present → Disputed | No. It comes from the effect direction plot paper, step 1c. **Yours to change** |
+| 2 papers for a plain descriptive claim | The lowest "enough evidence" before a concern | **Yes**: ×1 narrow, ×1.5 normal, ×2.5 broad claim |
+| 4 papers for an explanatory or conditional claim | The same, for claims that explain or set conditions | **Yes**, the same multipliers. CERQual gives no number at all, so these are **ours**, not borrowed |
+| "two or more smaller concerns cost one level" | The rate-down step | No. CERQual's own wording |
+| 1 deciding paper | Below this, no Disputed and no Contradicted | No |
+| 10 papers for each claim | How many the side-judging sees, from Stage 5 | No |
+| p = 0.05 for the caution note | When the app warns the split could be chance | No, and it is only a note |
+| 5 words | The window size when a quote is checked piece by piece | No |
+
+*CERQual says plainly not to turn these into a score, and we do not: the numbers choose **which sentence of explanation** is shown, and the explanation is always shown with the label.*
+
+### Stage 6: Decision
+
+**Final decision: none yet.** These are suggestions and wait for your yes.
+
+| # | Choice | Suggestion | Your answer |
+|---|---|---|---|
+| **6-A** | What is one claim, and what do we store? | One assertion anchored to one sentence, in the small 10-field form above. Fields come from closed lists where possible | *waiting* |
+| **6-B** | How is "for or against" decided? | **By code, from the directions the AI already stored.** No AI call for it. An AI call only when you click "check this" | *waiting* |
+| **6-C** | How is a quote checked? | Code proves it is in the paper, after normalising. A failed quote drops the claim and is counted. Whether it *backs* the claim is shown as a weaker, separate judgement | *waiting* |
+| **6-D** | How are the same claims merged? | Subject, object and direction must all agree. Embeddings only propose. **Opposites never merge** | *waiting* |
+| **6-E** | Real conflict or different situations? | Conditions are compared first. If they differ, it is shown as "studied different situations", and **you** decide | *waiting* |
+| **6-F** | How are the five labels reached? | The printed rule above: direction first, then CERQual's rate-down, with the reason always shown. Papers are counted, never passages | *waiting* |
+| **6-G** | Do we count with a sign test? | Yes, but only as a caution note next to the label, never as the decision, and never called "significant" | *waiting* |
+
+**What this would change in our plan** *(only if you say yes)*
+1. **Step 10 of the 13 steps becomes pure code.** It was already marked 🔢, and Test 6 shows why that is the only version that fits a free plan.
+2. **Step 5 gets one more job:** the Stage 4 reader must strip running page headers properly. Test 3 found one unstripped header taking 7 of the top 10 places for a claim.
+3. **Step 9 gains a quote check that normalises the text**, not a plain string search. Without it, 30% of honest quotes would be thrown away.
+4. **Stage 7 inherits a warning:** a claim's label must not be recomputed per passage. Counting passages instead of papers would make a single talkative paper look like agreement.
+
+**How sure we are**
+- **Fairly sure:** code can prove a quote is in a paper · a plain string search is not enough · citation markers find cited claims but nothing finds own claims · likeness can never separate a claim from its opposite · counting by statistical significance is not allowed · most apparent disagreement is a difference of scope · an AI call for every claim–paper pair does not fit a free plan.
+- **Less sure:** the 70% majority, and our 2 and 4 paper starting points. 70% comes from one public health paper; the 2 and 4 are **ours**, with no paper behind them · that word rules never flip a side (30 pairs) · that 37% of passages carry a claim (9 papers).
+- **Not known:** how well an AI fills the **conditions** field on our topics. Every paper we read says it is the weakest field, and we have not tested it, because that needs a key · whether a person would label for/against as I did · how long a real call takes and whether a free plan's token limit fits a whole paper · whether 9 papers behave like 170.
+
+**What an AI judged, and what a person judged**
+- **Every "gold" label in Tests 2, 3 and 4 was written by an AI (me).** No person has checked one of them. So "67% agreement" means "a rule agreed with an AI's reading 67% of the time", not "the rule is 67% right".
+- **Tests 1, 5 and 6 need no judgement.** They are code against code, or arithmetic.
+- **Nothing in the Findings section is my own reading reported as a result.** Every number there is the paper's own.
+
+**What we could not read**
+- **CERQual paper 6 (relevance)** and the ACM paper **[Using Large Language Models for Hypotheses and Claims Extraction](https://doi.org/10.1145/3701716.3717752) (2025)**: the sites are not allowed from this room. See the list below.
+- **[The Detection of Contradictory Claims in Biomedical Abstracts](https://openalex.org/W2574669284) (2016)** — a full thesis, and the main source for 6.6. Blocked. **[Automatic identification of potentially contradictory claims](https://doi.org/10.1109/bibm.2015.7359808) (2015)** is behind a paywall with no open copy.
+- **Cochrane Handbook chapter 12**, the book that actually sets the vote counting rules. Blocked. What we have comes from two papers that quote it, which is second hand.
+- **No GitHub repository could be read this time.** `github.com` is not allowed from this room, so `allenai/scifact`, `RSCE` and `effdir` were read only through their papers.
+- **SciClops (2021)** and **MuSciClaims (2025)**: downloaded, skimmed, not read closely. They are about checking news against papers, which is not our job.
+- **Papers marked ✅** here: we read the method, the results and the limits, not every page.
+
+**Code licences:** rank-bm25 (Apache-2.0) · pymupdf (AGPL-3, already noted in Stage 4) · the `effdir` plot template (licence not checked, repository not reachable) · SciClaim, SciCite, SciFact and SciFact-Open are datasets, and their terms were not checked because we did not download them.
+
+---
+
 ## Change history
 
 | Date | Change |
@@ -1831,3 +2237,4 @@
 | 2026-12-22 | Stage 4 confirmed by you: 4-A to 4-F. |
 | 2026-12-22 | Stage 5 written: findings, our own small tests, and suggested choices 5-A to 5-E. Waiting for your yes. |
 | 2026-12-22 | Stage 5 confirmed by you: 5-A to 5-E. |
+| 2026-12-22 | Stage 6 written: findings from the papers, six small code-only tests, and suggested choices 6-A to 6-G. Waiting for your yes. |
