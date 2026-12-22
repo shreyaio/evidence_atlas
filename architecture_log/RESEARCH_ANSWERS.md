@@ -24,7 +24,7 @@
 | [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Finished | [**Yes, 2026-12-22**, with your changes](#stage-2-decision) |
 | [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Finished | [**Yes, 2026-12-22**, with your changes](#stage-3-decision) |
 | [4](#stage-4-reading-the-papers-and-splitting-them-up) | Reading and splitting | Finished (tests stopped early by you) | [**Yes, 2026-12-22**](#stage-4-decision) |
-| 5 | Finding passages | Not started | - |
+| [5](#stage-5-finding-the-right-passages) | Finding passages | Written | [Waiting for your yes](#stage-5-decision) |
 | 6 | Claims, evidence, disagreement | Not started | - |
 | 7 | Main themes | Not started | - |
 | 8 | Relationships | Not started | - |
@@ -1568,6 +1568,248 @@
 
 ---
 
+## Stage 5: Finding the right passages
+
+**Main topic:** searching inside the papers you kept. How do we bring the right passages back, best first, for and against, without an AI call?
+
+### Stage 5: Research questions
+
+*Full text and searches: [RESEARCH.md, Stage 5](RESEARCH.md#stage-5-finding-the-right-passages-shared-by-the-map-and-the-details-section)*
+
+- **5.1** What is the best way to combine search by words with search by meaning?
+- **5.2** Which small embedding models are good enough without a graphics card? *(You chose BGE small, so we only ask if it is good enough.)*
+- **5.3** Is a second, more careful ranking worth its time?
+- **5.4** How do we find passages that go against a claim?
+- **5.5** Why do embeddings confuse opposites, and what fixes it?
+- **5.6** Should we search in passages, in sentences, or in single claims?
+- **5.7** How do we avoid getting ten passages from the same paper?
+
+### Stage 5: Findings from the papers
+
+**5.1 Words and meaning together**
+
+- **[BEIR](https://arxiv.org/abs/2104.08663) (2021) 🟨**
+  - **Did:** compared 10 search methods on 18 sets from many fields.
+  - **Found:** plain word search (BM25) is hard to beat on new subjects. Most search-by-meaning models did worse than BM25 there. BM25 plus a second ranking was 11% better than BM25 on average.
+  - **Weak point:** English only, and older models than BGE.
+- **[How to join two searches](https://arxiv.org/abs/2210.11934) (2022) 🟨**
+  - **Did:** compared joining the *places* in two lists (called RRF) with joining the *scores*.
+  - **Found:** joining the scores was a little better, with a weight of 0.6 to 0.8 for meaning. But that weight has to be chosen. RRF also changes with its own number.
+
+**5.2 Small models**
+
+- **[MMTEB](https://arxiv.org/abs/2502.13595) (2025) 🟨**
+  - **Did:** more than 500 tests in over 250 languages.
+  - **Found:** the biggest model is not always the best. The best public one had 560 million parameters, while others have billions.
+- **[Arctic-Embed](https://arxiv.org/abs/2405.05374) (2024) 🟨**
+  - **Did:** trained five small models, from 22 to 334 million parameters.
+  - **Found:** good training examples helped more than simply using more data.
+- **[BGE](https://arxiv.org/abs/2309.07597) (2023) 🟨**
+  - **Did:** the paper behind our model. It comes in small (24 million parameters), base and large.
+  - **Weak point:** the paper is mostly about the Chinese models. We use the English one.
+
+**5.3 A second ranking**
+
+- **[Small checking models against large AI](https://arxiv.org/abs/2403.10407) (2024) 🟨**
+  - **Did:** compared small models that read the question and the text together with large AI models such as GPT-4.
+  - **Found:** the small ones stay very competitive, and cost much less. How much it helps depends on the set.
+- **[A large AI sorts the list](https://arxiv.org/abs/2305.02156) (2023) 🟨**
+  - **Found:** it sorts better than older ways without training. But it needs AI calls, and we do not want those here.
+
+**5.4 Passages against a claim**
+
+- **[Negation is not semantic](https://arxiv.org/abs/2603.17580) (2026) 🟨**
+  - **Did:** searched for medical texts for and against a claim, in five ways.
+  - **Found:** plain word search found the supporting texts (0.927, where 1 is perfect) but not the opposing ones (0.109). The most complicated way was worst (0.023). Best was: separate searches for and against, search by words, then a filter for words such as "no" and "not", then a small model that checks for contradiction (0.810 and 0.750).
+  - **Weak point:** one small set of 188 claims, and medicine only.
+- **[Conflicting evidence](https://arxiv.org/abs/2504.13079) (2025) 🟨**
+  - **Found:** AI models are bad at this when all texts are put into one question. The best one was right in only about a third of the cases. Letting an AI read each document alone, and comparing after, worked better.
+- **[Conflicting sources in fact-checking](https://arxiv.org/abs/2505.17762) (2025) 🟨**
+  - **Found:** AI models trust weak sources too easily. Telling them about the source helps.
+  - **Weak point:** news, not research.
+
+**5.5 Opposites**
+
+- **[NevIR](https://arxiv.org/abs/2305.07614) (2023) 🟨**
+  - **Did:** asked search models to sort two texts that differ only by a "not".
+  - **Found:** guessing gives 25%. Models like BGE got 7% to 11%, so worse than guessing. Models that read question and text together got 22% to 51%.
+- **[Opposites and "not"](https://doi.org/10.18653/v1/2022.blackboxnlp-1.20) (2022) 🟨**
+  - **Did:** tested about 100 models on sentences such as "I am not guilty" and "I am innocent".
+  - **Found:** small general models were far below guessing (2% to 10%, guessing gives 33%). Models trained to check "does A follow from B" did better.
+- **Why it happens:** these models learn which texts are about the *same subject*. "Increases" and "decreases" are used in the same kind of sentence.
+
+**5.6 Passages, sentences or claims**
+
+- **[Dense X Retrieval](https://doi.org/10.18653/v1/2024.emnlp-main.845) (2024) 🟨**
+  - **Did:** compared searching in passages, sentences and single facts.
+  - **Found:** single facts were best, on five sets of questions.
+  - **Weak point:** Wikipedia only, and an AI model must first rewrite every text into facts. It is weak when an answer needs more than one place.
+
+**5.7 Not ten from one paper**
+
+- **[Variety helps the AI](https://arxiv.org/abs/2502.09017) (2025) 🟨** and **[DF-RAG](https://arxiv.org/abs/2601.17212) (2026) 🟨**
+  - **Did:** chose passages that fit the question but are not alike (called MMR).
+  - **Found:** more of the needed facts are found, and answers improve by 4 to 10 points on hard questions.
+  - **Weak point:** the right amount of variety changes from question to question. DF-RAG needs an AI to choose it.
+
+#### Our own tests (2026-12-22)
+
+- **Kept small, as you asked.** 28 open papers from our two topics, cut into 2,010 passages with the Stage 4 rules.
+- **78 questions:** the 40 from Stage 4, and 38 new ones from other papers. The new ones matter most, because we had not used them to choose anything.
+- **A hit means:** we found the *exact* passage the question was made from. Another passage may also be a good answer, but it counts as a miss.
+- **Judge:** an AI (me) wrote the questions and marked the passages. **No person checked it.**
+
+**Test 1: words, meaning, or both?**
+
+| Search | First 5 | First 10 | First 20 |
+|---|---|---|---|
+| Words only (BM25) | 37 of 78 | 42 | 52 |
+| Meaning only (BGE small) | 38 | 53 | 61 |
+| **Both, places joined (RRF)** | **51** | **57** | **68** |
+
+- **Both together is clearly better** in the first 5 and the first 20. That is very unlikely to be luck. In the first 10, the step from meaning alone to both is small and can be luck.
+- **The same on the new questions:** first 5: 18, 20 and 27 of 38.
+- **How we join hardly matters.** Joining scores with a weight of 0.6 to 0.8 for meaning gave 58 to 59 in the first 10. Joining places gave 57 with both numbers we tried (60 and 10). Joining places needs no weight, so we take that.
+- **7 of 78 passages were not even in the first 50.**
+
+**Test 2: a second ranking** *(a small model, MiniLM, reads the question and the passage together)*
+
+| | First place | First 5 | First 10 | Extra time here | Extra time on free hosting |
+|---|---|---|---|---|---|
+| Without | 22 of 78 | 51 | 57 | - | - |
+| It sorts the first 20 again | 29 | 59 | 62 | 1 to 2 s | **5 to 15 s** |
+| It sorts the first 50 again | 29 | 57 | 61 | about 3 s | not measured |
+
+- **It helps a little, mostly at the very top.** Sorting 50 again was not better than 20.
+- **On free hosting it is too slow** for someone who waits.
+
+**Test 3: for and against** *(4 claims. I marked 79 passages: for, against, both, or neither.)*
+
+- **BGE cannot tell opposites apart.** In 8 of 10 cases, the *opposite* sentence was closer to the claim than a sentence with the *same* meaning. Example: "People trust algorithms more than humans" and the reverse are 0.99 alike.
+- **So a claim and its reverse bring back almost the same list:** 6, 9, 6 and 8 of the first 10 were the same.
+- **The good side: one search already brings both sides.** For the 4 claims together, the first 10 held:
+
+| Search | For | Against | Both sides in one passage | Neither |
+|---|---|---|---|---|
+| The claim | 13 | 6 | 8 | 13 |
+| The reverse claim | 9 | 6 | 8 | 17 |
+| Half and half | 12 | 5 | 9 | 14 |
+| The claim + words such as "however", "not", "decrease" | 10 | 7 | 11 | 12 |
+
+- **Searching for the reverse did not find more against.** The extra words may help a little, but with 4 claims this can be luck.
+- **A third of the passages say nothing for or against.** They are only about the subject.
+- **The best passage is not always the paper's own finding.** One paper found *no* sign that people avoid algorithms. For the claim "people avoid algorithms", its best passage was a sentence about what *other* papers say. So the app would show it on the wrong side.
+
+**Test 4: passages or sentences?**
+
+| Search by meaning in | First 5 | First 10 |
+|---|---|---|
+| Passages | 38 of 78 | 53 |
+| Sentences | 40 | 47 |
+| Words + passages | 51 | 57 |
+| Words + sentences | 45 | 54 |
+| Words + passages + sentences | 51 | 60 |
+
+- **Sentences alone are not better.** Adding them to the rest may help a little, but this can be luck. It also means 5 times more texts to turn into numbers (10,155 against 2,010).
+- **Single claims were not tested:** an AI must write them first. That is Stage 6.
+
+**Test 5: one paper fills the list**
+
+- **It really happens.** For our questions, one paper held on average 6 of the first 10 places, and sometimes all 10. For the claim "remote work has a positive effect on job performance", the first 10 came from only 2 papers.
+- **A strict limit is bad for exact questions.** With at most 2 passages for each paper, the hits in the first 10 fell from 57 to 39.
+- **Grouping by paper loses nothing.** The papers are sorted by their best passage. **The right paper was first for 56 of 78 questions, and in the first 5 for all 78.**
+- **For the 4 claims,** the first 10 now show 10 papers each, instead of 5, 5, 5 and 2. Papers that go against the claim, or show both sides: 12 instead of 10.
+- **Weak point:** only 28 papers, half of them on each topic. With 170 papers it will be harder.
+
+**Test 6: how long does a search take?** *(14,070 passages, about as many as 170 papers. We copied our list 7 times.)*
+
+| | This 4-core computer | Free hosting |
+|---|---|---|
+| Start once | about 1 s | about 14 s |
+| **One search (words + meaning)** | **0.15 s** | **0.5 to 0.6 s** |
+| Second ranking of 20 | 1 to 2.3 s | 4.6 to 15 s |
+| Memory, with both models | 289 MB | 285 MB (512 allowed) |
+
+- **No special database is needed** for one project of this size.
+
+### Stage 5: What we take from all of this
+
+**In short:** we search by words **and** by meaning, and join the two lists. It is clearly better than one alone, needs no AI, and takes about half a second on free hosting. The results are **grouped by paper**, so one paper can never fill the page. **The search only finds what is *about* a claim. It cannot say if a passage is for or against.** BGE sees opposites as nearly the same. So for and against must be decided later, by reading the passage (Stage 6).
+
+| Question | What we take | What we should experiment with |
+|---|---|---|
+| **5.1** | BM25 and BGE small, joined by their places in the list (RRF) | The same on a third topic (Stage 12) |
+| **5.2** | BGE small is good enough together with word search. Alone it is not | - |
+| **5.3** | Not on free hosting. It is a switch, ready for a bigger server | If it is worth it when nobody waits, for example while the map is built (Stage 6) |
+| **5.4** | One search for the claim, then sort for and against by reading. Do not trust a search for the reverse | Extra words such as "however" and "not" (Stage 6) |
+| **5.5** | Never use likeness to decide if two claims agree | A small model that checks for contradiction, against the AI (Stage 6) |
+| **5.6** | Search in passages. Mark the best sentence inside, so you see why it was found | Searching in the claims the AI writes (Stage 6) |
+| **5.7** | Group by paper. The best passage is open, the others are folded | How many papers to show for each claim (Stage 6) |
+
+#### Our rules for finding passages
+
+*Used in two places: when the map is built, and when you ask something in the details section.*
+
+| # | Who | What happens |
+|---|---|---|
+| 1 | 🔢 | The question or claim is searched by words in all passages (BM25). |
+| 2 | 🔢 | The same text is turned into numbers with BGE small, and compared with all passages. |
+| 3 | 🔢 | Join both lists by their places. |
+| 4 | 🔢 | Group by paper. The paper with the best passage comes first. |
+| 5 | 🔢 | Show each paper once: its best passage, with section and page. "More from this paper" opens the rest. |
+| 6 | 🔢 | Show the label from Stage 4 (finding, theory, background, method, limit). **If the best passage is background, also show the paper's best finding,** so that we do not mix up its own result with what it says about others. |
+| 7 | 🔢 | Papers with only an abstract are searched too, with their badge. |
+| 8 | 🔢 | Never write "for" or "against" here. Stage 6 decides that. |
+| 9 | 🧑 | **Your part:** nothing is required. In the details section you can type your own question, open more passages, and click to the page. |
+
+**AI calls:** none.
+
+*Rule 6 is an idea from Test 3. We have not tested it.*
+
+#### Every fixed number that is left
+
+| Number | What it does | Does it adapt? |
+|---|---|---|
+| 60 in the joining rule (RRF) | How much the first places count more than later ones | No. But 10 gave about the same |
+| 10 papers at a time | How many papers you see before "show more" | No. Nothing is hidden, you can always go on |
+| 20 passages | Only if the second ranking is switched on | No |
+| The two built-in numbers of BM25 (1.5 and 0.75) | How much repeated words and long passages count | It compares with the average passage of your project |
+
+*There is no weight between words and meaning, no lowest score, and no limit for each paper.*
+
+### Stage 5: Decision
+
+**Final decision: none yet.** These are suggestions, and they wait for your yes.
+
+| # | Choice | Our suggestion | Your answer |
+|---|---|---|---|
+| **5-A** | How do we search? | By words (BM25) and by meaning (BGE small) together, joined by their places | |
+| **5-B** | A second ranking? | Off, because it is too slow on free hosting. It stays a switch for a bigger server | |
+| **5-C** | How do we find both sides? | One search brings passages about the claim. For or against is decided in Stage 6 by reading, never by likeness | |
+| **5-D** | What do we search in? | Passages. The best sentence is marked | |
+| **5-E** | How do we stop one paper from filling the list? | Group by paper. No strict limit | |
+
+**Your words (2026-12-22):**
+> "start Stage 5 here with that prompt"
+
+**What this would change in our plan**
+1. **Stage 6 gets a harder job:** it must decide for and against. About a third of the found passages say nothing for or against, so it must be able to say "neither".
+2. **"This paper says" and "this paper writes about others" must be kept apart** in Stage 6. If not, a paper lands on the wrong side.
+3. **No database for searching is needed** for one project on free hosting.
+
+**How sure we are**
+- **Fairly sure:** both searches together are better than one · BGE cannot tell opposites apart (our test and two papers say the same) · one paper often fills the list · the second ranking is too slow on free hosting.
+- **Less sure:** that searching for the reverse is useless (only 4 claims) · that sentences do not help · how well grouping works with 170 papers.
+- **Not known:** other topics and languages · if a person would mark for and against as I did · if rule 6 works.
+
+**What we could not read**
+- **[Comparing search for AI answers](https://doi.org/10.1109/punecon67554.2025.11379254) (2025)** and **[Beyond Redundancy](https://openalex.org/W7113598051) (2025):** not read.
+- **Papers marked 🟨:** I read the summary, the main results and the limits, not every page. I did not run their code.
+
+**Code licences:** BGE small (MIT) · rank-bm25 and MiniLM (Apache-2.0)
+
+---
+
 ## Change history
 
 | Date | Change |
@@ -1585,3 +1827,4 @@
 | 2026-12-22 | Stage 3 confirmed by you: 3-A to 3-F, with your change to 3-B (the adaptive rule leads, the fixed numbers stay as a guide). |
 | 2026-12-22 | Stage 4 written: findings, our own tests (stopped early by you), and suggested choices 4-A to 4-F. Only tools for free hosting, and only BGE small. Waiting for your yes. |
 | 2026-12-22 | Stage 4 confirmed by you: 4-A to 4-F. |
+| 2026-12-22 | Stage 5 written: findings, our own small tests, and suggested choices 5-A to 5-E. Waiting for your yes. |
