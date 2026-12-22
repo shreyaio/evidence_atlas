@@ -81,7 +81,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 **P00. Papers and GitHub projects with similar frameworks and retrieval frameworks**
 - **Find out:** who has already built something close to Evidence Atlas, how it works, how it was tested, and where it failed. Also how strong retrieval systems for papers are built.
 - **Done when:** the closest papers are read in full, and each lesson points to the step it changes
-- **Closes:** Q-091, Q-092 · OPEN-09 · RISK-39, RISK-41
+- **Closes:** Q-091 to Q-093 · OPEN-09 · RISK-39, RISK-41
 
 **P01. Main objective, first field, size of Version 1**
 - **Settle:** which field we test in, and how deep the research goes
