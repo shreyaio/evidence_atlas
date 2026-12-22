@@ -25,7 +25,7 @@
 | [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Finished | [**Yes, 2026-12-22**, with your changes](#stage-3-decision) |
 | [4](#stage-4-reading-the-papers-and-splitting-them-up) | Reading and splitting | Finished (tests stopped early by you) | [**Yes, 2026-12-22**](#stage-4-decision) |
 | [5](#stage-5-finding-the-right-passages) | Finding passages | Finished | [**Yes, 2026-12-22**](#stage-5-decision) |
-| [6](#stage-6-claims-evidence-and-disagreement) | Claims, evidence, disagreement | Written, waiting for your yes | **Not yet** |
+| [6](#stage-6-claims-evidence-and-disagreement) | Claims, evidence, disagreement | Finished | [**Yes, 2026-12-22**](#stage-6-decision) |
 | 7 | Main themes | Not started | - |
 | 8 | Relationships | Not started | - |
 | 9 | The map as a whole | Not started | - |
@@ -2231,22 +2231,22 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 
 ### Stage 6: Decision
 
-**Final decision: none yet.** These are suggestions and wait for your yes.
+**Final decision: agreed by you on 2026-12-22.** Your words: *"Approve Stage 6"*. All seven choices, 6-A to 6-G, are confirmed as suggested, with no changes.
 
 | # | Choice | Suggestion | Your answer |
 |---|---|---|---|
-| **6-A** | What is one claim, and what do we store? | One assertion anchored to one sentence, in the small 10-field form above. Fields come from closed lists where possible | *waiting* |
-| **6-B** | How is "for or against" decided? | **By code, from the directions the AI already stored.** No AI call for it. An AI call only when you click "check this" | *waiting* |
-| **6-C** | How is a quote checked? | Code normalises the text, then needs an **exact** match. **No fuzzy threshold.** A failed quote drops the claim and is counted. Whether it *backs* the claim is shown as a weaker, separate judgement | *waiting* |
-| **6-D** | How are the same claims merged? | Subject, object and direction must all agree. Embeddings only propose. **Opposites never merge** | *waiting* |
-| **6-E** | Real conflict or different situations? | Conditions are compared first. If they differ, it is shown as "studied different situations", and **you** decide | *waiting* |
-| **6-F** | How are the five labels reached? | The printed rule above: direction first, then CERQual's rate-down, with the reason always shown. Papers are counted, never passages | *waiting* |
-| **6-G** | Do we count with a sign test? | Yes, but only as a caution note next to the label, never as the decision, and never called "significant" | *waiting* |
+| **6-A** | What is one claim, and what do we store? | One assertion anchored to one sentence, in the small 10-field form above. Fields come from closed lists where possible | **Yes, 2026-12-22** |
+| **6-B** | How is "for or against" decided? | **By code, from the directions the AI already stored.** No AI call for it. An AI call only when you click "check this" | **Yes, 2026-12-22** |
+| **6-C** | How is a quote checked? | Code normalises the text, then needs an **exact** match. **No fuzzy threshold.** A failed quote drops the claim and is counted. Whether it *backs* the claim is shown as a weaker, separate judgement | **Yes, 2026-12-22** |
+| **6-D** | How are the same claims merged? | Subject, object and direction must all agree. Embeddings only propose. **Opposites never merge** | **Yes, 2026-12-22** |
+| **6-E** | Real conflict or different situations? | Conditions are compared first. If they differ, it is shown as "studied different situations", and **you** decide | **Yes, 2026-12-22** |
+| **6-F** | How are the five labels reached? | The printed rule above: direction first, then CERQual's rate-down, with the reason always shown. Papers are counted, never passages | **Yes, 2026-12-22** |
+| **6-G** | Do we count with a sign test? | Yes, but only as a caution note next to the label, never as the decision, and never called "significant" | **Yes, 2026-12-22** |
 
-**What this would change in our plan** *(only if you say yes)*
-1. **Step 10 of the 13 steps becomes pure code.** It was already marked 🔢, and Test 6 shows why that is the only version that fits a free plan.
+**What this changes in our plan**
+1. **Step 10 of the 13 steps is now pure code.** It was already marked 🔢, and Test 6 shows why that is the only version that fits a free plan.
 2. **Step 5 gets one more job:** the Stage 4 reader must strip running page headers properly. Test 3 found one unstripped header taking 7 of the top 10 places for a claim.
-3. **Step 9 gains a quote check that normalises the text**, not a plain string search. Without it, 30% of honest quotes would be thrown away.
+3. **Step 9 now has a quote check that normalises the text**, not a plain string search. Without it, 30% of honest quotes would be thrown away.
 4. **Stage 7 inherits a warning:** a claim's label must not be recomputed per passage. Counting passages instead of papers would make a single talkative paper look like agreement.
 
 **How sure we are**
@@ -2294,3 +2294,4 @@ Our 9 papers gave **97 passages each** on average (36 to 252). A cheap word filt
 | 2026-12-22 | Stage 5 confirmed by you: 5-A to 5-E. |
 | 2026-12-22 | Stage 6 written: findings from the papers, six small code-only tests, and suggested choices 6-A to 6-G. Waiting for your yes. |
 | 2026-12-22 | Stage 6 extended after you allowed five sites: the 2016 contradiction thesis read in full, and the `allenai/scifact` and `RSCE` repositories read first-hand. Added Test 1b, which shows RSCE's fuzzy quote check passes every fake we made. Still waiting for your yes. |
+| 2026-12-22 | Stage 6 confirmed by you: 6-A to 6-G, with no changes. |
