@@ -2,11 +2,13 @@
 
 @ROUTER.md
 
-## How we keep documents (owner's rule, DEC-045)
+## How we keep documents (owner's rule, DEC-045, changed by the owner on 2026-12-22)
 
-1. **Do not create new documents.** Update the file that already exists. If a new one really seems needed, ask the owner first. This rule is about documents, not about app code.
-2. **All research goes into one file:** [architecture_log/RESEARCH.md](architecture_log/RESEARCH.md). Add it at the bottom, under "Findings, step by step", with one section for each step. If the step already has a section, update that one. Test results go there too.
-3. **Write what was found:** what works, what fails, how sure we are, what could not be read, and the sources.
-4. **Ask before anything is final.** Show the owner the findings and the suggested decision, and wait for a clear yes. Until then, the step's section says "Final decision: none yet".
-5. **After the yes,** write the final decision in the step's section, and update [architecture_log/PLAN.md](architecture_log/PLAN.md). Only confirmed choices are written there as final. The plan grows as they come together.
-6. **Questions, decisions and risks** go into the existing `QUESTIONS.md` and `DECISIONS.md`, never into a new file.
+1. **Update only one document while we research:** [architecture_log/RESEARCH_ANSWERS.md](architecture_log/RESEARCH_ANSWERS.md). Findings, test results, the owner's words, open choices and confirmations all go there. Do not create or update any other document unless the owner asks for it.
+2. **The questions are in** [architecture_log/RESEARCH.md](architecture_log/RESEARCH.md). Read them there. Do not write answers in that file.
+3. **Work stage by stage**, with one section for each stage, starting at Stage 0. If a stage already has a section, update that one. Update the table "Where we are" and the change history at the same time.
+4. **Write what was found**, with the number of each question it answers: what works, what fails, how sure we are, what could not be read, and the sources.
+5. **Ask before anything is final.** Show the owner the findings and the suggested decision, and wait for a clear yes. Until then, the stage says "Final decision: none yet".
+6. **After the yes,** write the final decision in the stage's section, with the date, and mark the stage as confirmed in the table.
+
+These rules win where `ROUTER.md` or the log README say something else, such as "update every affected file" or logging in `QUESTIONS.md`, `DECISIONS.md` and `PLAN.md`. These rules are about documents, not about app code.
