@@ -10,7 +10,7 @@
 
 | Stage | Status | Confirmed by you |
 |---|---|---|
-| [0 Whole frameworks](#stage-0-whole-frameworks-close-to-ours) | Findings written, with a first draft of our framework | **Not yet.** [Two choices wait for you](#waiting-for-your-yes) |
+| [0 Whole frameworks](#stage-0-whole-frameworks-close-to-ours) | Finished: findings and our base framework | **Yes, 2026-12-22.** [What you confirmed](#what-you-confirmed) |
 | 1 Keywords | Not started | - |
 | 2 Getting the papers | Not started | - |
 | 3 Ranking and how many to show | Not started | - |
@@ -32,7 +32,11 @@
 
 **Questions:** [0.1 to 0.8](RESEARCH.md#stage-0-whole-frameworks-close-to-ours) · **Last updated:** 2026-12-22
 
-**Final decision:** none yet
+**Final decision (confirmed by you, 2026-12-22):**
+- **The 13 steps below are our base framework.** Each step is still tested before a tool is chosen.
+- **The AI reads each paper once** to write down its claims, and the answer is saved.
+- **Main themes are found by calculation, not by an AI.** The AI only gives them a name.
+- **We use findings and theory**, not findings alone. Each is labelled, so a theory is never shown as tested proof.
 
 ### The short answer
 
@@ -46,9 +50,9 @@
 4. **The usual small checker for contradictions misses more than half of them.** RSCE's found 54 of 122. It can sort the list, but it must not decide what is dropped.
 5. **None of them calculates how many papers to show.** Your adaptive threshold would be our own part. It needs the most care, in Stage 3.
 
-### Our base framework, first draft
+### Our base framework
 
-*A proposal. Nothing here is final, and no tool is chosen yet.*
+*The steps are confirmed. No tool is chosen yet.*
 
 | # | Step | Who | What happens | Borrowed from | Details in |
 |---|---|---|---|---|---|
@@ -56,11 +60,11 @@
 | 2 | **Search** | 🔢 | Code joins the words into searches, sends them to OpenAlex and DOAJ, reads every results page, and logs every search. One extra search looks for papers that disagree. | PARIS (what went wrong there) | Stage 2 |
 | 3 | **Clean, rank, set the limit** | 🔢 | Remove duplicates, compare summaries with the question by meaning, and find the point where more papers add little. | Duplicates: PARIS. **The limit: our own** | Stages 2, 3 |
 | 4 | **You choose the papers** | 🧑 | Code waits for your click. The AI cannot approve for you. | PARIS | Stage 3 |
-| 5 | **Read and split** | 🔢 | Take the text, split it into passages, and mark the sentences that report **findings**. | Thematic synthesis, RSCE | Stage 4 |
-| 6 | **Small themes** | 🔢 | Turn finding sentences into embeddings and group them, with fixed settings. | Computational Grounded Theory | Stage 7 |
+| 5 | **Read and split** | 🔢 | Take the text, split it into passages, and mark the sentences with what the paper itself adds: **findings and theory** (also its arguments, concepts and conclusions). Each gets the label "finding" or "theory". Skip background and methods. | Thematic synthesis, RSCE | Stage 4 |
+| 6 | **Small themes** | 🔢 | Turn these marked sentences into embeddings and group them, with fixed settings. | Computational Grounded Theory | Stage 7 |
 | 7 | **Main themes** | 🔢, 🤖 names only | Group small themes into main themes. Each keeps its keywords, papers and best quotes. The AI only gives a name. | Thematic synthesis, taxonomy study | Stage 7 |
 | 8 | **Test the themes** | 🔢, 🧑 | Do they stay when we repeat it with small changes? Does each have enough papers? Which passages fit no theme? Then you approve, merge or remove. | Human-in-the-loop CGT | Stages 7, 12 |
-| 9 | **Claims** | 🤖 once for each paper, saved | From the finding sentences: what affects what, in which direction, for whom, and the exact quote. Code checks that the quote is really in the paper. | Atlas, RSCE | Stage 6 |
+| 9 | **Claims** | 🤖 once for each paper, saved | From the marked sentences: what affects what, in which direction, for whom, and the exact quote. Code checks that the quote is really in the paper. | Atlas, RSCE | Stage 6 |
 | 10 | **For and against** | 🔢 | Two claims about the same thing with opposite directions are a possible disagreement. | Nanopublications, RSCE | Stage 6 |
 | 11 | **Relationships** | 🔢 picks, 🤖 judges | Code picks theme pairs that share evidence. The AI gets both themes, their quotes, and our definitions with examples. It may answer "no relationship". | RSCE, Atlas | Stages 8, 11 |
 | 12 | **Check the relationships** | 🔢, 🤖 | Ask again in a different order. Keep an answer only if it stays the same and its quotes are real. Otherwise mark it "uncertain". | meta-pipe (asks twice) | Stages 8, 12 |
@@ -152,7 +156,7 @@ From thematic synthesis:
 
 | Rule by hand | Our step |
 |---|---|
-| Only text that reports results counts as data | Mark finding sentences first |
+| Only text that reports results counts as data | Mark what the paper itself adds. We go wider than this rule and keep theory too, because a theory paper may have no results. |
 | Every sentence gets at least one code | Count what fits no theme, and show it |
 | Look again at all text under one code | Check that each theme holds together |
 | Put the review question aside while making themes | Group by what the papers say, and compare with your question afterwards |
@@ -207,7 +211,7 @@ From thematic synthesis:
 ### How sure we are
 
 - **Fairly sure:** code for everything that can be code · one shared evidence store · small to large themes · quotes checked by code · good passage search matters most.
-- **Less sure:** that grouping finding sentences works on 30 to 100 papers. The studies grouped whole papers, posts or labels. **None grouped finding sentences from research papers.**
+- **Less sure:** that grouping findings and theory sentences works on 30 to 100 papers. The studies grouped whole papers, posts or labels. **None grouped such sentences from research papers.** We also do not know yet how well we can tell findings, theory and background apart.
 - **Not known:** how often an AI judges relationships between *themes* correctly. We found no test of it.
 - **None of this is tested by us.** The numbers come from the papers.
 
@@ -218,12 +222,25 @@ From thematic synthesis:
 - **AutoTheme** (2026): only the summary.
 - PARIS, RSCE and the others were read, not run.
 
-### Waiting for your yes
+### What you confirmed
 
-| # | Choice | My recommendation |
+| # | Choice | Your answer |
 |---|---|---|
-| **0-A** | Do we use the 13 steps above as our base framework? Each step is still tested before a tool is chosen. | Yes. Stages 1 to 12 then fill in one step after another. |
-| **0-B** | May the AI also read each paper **once** to write down its claims, with the answer saved? | Yes. Without it, we cannot say which claims agree or disagree, or for whom. The themes themselves stay calculated. |
+| **0-A** | The 13 steps are our base framework | **Yes**, with step 5 changed to findings and theory |
+| **0-B** | The AI reads each paper once to write down its claims, and the answer is saved | **Yes** |
+
+**Your words (2026-12-22):**
+> "Approve both"
+
+> "why are you taking in consideration only the findings? [...] Why can't it be something else, like some theoretical aspect? How would you even identify that it is just findings?"
+
+> "yes, change it to findings and theory, then record my approval. Don't start stage one."
+
+**How we would identify them, without an AI (to test in Stage 4):**
+1. **By section heading.** Keep the abstract, results, discussion, conclusion and theory sections. Skip background and methods.
+2. **By wording.** "We found" points to a finding. "We argue" or "we propose" points to theory.
+3. If only the abstract is available, use that.
+4. Compare this with simply using all the text.
 
 ### Sources
 
@@ -241,3 +258,4 @@ From thematic synthesis:
 | Date | Change |
 |---|---|
 | 2026-12-22 | File created. Stage 0 written, with a first draft of our framework. |
+| 2026-12-22 | Stage 0 confirmed by you. Step 5 now uses findings and theory, not findings alone. |
