@@ -22,7 +22,7 @@
 | [0](#stage-0-whole-frameworks-close-to-ours) | Whole frameworks | Finished | [**Yes, 2026-12-22**](#stage-0-decision) |
 | [1](#stage-1-from-your-question-to-good-keywords) | Keywords | Finished | [**Yes, 2026-12-22**](#stage-1-decision) |
 | [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Finished | [**Yes, 2026-12-22**, with your changes](#stage-2-decision) |
-| 3 | Ranking and how many to show | Not started | - |
+| [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Written, waiting for you | [Not yet](#stage-3-decision) |
 | 4 | Reading and splitting | Not started | - |
 | 5 | Finding passages | Not started | - |
 | 6 | Claims, evidence, disagreement | Not started | - |
@@ -901,6 +901,340 @@
 
 ---
 
+## Stage 3: Ranking the papers and deciding which ones to show
+
+**Main topic:** sorting. How do we put the best papers on top, how many do you see, and what happens to the rest?
+
+### Stage 3: Research questions
+
+*Full text and searches: [RESEARCH.md, Stage 3](RESEARCH.md#stage-3-ranking-the-papers-and-deciding-which-ones-to-show)*
+
+- **3.1** Which small embedding model compares a question with abstracts best? *(An embedding model turns a text into numbers, so code can measure how alike two texts are.)*
+- **3.2** Which signals go into the ranking, and how are they combined?
+- **3.3** What are good pass criteria, and can checking the title and abstract be automated?
+- **3.4** How can the cut-off be calculated from the scores themselves?
+- **3.5** When can we stop? Which stopping rules work, and what are good lowest and highest limits?
+- **3.6** How is "nothing new" (saturation) measured in qualitative research, and can we use it?
+- **3.7** How do we estimate how many good papers we missed?
+- **3.8** How do we keep papers that disagree from ending up at the bottom?
+- **3.9** What should each paper show, so that you can choose well?
+
+### Stage 3: Findings from the papers
+
+**3.1 Embedding models**
+
+- **[SciRepEval](https://arxiv.org/abs/2211.13308) (2023) 🟨**
+  - **Did:** compared models for research papers on 24 tasks. SPECTER2 comes from this work.
+  - **Found:** models trained on research papers do better on average. Different kinds of tasks need different versions of the numbers.
+  - **Weak point:** the authors say papers with only a title may do worse.
+- **[Neural rankers for screening](https://arxiv.org/abs/2212.09017) (2022) 🟨**
+  - **Did:** sorted papers for medical reviews with language models.
+  - **Found:** models that were not trained for the task sorted badly. Title and abstract together were clearly better than the title alone.
+  - **Weak point:** medicine only, and older models.
+- **[Learning from the reviewer's marks](https://arxiv.org/abs/2407.00635) (2024) 🟨** and its [code](https://github.com/ielab/dense-screening-feedback) 🟥
+  - **Did:** changed the question's numbers each time the reviewer marked a paper.
+  - **Found:** as good as special methods, or better, and the model needs no new training.
+
+**3.2 Which signals**
+
+- **[How four search engines sort](https://doi.org/10.3390/fi11090202) (2019) 🟨**
+  - **Found:** Google Scholar and Microsoft Academic were driven mostly by the number of citations. Scopus was not.
+- **[Joining several ranked lists](https://arxiv.org/abs/2309.05238) (2023) 🟨**
+  - **Found:** joining lists from different questions sorted better than one list.
+- **[ASReview](https://arxiv.org/abs/2006.12166) (2020) 🟨 and its [code](https://github.com/asreview/asreview) 🟨**
+  - **Did:** a free tool that learns from each paper you mark, and sorts again.
+  - **Found:** on four finished reviews, 95% of the good papers were found after reading 8% to 33% of the list. It leaves out authors and citations on purpose, so that famous names do not win.
+  - **Weak point:** tested by its makers.
+
+**3.3 Pass criteria, and AI that checks papers**
+
+- **[Four free AI models](https://doi.org/10.1186/s13643-024-02575-4) (2024) 🟨**
+  - **Found:** they kept 82% to 98% of the good papers, but threw away only 19% to 75% of the bad ones. Small changes in the instructions changed the result a lot.
+- **[GPT in three steps](https://doi.org/10.2196/52758) (2024) 🟨**
+  - **Did:** two sets, 1,381 and 3,146 papers.
+  - **Found:** GPT-4 kept 81% and 88% of the good papers. People kept 78% to 100%.
+- **[Groups of AI models](https://arxiv.org/abs/2411.02451) (2025) 🟨**
+  - **Did:** a test on 800 papers, then 119,691 papers.
+  - **Found:** the best groups missed nothing, but then more than half of what they kept was still wrong.
+  - **Weak point:** papers without an abstract (6.7%) were left out.
+- **[AI without training](https://arxiv.org/abs/2401.06320) (2024) 🟨**
+  - **Found:** it works better when the pass mark is first set on a few known papers.
+
+**3.4 A cut-off from the scores**
+
+- **[Where to cut a list](https://arxiv.org/abs/2404.18185) (2024) 🟨**
+  - **Did:** compared 8 ways to cut a ranked list.
+  - **Found:** clever cut-offs were not clearly better than simple ones. A fixed number came close.
+- **[Choppy](https://arxiv.org/abs/2004.13012) (2020) 🟨**
+  - **Found:** a model can learn where to cut.
+  - **Weak point:** it needs many examples to train on. We have none.
+- **[Where to stop reading a ranked list](https://doi.org/10.1145/1571941.1572031) (2009) 🟥**
+  - **Did:** guesses from the shape of the scores where the good papers end.
+
+**3.5 Stopping rules**
+
+- **[Do stopping rules work?](https://pmc.ncbi.nlm.nih.gov/articles/PMC12825451/) (2026) ✅ and its [code](https://github.com/destiny-evidence/stopping-methods) 🟨**
+  - **Did:** tested 15 rules on 81 sets of papers.
+  - **Found:** almost all fail. "Stop after some misses in a row" found on average only about 35% of the good papers, and anything from 0% to 100%. Only one statistical rule never stopped too early, but it stops late.
+  - **Weak point:** useful mostly for lists of more than 1,000 papers.
+- **[The statistical rule](https://doi.org/10.1186/s13643-020-01521-4) (2020) ✅**
+  - **Did:** keeps calculating the chance that too many good papers are still unseen. 21 sets of papers.
+  - **Found:** it missed its goal in only 1% of the tries, and saved 17% of the reading on average.
+- **[SAFE](https://doi.org/10.1186/s13643-024-02502-7) (2024) 🟨**
+  - **Did:** 26 experts looked at a practical rule.
+  - **Found:** stop only when four things are true together: all your key papers were found, at least 10% was read, at least twice the expected number of good papers was read, and for example the last 50 had nothing good. Then look again with another model.
+  - **Weak point:** for very big lists. The authors say it may not suit a list of 500.
+- **[Rules of thumb](https://arxiv.org/abs/2106.09871) (2021) 🟨 and [Point processes](https://arxiv.org/abs/2311.08597) (2023) 🟨**
+  - **Did:** two more calculated rules, made for very big lists.
+
+**3.6 Nothing new (saturation)**
+
+- **[A simple way to measure saturation](https://doi.org/10.1371/journal.pone.0232076) (2020) ✅**
+  - **Did:** three sets of interviews. Count the themes in the first 4, then see how many new ones the next 2 or 3 bring.
+  - **Found:** at 5% or less new, 6 to 7 interviews had 78% to 83% of all themes. A more varied set needed 8 to 12, and had only 62% to 71%.
+  - **Weak point:** interviews, not papers. "Little new" does not mean "everything found".
+- **[Saturation with AI](https://arxiv.org/abs/2401.03239) (2024) 🟨**
+  - **Did:** compared how fast all codes grow with how fast new codes grow.
+  - **Weak point:** only two sets, and an early version.
+
+**3.7 How many did we miss?**
+
+- **[Capture-recapture](https://doi.org/10.1136/bmj.313.7053.342) (1996) ✅**
+  - **Did:** if two separate searches find many of the same papers, few are missing.
+  - **Found:** in their case about 160 papers existed, and 2 were missing.
+  - **Weak point:** the number is too low when the two searches are alike.
+
+**3.8 Papers that disagree**
+
+- **[Fair ranking of viewpoints](https://arxiv.org/abs/2010.14531) (2021) 🟨**
+  - **Did:** tested ways to measure if one viewpoint is pushed down in a list.
+  - **Found:** it can be measured.
+  - **Weak point:** made-up lists. It measures the problem, it does not solve it.
+
+**3.9 What to show for each paper**
+
+- **[Why and How](https://arxiv.org/abs/2305.17034) (2023) 🟨 and [Three levels of detail](https://arxiv.org/abs/2306.05809) (2023) 🟨**
+  - **Did:** 12 and 14 people tried a tool that explains why it suggests a paper.
+  - **Found:** a short reason helps. More detail should open only when you ask, because some people find it too technical.
+  - **Weak point:** very few people, and the same team made the tool.
+
+#### Our own tests (2026-12-22)
+
+- **Topics:** "Do people trust advice from algorithms?" (hard) and "Does remote work affect productivity?" (easy).
+- **Lists:** built with the Stage 2 rules: 578 and 452 papers. After joining copies with the same title, and without the 20 marked papers, 548 and 419 are left to sort.
+- **How we judged:** I (an AI) marked every paper **before** I saw any sorting: fits the question, close, or no. 210 of 548 (38%) and 233 of 419 (56%) fit. As a second check, we count papers cited by a review on the topic. Those reviews were kept out of the lists.
+
+**Test 1: ways to sort**
+
+*Good papers in the first 20, 50 and 100.*
+
+| Sorted by | Hard topic | Easy topic |
+|---|---|---|
+| No sorting (chance) | 8 · 19 · 38 | 11 · 28 · 56 |
+| Times cited | 1 · 5 · 19 | 1 · 9 · 22 |
+| Newest first | 10 · 23 · 43 | 15 · 38 · 71 |
+| Links to the 20 marked papers | 6 · 20 · 37 | 11 · 20 · 38 |
+| OpenAlex's own order, three searches joined | 17 · 39 · 66 | 20 · 47 · 93 |
+| Like the question (BGE small) | 15 · 35 · 65 | 19 · 43 · 82 |
+| Like the 20 marked papers (BGE small) | 18 · 39 · 73 | 19 · 47 · 80 |
+| A checking model that reads question and paper together (MiniLM) | 13 · 26 · 50 | 20 · 44 · 74 |
+| The same, a bigger one (BGE reranker) | 10 · 29 · 45 | 18 · 43 · 75 |
+| **Mix: OpenAlex's order + like the marked papers** | **19 · 44 · 75** | **20 · 49 · 94** |
+
+- **The mix was best or nearly best on both topics.** Each way alone was weak on one of them.
+- **Sorting by citations is worse than chance.** It brings up famous papers on other subjects.
+- **The model hardly matters.** We tried six small free ones in the same mix:
+
+| Model in the mix | Hard, first 100 | Easy, first 100 | Time for 568 papers |
+|---|---|---|---|
+| MiniLM | 77 | 91 | 20 s |
+| **BGE small** | 75 | 94 | 39 s |
+| E5 small | 73 | 92 | 42 s |
+| BGE base | 72 | 92 | 147 s |
+| SPECTER2 (made for papers) | 78 | 89 | 175 s |
+| SciNCL (made for papers) | 81 | 89 | 138 s |
+
+- *(The time is for three versions of each text, without a graphics card, and with other work running. So it is only a rough guide.)*
+- **How many papers must you mark?** For sorting, 3, 5, 10 or 20 gave about the same on average (74 on the hard topic, 92 on the easy one). With few marks, bad luck costs more: the worst try was 61 with 3 marks, and 67 with 20.
+- **Sorting again after every 10 papers did not help** on lists of this size.
+- **Papers cited by the review come up slowly.** The first 100 of the mix had only 10 of 31 and 6 of 14. Links bring them up faster: 16 of 31 on the hard topic, but with many papers that do not fit.
+
+**Test 2: papers without an abstract**
+
+- **Did:** hid the abstract of a third of the papers that have one, and sorted again (BGE small).
+
+| Good papers with a hidden abstract, in the first 100 | Hard topic (43) | Easy topic (64) |
+|---|---|---|
+| With the abstract | 13 | 29 |
+| Title only | 6 | 12 |
+| **Title + OpenAlex tags** | 8 | 23 |
+
+- **Papers that really have no abstract:** with title + tags, 23 of 64 good ones (36%) and 12 of 32 (38%) reach the first 100. Good papers with an abstract: 35% and 41%. So they are not pushed down much. All of them have tags.
+
+**Test 3: where to stop**
+
+*The mix with BGE small. "Missed" is how many of the good papers you would not see.*
+
+| Rule | Hard topic: stops at, missed | Easy topic: stops at, missed |
+|---|---|---|
+| 5 misses in a row | 91, missed 68% | 242, missed 21% |
+| 10 misses in a row | 360, missed 13% | 349, missed 4% |
+| 20 misses in a row | 453, missed 6% | 359, missed 4% |
+| Statistical rule: 95% sure to have 95% | 510, missed 1% | 365, missed 3% |
+| Statistical rule: 95% sure to have 80% | 395, missed 10% | 315, missed 7% |
+| "Nothing new": at most 5% new tags, two times | 160, missed 48% | 130, missed 49% |
+| From the scores: like the weakest quarter of your marked papers | 103, missed 63% | 152, missed 42% |
+| From the scores: two groups | 326, missed 16% | 297, missed 9% |
+
+- **No rule is both short and complete.** To see 80% of the good papers you must go through about 300 of 548, and 244 of 419.
+- **Cut-offs from the scores jump around.** A looser one, like the weakest tenth of your marked papers, stopped at 133 with BGE small and at 300 with E5 small.
+- **But you do not need every paper to see the subjects.** I counted the OpenAlex tags that at least 3 good papers share. How many of them appear among the good papers above the cut?
+
+| Papers you see | Hard topic: good papers · tags | Easy topic: good papers · tags |
+|---|---|---|
+| 50 | 44 · 80% | 49 · 72% |
+| 100 | 75 · 93% | 94 · 89% |
+| **150** | 104 · 100% | 133 · 97% |
+
+  - **Weak point:** tags are rough. They are not the main themes. Only Stage 7 can show if a theme is lost.
+- **A narrow topic, simulated:** we kept only 30 or 60 of the good papers on the hard topic. Pages of 25, at least 50 papers, and stop when fewer than a quarter of a page fits: you see about 51 and 82 papers, and find 13 and 30 good ones.
+
+**Test 4: how many are missing?**
+
+- **Capture-recapture does not work here.** On the easy topic, two searches said 195 good papers exist, but we already had 253. Other pairs said 368 to 763. On the hard topic, from 244 to 1,301.
+- **Checking 20 random papers from the rest works a little.** After 200 papers on the hard topic, 82 good ones were left. Such a check would mostly say something between 35 and 139.
+
+**Test 5: papers that disagree**
+
+- **Did:** on the easy topic, I marked by abstract 17 papers that find lower productivity, 16 mixed ones, and 32 that find higher productivity.
+- **Found:** they are **not** at the bottom.
+
+| The mix with BGE small | Lower (17) | Mixed (16) | Higher (32) |
+|---|---|---|---|
+| Average place (0 = top, 100 = bottom) | 37 | 30 | 32 |
+| In the first 100 | 8 | 7 | 15 |
+
+- **The real problem is earlier: they were never collected.** The extra "against" search from Stage 1 (words fixed before I saw results) gave in its first 50 results:
+  - **Hard topic:** 35 papers we did not have. About 31 fit, and about 20 are about people trusting a computer too much.
+  - **Easy topic:** 30 papers we did not have. About 25 fit, and 5 clearly find lower productivity.
+- **When we only sort them with the rest, they get lost.** Of the 20 on the hard topic, only 3 would reach the first 100, and 7 the first 150.
+
+**Test 6: kept places on every page**
+
+- **Did:** each page of 25 gets 20 papers from the mix, 3 of the most linked, and 2 from the "against" search.
+
+| First 150 papers | Hard, mix only | Hard, with kept places | Easy, mix only | Easy, with kept places |
+|---|---|---|---|---|
+| Good papers | 104 | 103 | 133 | 130 |
+| Cited by the review | 16 of 31 | 20 of 31 | 9 of 14 | 8 of 14 |
+| New "against" papers | 0 | 9 of 20 | - | - |
+| Papers that find lower productivity | - | - | 10 | 11 |
+
+- **It costs almost nothing, and helps the hard topic.** On the easy topic it changes very little.
+- **What the 150 are:** hard topic: 103 fit, 35 are close, 12 do not fit. Easy topic: 130, 17 and 3.
+
+**Test 7: 100 title matches by hand**
+
+- **Did:** took 100 random pairs with the same clean title, from 6,000 papers.
+- **Found:** 64 pairs share an author's name, and all 64 look like the same work. 36 share no name: about 33 of those are **different** works, mostly with short titles such as "Telework".
+- **So the title alone is wrong in about 1 of 3. Title + one shared author was never wrong, and missed about 3 pairs.** In our own two lists, 16 of 18 joined titles share an author.
+- **Weak point:** these came from wide searches with many short titles, so this is a hard test. I judged from titles, authors, years and kinds of paper, not from the papers themselves.
+
+**Test 8: journal lists**
+
+| List | May we use it? | What it gives |
+|---|---|---|
+| **SCImago (Q1 to Q4)** | **Not safely.** The site refuses automated readers. Search results say non-commercial use only | Q1 to Q4 |
+| **[Finland's Publication Forum](https://julkaisufoorumi.fi/en) (JUFO)** | **Yes.** Free to use if we name it (CC BY 4.0), except parts that come from others | Levels 0 to 3, through a free service without a key |
+| **[Norwegian register](https://kanalregister.hkdir.no/)** | **Yes** (CC BY 4.0) | Levels 0 to 2. JUFO shows it too |
+
+- **Experts choose these levels. They are not Q1 to Q4.** Level 3 is the highest.
+- **Many good papers have no level at all:**
+
+| Good papers | Hard topic (230) | Easy topic (253) |
+|---|---|---|
+| Level 3 or 2 | 75 | 36 |
+| Level 1 | 53 | 50 |
+| Level 0 | 4 | 19 |
+| Journal not in the list, or no level | 28 | 81 |
+| No journal: book, thesis, report, early version, conference | 70 | 67 |
+
+- **A filter "level 2 and 3 only" would leave 75 of 230, and 36 of 253.**
+- **Kind of study:** OpenAlex has a field for it. It was filled for 18 of 230 and 147 of 253 good papers. So it helps on some topics only.
+
+**Weak points of all our tests:** two topics, both in English. One AI (me) chose the 20 marked papers and judged all the others, from the title and the start of the abstract. No person checked it. I picked the mix and the page rule on the same two topics, so real results may be a little worse.
+
+### Stage 3: What we take from all of this
+
+**In short:** a simple mix sorts best: OpenAlex's own order, joined with "how much is this like the papers you marked". Citations, year and journal do not sort anything. In Stage 2 you already looked at about 60 papers and marked about 20. Now you see pages of 25: at least 50 papers, normally at most 150, and never the whole 600. On each page, a few places are kept for well-linked papers and for papers that may disagree. You decide what stays. This is enough to see the subjects of a topic, but **it is not every good paper**. In our tests, about half of the good papers were still below the first 150. The app must say this openly.
+
+| Question | What we take | What we should experiment with |
+|---|---|---|
+| **3.1** | BGE small: free, fast, and as good as bigger ones. It must be easy to swap | The same model for finding passages (Stage 5). More topics (Stage 12) |
+| **3.2** | Two signals with equal weight: OpenAlex's order, and likeness to your marked papers. Links only get kept places. Never citations, year or journal | Other weights, on new topics (Stage 12) |
+| **3.3** | Three simple questions, and you answer them. No AI checking for now: it changes too much with small changes, and costs calls | If one AI check of the title and abstract saves you work (Stage 11) |
+| **3.4** | Do not cut by the scores: they jump around. Cut by how many papers on a page fit | - |
+| **3.5** | Lowest 50, highest 150, in pages of 25. Stop earlier when fewer than a quarter of a page fits. You can always ask for more | If 150 papers give the same main themes as 300 (Stage 7) |
+| **3.6** | Not as a stopping rule here: it stops while half of the good papers are unseen | "No new themes" with real themes (Stage 7) |
+| **3.7** | No exact number. If you want, 20 random papers from the rest give a rough idea | - |
+| **3.8** | Collect them with the "against" search, and keep 2 places on each page | If the map shows both sides fairly (Stages 6 and 12) |
+| **3.9** | A short card with one line "why you see this". More detail only when you click | A test with real users (Stage 12) |
+
+#### Our rules for step 3
+
+*This is step 3 of the 13 steps in detail. It starts with the list of about 600 papers from Stage 2.*
+
+| # | Who | What happens |
+|---|---|---|
+| 1 | 🔢 | Join doubles: same DOI, or same clean title **and at least one shared author name**. Same title without a shared author: shown as "maybe the same", never joined. |
+| 2 | 🔢 | Turn every paper into numbers with BGE small: title + abstract. No abstract: title + tags. |
+| 3 | 🔢 | Make two lists: OpenAlex's own order, and likeness to your marked papers. Join them into one. If OpenAlex's order is missing, use the second list alone. If you marked nothing, use the first 20 title results as marks. |
+| 4 | 🔢 | Build pages of 25: **20 from the mix, 3 of the most linked, 2 from the "against" search.** |
+| 5 | 🔢 | Each paper shows: title, authors, year, journal, publisher, kind of paper, open or closed, "no abstract", journal level, the start of the abstract, and one line **"why you see this"** (for example "like 3 papers you marked"). |
+| 6 | 🧑 | You go through the page and take away what does not fit. The rest stays. **Three questions help:** Is it about my question? Is it a study or a theory, and not just an opinion? Is it the right group or place, if my question names one? |
+| 7 | 🔢 | After 50 papers, look at the last page. If a quarter or more fit, show the next page. Stop at 150. |
+| 8 | 🔢 | Say it openly: "You saw 150 of 548. More good papers are probably below." Buttons: **show 25 more**, **check 20 random ones**, **go on**. |
+| 9 | 🧑 | You say "go on". Only the papers you kept go to Stage 4. |
+| 10 | 🔢 | Save the order, your choices and the rest of the list. Nothing is deleted. |
+
+**AI calls:** none. The small model runs on our own computer.
+
+### Stage 3: Decision
+
+**Final decision: none yet.** Waiting for your yes.
+
+| # | Choice | My suggestion | Your answer |
+|---|---|---|---|
+| **3-A** | How do we sort? | OpenAlex's order + likeness to your marked papers, with BGE small. Never by citations, year or journal | - |
+| **3-B** | How many papers do you see? | Pages of 25. At least 50, normally at most 150, and you can ask for more | - |
+| **3-C** | Do we keep places for linked papers and for papers that may disagree? | Yes: 3 and 2 on each page of 25 | - |
+| **3-D** | Who decides what stays? | You. A paper stays unless you take it away. No AI checking for now | - |
+| **3-E** | Which journal list? | The Finnish and Norwegian levels, as metadata. No Q1/Q2 from SCImago. Papers without a level are marked "no level known". A filter first tells you how many papers it would hide, and shows papers without a level as their own group | - |
+| **3-F** | How do we join doubles? | Same DOI, or same title + a shared author. This makes the Stage 2 rule (title + year + first author) a little looser, because early and final versions have different years | - |
+
+**What this would change in our plan**
+1. **The filter shows levels 0 to 3, not Q1 and Q2.** That answers ASK-08 (which list) and ASK-09 (papers without a ranking).
+2. **The "against" search of Stage 1 becomes important.** It feeds 2 places on every page.
+3. **Marking 20 papers stays (2-A).** For sorting alone, 5 would be nearly enough. The 20 are needed to follow references well.
+4. **Stage 4 reads at most about 170 papers** in a normal project: the 20 you marked and up to 150 more.
+
+**How sure we are**
+- **Fairly sure:** sorting by citations is bad · the mix is better than one signal alone · the choice of small model matters little · simple stopping rules are not safe · the title alone is not enough to find doubles.
+- **Less sure:** the numbers 25, 50, 150 and "a quarter". They come from two topics · the kept places: they helped the hard topic, not the easy one · title + tags for papers without an abstract.
+- **Not known:** if a main theme is lost below 150 · if a person would mark the papers as I did · how it works for other fields and languages · how long a page takes you.
+
+**What we could not read**
+- **SCImago:** the site refuses automated readers. What I say about its rules comes from search results.
+- **[Where to stop reading a ranked list](https://doi.org/10.1145/1571941.1572031) (2009):** only the summary is free.
+- **['Unsatisfactory Saturation'](https://doi.org/10.1177/1468794112446106) (2012):** the publisher refused.
+- **[Boosting and capture-recapture](https://doi.org/10.1016/j.jclinepi.2011.03.008) (2011):** closed.
+- **[CSMeD](https://arxiv.org/abs/2311.12474) (2023), a collection of 325 finished reviews:** only the summary. It could be useful for Stage 12.
+- **Papers marked 🟨:** I read the method and the main results, not every page. Of the repos I read the guides, and did not run them.
+
+**Code licences:** BGE small, BGE base, BGE reranker, E5 small and SciNCL (MIT) · MiniLM, SPECTER2 and ASReview (Apache-2.0) · the SPECTER2 part for questions shows no licence on its page · stopping-methods (AGPL-3: we may use the idea, but copying the code brings duties) · dense-screening-feedback: no licence file found
+
+---
+
 ## Change history
 
 | Date | Change |
@@ -913,3 +1247,4 @@
 | 2026-12-22 | Stage 1: second test added (keywords, filters, search by meaning, DOAJ), with what we take from it. |
 | 2026-12-22 | Stage 2 written: findings, our own tests on a harder topic, and suggested choices 2-A to 2-F. Waiting for your yes. |
 | 2026-12-22 | Stage 2 confirmed by you: 2-A to 2-F, with your changes. DOAJ removed, no journal filters while collecting, metadata saved for every paper. |
+| 2026-12-22 | Stage 3 written: findings, our own tests on two topics, and suggested choices 3-A to 3-F. Waiting for your yes. |
