@@ -109,6 +109,7 @@ Turns a typed question into a clear scope and an approved list of papers.
 
 **To settle:**
 - Rewriting one question into several good searches
+- Choosing, expanding and pairing the best keywords *(Q-094, topics in [RESEARCH.md](RESEARCH.md))*
 - The scope form (required) and the researcher's own keywords (optional) *(Q-001, Q-002)*
 - Combining the query, scope and keywords in one search, and how much each counts *(Q-003 to Q-005)*
 - Checking that scope, keywords and filters were followed *(Q-006)*

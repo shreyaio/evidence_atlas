@@ -103,6 +103,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-091 | Requirement | Research papers with similar frameworks first | S00 (also S05) | Answered | DEC-037, DEC-039 |
 | Q-092 | Requirement | Search GitHub projects too | S00 (also S05) | Answered | DEC-038, DEC-039 |
 | Q-093 | Question | Does the project idea stay the same? | S00 (also S01) | Answered | - |
+| Q-094 | Requirement | Deep research on every internal part | S00 (also S03, S05, S11) | Discussing | DEC-043 |
 
 ---
 
@@ -994,6 +995,15 @@ You asked for these in their own section, because everything else is built on th
 - **Answer:** Yes. The suggested plan additions were accepted right after this (DEC-039).
 - **Decision:** -
 
+#### Q-094: Deep research on every internal part
+- **Type:** Requirement
+- **Section:** S00 (also S03, S05, S11)
+- **In your words:** "we need to get you know how to get the best keywords, keyword pairing, keyword expnasion, llm protocols, instructions and evrything"
+- **What I understood:** The plan said what to test, but not what to study first. Every internal part needs proper research, above all keywords and AI instructions.
+- **Status:** Discussing
+- **Answer:** Added [RESEARCH.md](RESEARCH.md), with research topics for every step, and a "Research first" line in each step of the plan. The topic list waits for you in OPEN-10.
+- **Decision:** DEC-043
+
 ---
 
 ## My questions for you
@@ -1046,11 +1056,11 @@ Logged only. No need to answer now. The ones marked "Yes" shape the rest, so the
 | ASK-42 | References for citation tools | The spec promised a reference file for tools like Zotero. PDF or PNG cannot do that job. Leave it out for now? | Q-066 |  | Waiting |
 | ASK-43 | Old results | Have you used results from the old project anywhere, such as in a paper, thesis or presentation? They are affected by the checker mistake (B-44). | Q-070 | Yes | Waiting |
 | ASK-44 | Who builds the test set | Someone must mark which papers and passages are right for each test question. Is that you alone, or can a second person help? How much time can you give it? | Q-074 | Yes | Waiting |
-| ASK-45 | Size of the research | A short round that is enough to choose tools, or a deep one that could also become a research paper? | Q-074 | Yes | Waiting |
+| ASK-45 | Size of the research | A short round that is enough to choose tools, or a deep one that could also become a research paper? | Q-074 | Yes | Answered: deep (DEC-043). Whether it also becomes a paper is not decided |
 | ASK-46 | The new repository | What will it be called, and will it be public from the first day? If it is public, this log, with your own words in it, is public too. | Q-072, Q-077 | Yes | Answered: it is called `evidence_atlas`, and it is public |
 | ASK-47 | Correct order | In the details tab, what should come first: the passage closest to the question, the strongest evidence, or for and against side by side? | Q-084 | Yes | Waiting |
 | ASK-48 | Marking before looking | Are you willing to write down the themes and evidence you expect before you see the app's answer? | Q-083, Q-085 | Yes | Waiting |
-| ASK-49 | Codes | In the old project, "codes" were short labels on passages. The spec uses claims and themes instead. Do these replace codes, or do you want codes as a separate layer? | Q-082 | Yes | Waiting |
+| ASK-49 | Codes | In the old project, "codes" were short labels on passages. The spec uses claims and themes instead. Do these replace codes, or do you want codes as a separate layer? | Q-082 | Yes | Answered: claims and themes replace codes (DEC-042) |
 | ASK-50 | Where the tests run | On your own computer, or in Claude's cloud session? On 2026-12-22 the cloud session could not reach OpenAlex, DOAJ, Hugging Face, Groq or OpenRouter. You would have to allow them first. | Q-083 | Yes | Waiting |
 | ASK-51 | Product name | MIT Media Lab has a similar tool called "Atlas of Human-AI Interaction". Do you want to keep the name "Evidence Atlas"? | Q-091 | No | Waiting |
 
@@ -1103,6 +1113,7 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-39 | Similar tools already exist | A map with quotes is no longer special by itself. What must set us apart is disagreement that is really found, and scores anyone can check. **Handled:** the plan now has extra tests for this in P10, P11 and P16 (DEC-039). | Q-091 |
 | RISK-40 | Test questions that copy the paper's words | They make word search look better than it is. Questions must be written in our own words, before looking at the passages. | Q-091 |
 | RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. **Handled:** the licence of each project is listed in [S00-similar-work](sections/S00-similar-work.md). Check it again before reusing anything. | Q-092 |
+| RISK-42 | Keyword expansion can make the search worse | An AI model may add words that sound right but pull the search off the topic. It must be tested against a search without expansion. | Q-094 |
 
 ---
 
@@ -1158,3 +1169,8 @@ After the findings, when I asked whether to accept the additions and finish P00:
 My question was: "Do you accept the suggested plan additions, so I can mark P00 as finished?"
 
 > Accept and finish P00
+
+I then gave four suggestions for P01: keep Version 1 small (1), test first in information systems and human-computer interaction (2), do a short round of research (3), and let claims and themes replace codes (4). My question was: "Do you accept all four suggestions, or would you change any?"
+
+> yes i agree with 1, 2, 4 but we do need to go for research as well
+> and in the plan.md i dont see as a comprehensive research thing, like see, we need to get you know how to get the best keywords, keyword pairing, keyword expnasion, llm protocols, instructions and evrything

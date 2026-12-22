@@ -313,7 +313,7 @@ It also shows **where it fails**, with real examples. For anyone judging this pr
 
 ## 12. What to build first
 
-You do not need everything on day one. This order gives something useful at each stage. **It is a proposal.** The exact split is still to be decided (OPEN-01).
+You do not need everything on day one. This order gives something useful at each stage. **Version 1 stays small** (DEC-040): your own relationship types and section maps come in Version 2. The rest of the split is a proposal.
 
 ### Version 1: useful and honest
 - Example map open to everyone
@@ -358,7 +358,7 @@ You do not need everything on day one. This order gives something useful at each
 
 Yes, by design. Nothing in the app is tied to one subject: your sections, your links and your instructions make it fit your field.
 
-But we should **test it properly in one field first**, and say so on the trust page. My suggestion is information systems and human-computer interaction, because the earlier project worked in that area and you can tell when an answer is wrong. This is still open (OPEN-02). Fields that rely on formulas, images or lab data will work less well at the start.
+But we should **test it properly in one field first**, and say so on the trust page. That field is information systems and human-computer interaction (DEC-041), because the earlier project worked in that area and you can tell when an answer is wrong. Fields that rely on formulas, images or lab data will work less well at the start.
 
 ---
 

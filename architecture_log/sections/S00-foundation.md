@@ -4,7 +4,7 @@
 
 This section comes before all others. It answers three things: is the old framework good enough, where do we build, and what must we research before choosing our tools?
 
-**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-093 · **Decisions:** DEC-027 to DEC-031, DEC-033, DEC-035, DEC-037 to DEC-039
+**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-094 · **Decisions:** DEC-027 to DEC-031, DEC-033, DEC-035, DEC-037 to DEC-039, DEC-043
 
 **Similar papers and GitHub projects:** see [S00-similar-work](S00-similar-work.md)
 
@@ -48,7 +48,7 @@ This was a **first look, not full research**. Most points come from summaries of
 
 ## 3. What we need to research
 
-*Plan approved on 2026-12-22 (DEC-030). Not started yet.*
+*Plan approved on 2026-12-22 (DEC-030). The detailed topics for each step are in [RESEARCH.md](../RESEARCH.md).*
 
 **The most important rule: build the test before choosing the tools.** Otherwise we are only guessing.
 
@@ -92,14 +92,14 @@ This was a **first look, not full research**. Most points come from summaries of
 > The detailed steps are now in [PLAN.md](../PLAN.md) (DEC-035). It keeps R1 to R8 and says where each one belongs.
 
 1. ~~Create the new repository and copy the files listed in the [log README](../README.md#moving-to-the-new-repository).~~ Done on 2026-12-22.
-2. Settle S01 (what is in Version 1). The carry-over list and the research plan are already approved (DEC-029, DEC-030).
+2. The size of Version 1 is settled (DEC-040). The carry-over list and the research plan are already approved (DEC-029, DEC-030).
 3. Do R1, then R2 to R5. These decide the base.
 4. Then design the other sections in the order given in [SECTIONS.md](../SECTIONS.md). R6 goes with S25, R7 with S08, and R8 with S20.
 
 ---
 
 ## Still open
-- ASK-43 to ASK-45
+- ASK-43, ASK-44
 - What score is good enough for each test? To be agreed in P03, before any test runs.
 
 ## Sources
@@ -127,3 +127,4 @@ This was a **first look, not full research**. Most points come from summaries of
 | 2026-12-22 | Plan approved. Similar papers are researched first (DEC-037). |
 | 2026-12-22 | Similar work written up in its own file |
 | 2026-12-22 | Similar work accepted, P00 finished (DEC-039) |
+| 2026-12-22 | Research goes deep (DEC-043), with topics for every step in RESEARCH.md |

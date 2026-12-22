@@ -16,6 +16,7 @@ Read this first in every session. It only points to files. It does not repeat th
 | The owner's questions and exact words, open questions, risks | [architecture_log/QUESTIONS.md](architecture_log/QUESTIONS.md) |
 | What a part of the project must settle | [architecture_log/SECTIONS.md](architecture_log/SECTIONS.md), then its file in `architecture_log/sections/` if there is one |
 | First evidence on retrieval, and research steps R1 to R8 | [architecture_log/sections/S00-foundation.md](architecture_log/sections/S00-foundation.md) |
+| What to study before testing a step (keywords, AI protocols and all other parts) | [architecture_log/RESEARCH.md](architecture_log/RESEARCH.md), then the step's file in `architecture_log/research/` if there is one |
 | Similar papers and GitHub projects, and what we learn from them | [architecture_log/sections/S00-similar-work.md](architecture_log/sections/S00-similar-work.md) |
 | Test results | `architecture_log/experiments/` |
 | What the product does for a researcher | [EVIDENCE_ATLAS_SPEC.md](EVIDENCE_ATLAS_SPEC.md) |

@@ -33,7 +33,7 @@ This is the result of step P00 in the [plan](../PLAN.md). It answers three thing
 | **DimInd** [5] and **MindTrellis** [6] | Tables and theme trees from papers; a graph that user and AI build together | Less effort for users (23 and 12 people) | They study the screen, not whether the content is right |
 
 **Two things you should know:**
-- **The name and the field overlap.** The MIT "Atlas" covers human-AI interaction, which sits inside the first field I suggested (OPEN-02). I still suggest that field: it gives us something to compare with. The name is a separate choice (ASK-51).
+- **The name and the field overlap.** The MIT "Atlas" covers human-AI interaction, which sits inside our first field (DEC-041, was OPEN-02). I still suggested that field: it gives us something to compare with. The name is a separate choice (ASK-51).
 - **What we can reuse.** RSCE, AskChem, claim-conflict-finder and ClaimTrace allow reuse (MIT licence), as do ClaimSpect, Ai2 ScholarQA, PaperQA and OpenScholar (Apache 2.0). Four projects below have **no licence**, so we may learn from them but not copy their code (RISK-41).
 
 ---

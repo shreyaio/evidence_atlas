@@ -5,6 +5,8 @@ This folder records how we design Evidence Atlas: every question, every decision
 | File | What it holds |
 |---|---|
 | [PLAN.md](PLAN.md) | The steps in priority order, what is done, and how we score |
+| [RESEARCH.md](RESEARCH.md) | What we study before each test, and what is done |
+| `research/` | One file per researched step, created when its research starts |
 | [QUESTIONS.md](QUESTIONS.md) | Every question you ask, in your own words, with its status |
 | [DECISIONS.md](DECISIONS.md) | What we agreed, why, and what it replaced. Also the choices still waiting for you. |
 | [SECTIONS.md](SECTIONS.md) | The project divided into sections, and what each must settle |
@@ -30,6 +32,7 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 
 ### From a test to a confirmed part
 
+0. **Research the step first** (DEC-043). Write the findings in `research/Pxx-short-name.md`, and update the marks in [RESEARCH.md](RESEARCH.md).
 1. **Plan the test.** Create `experiments/EXP-001-short-name.md` from the template. Fill in "Before running", including the pass mark.
 2. **Run it.** Fill in "After running", with failures too.
 3. **Propose.** Add a row under "Waiting for you" in `DECISIONS.md` (`OPEN-xx`), linking to the test.

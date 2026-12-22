@@ -47,6 +47,10 @@ These come from what you have told me directly.
 | DEC-037 | 2026-12-22 | **We first research papers with very similar frameworks and retrieval frameworks.** This becomes step P00. *(Q-091)* | S00, S05 |
 | DEC-038 | 2026-12-22 | **The search for similar work covers GitHub projects too**, not only papers. *(Q-092)* | S00, S05 |
 | DEC-039 | 2026-12-22 | **The additions from the similar work are accepted, and P00 is finished.** They are extra tests and rules inside P02 to P16, now written in [PLAN.md](PLAN.md). The order of the steps stays the same. *(Q-091, Q-092, was OPEN-09)* | S00, S05 |
+| DEC-040 | 2026-12-22 | **Version 1 stays small.** Custom relationships and section maps come later. *(was OPEN-01)* | S01 |
+| DEC-041 | 2026-12-22 | **We test first in information systems and human-computer interaction.** *(was OPEN-02)* | S01, S22 |
+| DEC-042 | 2026-12-22 | **Claims and themes replace the "codes" of the old project.** There is no separate layer of codes. *(ASK-49)* | S06, S25 |
+| DEC-043 | 2026-12-22 | **The research goes deep, not short.** Every part is studied before it is tested, including the best keywords, keyword pairs, keyword expansion, AI protocols and instructions. *(Q-094, ASK-45)* | S00, S03, S11 |
 
 ## Waiting for you
 
@@ -54,8 +58,8 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 
 | ID | Choice | My recommendation | Section |
 |---|---|---|---|
-| OPEN-01 | Is Version 1 small, or does it include custom relationships and section maps? | Keep it small | S01 |
-| OPEN-02 | Which field do we test in first? | Information systems and human-computer interaction | S22 |
+| OPEN-01 | Is Version 1 small, or does it include custom relationships and section maps? | Keep it small. **Approved, see DEC-040** | S01 |
+| OPEN-02 | Which field do we test in first? | Information systems and human-computer interaction. **Approved, see DEC-041** | S22 |
 | OPEN-03 | Where does the graph live: Neo4j (a graph database), or Postgres (a regular database)? | Decide in S08. The earlier plan leaned to Postgres because free Neo4j goes to sleep when unused. | S08, S19 |
 | OPEN-04 | Do people need to sign in, or is Version 1 for one person on their own machine? | Decide early, because it changes how keys and data are stored | S21 |
 | OPEN-05 | Do you approve the carry-over list in [UNDERSTANDING.md](../UNDERSTANDING.md), Part A? | Yes: keep the ideas, write new code. **Approved, see DEC-029** | S00, S24 |
@@ -63,6 +67,7 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 | OPEN-07 | Do you approve the 20 steps and their order in [PLAN.md](PLAN.md)? | Yes, with a look at the order again after P04. **Approved, see DEC-035** | S00, S24 |
 | OPEN-08 | Do you approve the main objective in [PLAN.md](PLAN.md), part 1? | Yes. **Approved, see DEC-036** | S01 |
 | OPEN-09 | Do you accept the suggested additions to the plan in [S00-similar-work](sections/S00-similar-work.md), part 4, and is P00 finished? | Yes. The order of the steps stays the same. **Approved, see DEC-039** | S00, S05 |
+| OPEN-10 | Do you accept the research topics in [RESEARCH.md](RESEARCH.md), and studying AI protocols right after P03 instead of at P12? | Yes. P04 and P05 already use an AI model, so they need first protocols. | S00, S11 |
 
 ## Places where our own documents disagree
 
@@ -78,7 +83,7 @@ We must settle these, so they do not become hidden mistakes.
 
 ## Notes to remember
 
-- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039 do not change the product, only how we work. Where something is agreed but its details are open, the spec says so.
+- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039 and DEC-043 do not change the product, only how we work. DEC-040 and DEC-041 were added to the spec. DEC-042 needs no change there, because the spec never used codes. Where something is agreed but its details are open, the spec says so.
 - **If we reuse the old checking code, fix this first.** `utils/nli_verifier.py` reads the checking model's three scores in the wrong order: it takes the "neutral" score as "supports", and "supports" as "neutral". The [model's documentation](https://github.com/UKPLab/sentence-transformers/blob/master/docs/cross_encoder/pretrained_models.md) gives the order as contradiction, entailment, neutral. Past groundedness results are therefore unreliable. Not fixed, because the old code is not carried over. See B-44 in [UNDERSTANDING.md](../UNDERSTANDING.md).
 
 ## Form for a full entry
