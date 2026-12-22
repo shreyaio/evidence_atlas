@@ -24,7 +24,7 @@
 | [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Finished | [**Yes, 2026-12-22**, with your changes](#stage-2-decision) |
 | [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Finished | [**Yes, 2026-12-22**, with your changes](#stage-3-decision) |
 | [4](#stage-4-reading-the-papers-and-splitting-them-up) | Reading and splitting | Finished (tests stopped early by you) | [**Yes, 2026-12-22**](#stage-4-decision) |
-| [5](#stage-5-finding-the-right-passages) | Finding passages | Written | [Waiting for your yes](#stage-5-decision) |
+| [5](#stage-5-finding-the-right-passages) | Finding passages | Finished | [**Yes, 2026-12-22**](#stage-5-decision) |
 | 6 | Claims, evidence, disagreement | Not started | - |
 | 7 | Main themes | Not started | - |
 | 8 | Relationships | Not started | - |
@@ -1779,20 +1779,22 @@
 
 ### Stage 5: Decision
 
-**Final decision: none yet.** These are suggestions, and they wait for your yes.
+**Final decision (confirmed by you, 2026-12-22):**
 
-| # | Choice | Our suggestion | Your answer |
+| # | Choice | Decision | Your answer |
 |---|---|---|---|
-| **5-A** | How do we search? | By words (BM25) and by meaning (BGE small) together, joined by their places | |
-| **5-B** | A second ranking? | Off, because it is too slow on free hosting. It stays a switch for a bigger server | |
-| **5-C** | How do we find both sides? | One search brings passages about the claim. For or against is decided in Stage 6 by reading, never by likeness | |
-| **5-D** | What do we search in? | Passages. The best sentence is marked | |
-| **5-E** | How do we stop one paper from filling the list? | Group by paper. No strict limit | |
+| **5-A** | How do we search? | By words (BM25) and by meaning (BGE small) together, joined by their places | **Yes** |
+| **5-B** | A second ranking? | Off, because it is too slow on free hosting. It stays a switch for a bigger server | **Yes** |
+| **5-C** | How do we find both sides? | One search brings passages about the claim. For or against is decided in Stage 6 by reading, never by likeness | **Yes** |
+| **5-D** | What do we search in? | Passages. The best sentence is marked | **Yes** |
+| **5-E** | How do we stop one paper from filling the list? | Group by paper. No strict limit | **Yes** |
 
 **Your words (2026-12-22):**
 > "start Stage 5 here with that prompt"
 
-**What this would change in our plan**
+> "Approve Stage 5"
+
+**What this changes in our plan**
 1. **Stage 6 gets a harder job:** it must decide for and against. About a third of the found passages say nothing for or against, so it must be able to say "neither".
 2. **"This paper says" and "this paper writes about others" must be kept apart** in Stage 6. If not, a paper lands on the wrong side.
 3. **No database for searching is needed** for one project on free hosting.
@@ -1828,3 +1830,4 @@
 | 2026-12-22 | Stage 4 written: findings, our own tests (stopped early by you), and suggested choices 4-A to 4-F. Only tools for free hosting, and only BGE small. Waiting for your yes. |
 | 2026-12-22 | Stage 4 confirmed by you: 4-A to 4-F. |
 | 2026-12-22 | Stage 5 written: findings, our own small tests, and suggested choices 5-A to 5-E. Waiting for your yes. |
+| 2026-12-22 | Stage 5 confirmed by you: 5-A to 5-E. |
