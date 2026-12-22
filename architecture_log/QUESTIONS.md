@@ -883,7 +883,7 @@ Logged only. No need to answer now. The ones marked "Yes" shape the rest, so the
 | ASK-43 | Old results | Have you used results from the old project anywhere, such as in a paper, thesis or presentation? They are affected by the checker mistake (B-44). | Q-070 | Yes | Waiting |
 | ASK-44 | Who builds the test set | Someone must mark which papers and passages are right for each test question. Is that you alone, or can a second person help? How much time can you give it? | Q-074 | Yes | Waiting |
 | ASK-45 | Size of the research | A short round that is enough to choose tools, or a deep one that could also become a research paper? | Q-074 | Yes | Waiting |
-| ASK-46 | The new repository | What will it be called, and will it be public from the first day? If it is public, this log, with your own words in it, is public too. | Q-072, Q-077 | Yes | Waiting |
+| ASK-46 | The new repository | What will it be called, and will it be public from the first day? If it is public, this log, with your own words in it, is public too. | Q-072, Q-077 | Yes | Answered: it is called `evidence_atlas`, and it is public |
 
 ---
 
@@ -953,3 +953,9 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 My question was: "Do you approve the carry-over list and the research plan?"
 
 > Approve both
+
+### The move (2026-12-22)
+
+> I created the new repo, move the files there: the repo is at : https://github.com/shreyaio/evidence_atlas
+>
+> dont add in main branch, create new branch and add there

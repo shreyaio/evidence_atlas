@@ -87,7 +87,7 @@ This was a **first look, not full research**. Most points come from summaries of
 
 ## 5. How to proceed
 
-1. Create the new repository and copy the files listed in the [log README](../README.md#moving-to-the-new-repository).
+1. ~~Create the new repository and copy the files listed in the [log README](../README.md#moving-to-the-new-repository).~~ Done on 2026-12-22.
 2. Settle S01 (what is in Version 1). The carry-over list and the research plan are already approved (DEC-029, DEC-030).
 3. Do R1, then R2 to R5. These decide the base.
 4. Then design the other sections in the order given in [SECTIONS.md](../SECTIONS.md). R6 goes with S25, R7 with S08, and R8 with S20.
@@ -95,7 +95,7 @@ This was a **first look, not full research**. Most points come from summaries of
 ---
 
 ## Still open
-- ASK-43 to ASK-46
+- ASK-43 to ASK-45
 - What score is good enough for each test?
 
 ## Sources
@@ -118,3 +118,4 @@ This was a **first look, not full research**. Most points come from summaries of
 |---|---|
 | 2026-12-22 | Created: first answer on the old framework, first look at the evidence, research plan |
 | 2026-12-22 | Carry-over list and research plan approved |
+| 2026-12-22 | Files moved to the new repository |

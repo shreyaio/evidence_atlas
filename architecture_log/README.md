@@ -37,6 +37,8 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 
 ## Moving to the new repository
 
+**Done on 2026-12-22.** The files were copied from the old `CGT_Agentic` repository into this one, `evidence_atlas`. From now on, only the copies here are kept up to date. The list below is kept as a record.
+
 Copy these, keeping the same folder layout so the links between them still work:
 
 | Copy | What it is |

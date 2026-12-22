@@ -34,7 +34,7 @@ These come from what you have told me directly.
 | DEC-024 | 2026-12-22 | **Liked items carry a visible symbol.** *(Q-061)* | S16, S17 |
 | DEC-025 | 2026-12-22 | **Exports are PDF or PNG only for now.** The map can be exported alone, in either one. *(Q-065, Q-066)* | S18 |
 | DEC-026 | 2026-12-22 | **The project export holds** the map, details, notes, citations, findings and the researcher's logged changes. **Each export starts with the AI model used and its settings.** *(Q-068, Q-069)* | S10, S18 |
-| DEC-027 | 2026-12-22 | **Evidence Atlas gets a new repository**, which you create. The planning files move there. The old code does not. The old repository stays as an archive. *(Q-072, Q-077)* | S00, S24 |
+| DEC-027 | 2026-12-22 | **Evidence Atlas gets a new repository**, which you create. The planning files move there. The old code does not. The old repository stays as an archive. **Done:** it is `evidence_atlas`. *(Q-072, Q-077)* | S00, S24 |
 | DEC-028 | 2026-12-22 | **We research retrieval before choosing its design.** The tools named in earlier plans are candidates only. *(Q-071, Q-074)* | S00, S05, S22 |
 | DEC-029 | 2026-12-22 | **The carry-over list is approved** ([UNDERSTANDING.md](../UNDERSTANDING.md), Part A): keep the ideas, write new code. Tools marked "test first" or "open" still need their test or decision. *(Q-075, was OPEN-05)* | S00, S24 |
 | DEC-030 | 2026-12-22 | **The research plan is approved** (R1 to R8 in [S00](sections/S00-foundation.md)), starting with the test set (R1). *(Q-074, was OPEN-06)* | S00, S05, S22 |
