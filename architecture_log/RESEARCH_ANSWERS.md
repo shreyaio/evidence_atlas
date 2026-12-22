@@ -22,7 +22,7 @@
 | [0](#stage-0-whole-frameworks-close-to-ours) | Whole frameworks | Finished | [**Yes, 2026-12-22**](#stage-0-decision) |
 | [1](#stage-1-from-your-question-to-good-keywords) | Keywords | Finished | [**Yes, 2026-12-22**](#stage-1-decision) |
 | [2](#stage-2-getting-the-papers-from-openalex-and-doaj) | Getting the papers | Finished | [**Yes, 2026-12-22**, with your changes](#stage-2-decision) |
-| [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Written, waiting for you | [Not yet](#stage-3-decision) |
+| [3](#stage-3-ranking-the-papers-and-deciding-which-ones-to-show) | Ranking and how many to show | Finished | [**Yes, 2026-12-22**, with your changes](#stage-3-decision) |
 | 4 | Reading and splitting | Not started | - |
 | 5 | Finding passages | Not started | - |
 | 6 | Claims, evidence, disagreement | Not started | - |
@@ -1231,23 +1231,25 @@
 
 ### Stage 3: Decision
 
-**Final decision: none yet.** Waiting for your yes.
+**Final decision (confirmed by you, 2026-12-22, with your changes):**
 
-| # | Choice | My suggestion | Your answer |
+| # | Choice | Decision | Your answer |
 |---|---|---|---|
-| **3-A** | How do we sort? | OpenAlex's order + likeness to your marked papers, with BGE small. Never by citations, year or journal | - |
+| **3-A** | How do we sort? | OpenAlex's order + likeness to your marked papers, with BGE small. Never by citations, year or journal | **Yes** |
 | **3-B** | How many papers do you see? | The adaptive rule decides. The fixed numbers stay as a guide: 50 is the lowest, 150 is a pause | **Yes, changed by you:** more weight on the adaptive rule, keep the fixed numbers too |
-| **3-C** | Do we keep places for linked papers and for papers that may disagree? | Yes: 3 and 2 on the first page, then they change with what you keep | - |
-| **3-D** | Who decides what stays? | You. A paper stays unless you take it away. No AI checking for now | - |
-| **3-E** | Which journal list? | The Finnish and Norwegian levels, as metadata. No Q1/Q2 from SCImago. Papers without a level are marked "no level known". A filter first tells you how many papers it would hide, and shows papers without a level as their own group | - |
-| **3-F** | How do we join doubles? | Same DOI, or same title + a shared author. This makes the Stage 2 rule (title + year + first author) a little looser, because early and final versions have different years | - |
+| **3-C** | Do we keep places for linked papers and for papers that may disagree? | Yes: 3 and 2 on the first page, then they change with what you keep | **Yes** |
+| **3-D** | Who decides what stays? | You. A paper stays unless you take it away. No AI checking for now | **Yes** |
+| **3-E** | Which journal list? | The Finnish and Norwegian levels, as metadata. No Q1/Q2 from SCImago. Papers without a level are marked "no level known". A filter first tells you how many papers it would hide, and shows papers without a level as their own group | **Yes** |
+| **3-F** | How do we join doubles? | Same DOI, or same title + a shared author. This makes the Stage 2 rule (title + year + first author) a little looser, because early and final versions have different years | **Yes** |
 
-**Your words so far (2026-12-22):**
+**Your words (2026-12-22):**
 > "are there any hard coded values?like values of papers that a human sees or anything like that coz thats not good"
 
 > "keep the fixed numbers as well, but yeah more attention to adaptive rule"
 
-**What this would change in our plan**
+> "Approve Stage 3"
+
+**What this changes in our plan**
 1. **The filter shows levels 0 to 3, not Q1 and Q2.** That answers ASK-08 (which list) and ASK-09 (papers without a ranking).
 2. **The "against" search of Stage 1 becomes important.** It feeds 2 places on every page.
 3. **Marking 20 papers stays (2-A).** For sorting alone, 5 would be nearly enough. The 20 are needed to follow references well.
@@ -1284,3 +1286,4 @@
 | 2026-12-22 | Stage 2 confirmed by you: 2-A to 2-F, with your changes. DOAJ removed, no journal filters while collecting, metadata saved for every paper. |
 | 2026-12-22 | Stage 3 written: findings, our own tests on two topics, and suggested choices 3-A to 3-F. Waiting for your yes. |
 | 2026-12-22 | Stage 3 changed after your question: the adaptive stopping rule leads, the fixed numbers stay as a guide (3-B). Test 9 and a list of every fixed number added. The other choices wait for your yes. |
+| 2026-12-22 | Stage 3 confirmed by you: 3-A to 3-F, with your change to 3-B (the adaptive rule leads, the fixed numbers stay as a guide). |
