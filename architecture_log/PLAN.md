@@ -43,7 +43,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 | Done | Step | What we confirm | Section | Research | Result |
 |---|---|---|---|---|---|
 | | **Stage 1: agree and check the ground** | | | | |
-| [ ] | P00 | Papers and GitHub projects with similar frameworks and retrieval frameworks | S00, S05 | - | [Findings](sections/S00-similar-work.md), waiting for OPEN-09 |
+| [x] | P00 | Papers and GitHub projects with similar frameworks and retrieval frameworks | S00, S05 | - | [Findings](sections/S00-similar-work.md), DEC-039 |
 | [ ] | P01 | Main objective, first field, size of Version 1 | S01 | - | - |
 | [ ] | P02 | Reality check: papers, full texts, free AI limits | S02, S10 | - | - |
 | [ ] | P03 | Answer key and scoring rules | S22 | R1 | - |
@@ -90,6 +90,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 
 **P02. Reality check**
 - **Find out:** for about 50 papers in our field, how many give full text and how many only a summary. How many AI calls each free service really allows per day. How many calls one project needs with everything asked for since the first estimate of 45.
+- **Added:** count full texts and summaries separately. *(DEC-039)*
 - **Why so early:** if most papers offer only a summary, or the free calls run out, the design must change. This is cheap to learn now and expensive later.
 - **Done when:** we have real counts, and a yes or no on whether the plan still fits
 - **Closes:** ASK-50 · RISK-33
@@ -97,12 +98,14 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 **P03. Answer key and scoring rules**
 - **Build:** our own questions, with the right papers, passages, claims and themes marked by a person. Some questions are locked away until P19.
 - **To save your time:** use published review papers as a start. Their reference list shows the right papers, and their headings show themes chosen by experts. We still check these by hand.
+- **Added:** write the questions in your own words, before looking at the passages. Also mark the direction of each claim (such as increases or decreases), who was studied, and the type of study. *(DEC-039)*
 - **Public tests beside it:** LitSearch for finding papers, SciFact for checking claims. SciFact uses biomedical papers, so a good score there does not prove it works in our field.
 - **Done when:** the marking rules are written, a first topic is marked, and the pass marks are agreed
 - **Closes:** Q-022, Q-084, Q-085 · ASK-28, ASK-44, ASK-47, ASK-48 · RISK-01, RISK-30, RISK-31, RISK-32, RISK-36, RISK-37, RISK-38, RISK-40
 
 **P04. Simple version of the whole chain**
 - **Build:** the plainest choice at every step. You type a question in the terminal and get themes and evidence back.
+- **Added:** run RSCE, the closest open project, on one of its own biomedical topics as an extra comparison. It needs a free Gemini key. *(DEC-039)*
 - **Why:** it gives the first real scores, and shows which step is weakest
 - **Done when:** it runs from start to finish on one marked topic, and every step has a first score
 - **Closes:** Q-083 · RISK-35
@@ -123,27 +126,32 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 
 **P07. Splitting into passages (chunking), and rebuilding the context (reconstruction)**
 - **Compare:** fixed size, whole sentences, grouped paragraphs, and by section. Then: return only the passage, or also the text around it.
+- **Added:** try passages of about 200 and 350 words, cut at sentence and section ends, with and without the paper title and section name. *(DEC-039)*
 - **Measure:** how often the marked evidence is found, with everything else unchanged
 - **Closes:** S04 "passage size and splitting method"
 
 **P08. Search by meaning and by words**
 - **Compare:** small sentence-transformer models that run without a GPU, such as all-MiniLM, bge-small and e5-small, plus newer ones available at that time. Then word search alone, meaning search alone, and both merged.
+- **Added:** always show word search alone as a comparison. Beside the usual merging, try handing the best 10 of each search to the second ranking. *(DEC-039)*
 - **Measure:** recall in the first 20 results, speed and memory
 - **Closes:** S05 "which model to use" and "merging the two"
 
 **P09. Second ranking: the correct order**
 - **Compare:** no second ranking, and two or three small ranking models
+- **Added:** try re-ranking about 16, 20 and 50 passages, and report the seconds per question. *(DEC-039)*
 - **Measure:** is the best evidence at the top (nDCG in the first 10), and is the extra time worth it
 - **Closes:** S05 "a second, more careful ranking"
 
 **P10. Finding opposing evidence**
 - **Compare:** a normal search, a search for the opposite of the claim, and both
+- **Added:** a further option: fetch many passages, then filter and check them sentence by sentence. Searching for the opposite is now the doubtful option, because it did very badly in the one direct test we found. *(DEC-039)*
 - **Measure:** how many of the marked opposing passages were found
 - **Closes:** S05 "two separate searches"
 
 **P11. The checker**
 - **Compare:** small checking models (NLI) that run without a GPU, and an AI model doing the same job
 - **Measure:** precision, recall and F1, separately for "supports", "goes against" and "neither"
+- **Added:** also try the small checker first and the AI model second. Always show missed and false contradictions separately. *(DEC-039)*
 - **First test:** a few sentences with obvious answers, to prove the scores are read in the right order. This is the old mistake B-44.
 - **Closes:** Q-071 · S07 "the separate checker" · RISK-08
 
@@ -157,22 +165,25 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 
 **P13. Finding the claims**
 - **Compare:** one AI call per group of passages, and one per paper
+- **Added:** reject any claim whose quote is not word for word in the paper. Store direction, people studied and method as separate fields. *(DEC-039)*
 - **Measure:** claims found, claims missed, claims invented, and conditions kept, such as "only in small teams"
 - **Closes:** S06
 
 **P14. The five labels**
 - **Write:** exact rules for each label, counting papers and not passages
+- **Added:** when papers differ, also record why: other people, other method, other conditions, or a real conflict. *(DEC-039)*
 - **Measure:** agreement with your labels, shown for each label separately
 - **Closes:** S07 "exact rules for the five labels"
 
 **P15. Main themes**
 - **Compare:** the old grouping method (BERTopic), a simpler grouping method, and an AI model that proposes themes from the claims
+- **Added:** use TaxoBench or CS-TaxoBench as a public test beside our own marked themes. *(DEC-039)*
 - **Measure:** themes found, missed and extra, compared with the marked ones. Run it several times to see if the themes stay the same.
 - **Closes:** Q-020, Q-021, Q-023 to Q-026 · ASK-17, ASK-18, ASK-24 · RISK-02, RISK-03
 
 **P16. Relationships between themes**
 - **Test:** pairs that are linked **and** pairs that are not. "No link" must be a possible answer.
-- **Measure:** invented links and missed links, counted separately
+- **Measure:** invented links and missed links, always counted separately. Similar projects often leave out the missed ones. *(DEC-039)*
 - **Closes:** Q-019, Q-029 to Q-032 · ASK-25 · RISK-05, RISK-06, RISK-07
 
 ### Stage 4: put it together and lock it
@@ -242,3 +253,4 @@ Not started until P20 is done. Everything stays logged, so nothing gets lost.
 | 2026-12-22 | Created as a proposal, from batch 5 |
 | 2026-12-22 | Plan and main objective approved. P00 added at the start (DEC-037). |
 | 2026-12-22 | P00 now covers GitHub projects (DEC-038). Findings written, changes to later steps suggested in OPEN-09. |
+| 2026-12-22 | P00 finished. The additions are written into P02 to P16, marked DEC-039. |

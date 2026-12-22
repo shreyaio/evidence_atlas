@@ -1,10 +1,10 @@
 # S00: Similar papers and GitHub projects
 
-**Status:** In discussion, waiting for OPEN-09 · **Last updated:** 2026-12-22
+**Status:** Finished (DEC-039) · **Last updated:** 2026-12-22
 
 This is the result of step P00 in the [plan](../PLAN.md). It answers three things: who already built something like Evidence Atlas, what worked and what failed for them, and what that changes for us.
 
-**Questions:** Q-091, Q-092 · **Decisions:** DEC-037, DEC-038
+**Questions:** Q-091, Q-092 · **Decisions:** DEC-037 to DEC-039
 
 **We tested nothing ourselves here.** Every score below was reported by the makers, on their own data. Scores from different projects cannot be compared with each other.
 
@@ -80,11 +80,11 @@ This is the result of step P00 in the [plan](../PLAN.md). It answers three thing
 
 ---
 
-## 4. What I suggest we change in the plan (OPEN-09)
+## 4. What changes in the plan (accepted, DEC-039)
 
-The order of the steps stays the same. These are extra things to test or rules to add. **Nothing here is agreed yet.**
+The order of the steps stays the same. These are extra things to test or rules to add. They are now written into [PLAN.md](../PLAN.md). No tool is chosen by this: every option still needs its test.
 
-| Step | Suggested change |
+| Step | Change |
 |---|---|
 | P02 | Count full texts **and** summaries separately. The MIT Atlas got full text for 81% of the open papers it wanted. |
 | P03 | Write test questions in your own words **before** looking at the passages. Mark claim direction, who was studied, and study type. |
@@ -159,3 +159,4 @@ Also: [PaperQA](https://github.com/Future-House/paper-qa), [OpenScholar](https:/
 | Date | Change |
 |---|---|
 | 2026-12-22 | Created: papers and GitHub projects compared, changes to the plan suggested |
+| 2026-12-22 | Additions accepted, P00 finished (DEC-039) |

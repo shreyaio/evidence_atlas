@@ -100,8 +100,8 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-088 | Requirement | Documentation protocol | S00 | Answered | DEC-033 |
 | Q-089 | Idea | Router file | S00 | Answered | DEC-033 |
 | Q-090 | Requirement | Final architecture document | S24 (also S00) | New | DEC-033 |
-| Q-091 | Requirement | Research papers with similar frameworks first | S00 (also S05) | Discussing | DEC-037 |
-| Q-092 | Requirement | Search GitHub projects too | S00 (also S05) | Discussing | DEC-038 |
+| Q-091 | Requirement | Research papers with similar frameworks first | S00 (also S05) | Answered | DEC-037, DEC-039 |
+| Q-092 | Requirement | Search GitHub projects too | S00 (also S05) | Answered | DEC-038, DEC-039 |
 | Q-093 | Question | Does the project idea stay the same? | S00 (also S01) | Answered | - |
 
 ---
@@ -972,18 +972,18 @@ You asked for these in their own section, because everything else is built on th
 - **Section:** S00 (also S05)
 - **In your words:** "i need you to also research for paper having very similiar frameworks and retrieval frameworks as well in start"
 - **What I understood:** Before the other steps, find papers that built something very similar to Evidence Atlas, and papers on retrieval frameworks, and learn from them.
-- **Status:** Discussing
-- **Answer:** Added to the plan as step P00. Findings are in [S00-similar-work](sections/S00-similar-work.md): every part of the idea exists somewhere, but we did not find one project that does all of it with a score for each step. Suggested plan changes wait for you in OPEN-09.
-- **Decision:** DEC-037
+- **Status:** Answered
+- **Answer:** Added to the plan as step P00. Findings are in [S00-similar-work](sections/S00-similar-work.md): every part of the idea exists somewhere, but we did not find one project that does all of it with a score for each step. The suggested plan additions are accepted.
+- **Decision:** DEC-037, DEC-039
 
 #### Q-092: Search GitHub projects too
 - **Type:** Requirement
 - **Section:** S00 (also S05)
 - **In your words:** "also search for github repos"
 - **What I understood:** In P00, look for open projects on GitHub as well as papers.
-- **Status:** Discussing
+- **Status:** Answered
 - **Answer:** Done as part of P00. The closest one is RSCE. See [S00-similar-work](sections/S00-similar-work.md).
-- **Decision:** DEC-038
+- **Decision:** DEC-038, DEC-039
 
 #### Q-093: Does the project idea stay the same?
 - **Type:** Question
@@ -991,7 +991,7 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "I think our project idea is going to be the same. We just need to better research the internal parts, correct?"
 - **What I understood:** The idea as a whole stays. The work now is to make the internal parts better.
 - **Status:** Answered
-- **Answer:** Yes. The suggested plan additions (OPEN-09) still wait for your yes.
+- **Answer:** Yes. The suggested plan additions were accepted right after this (DEC-039).
 - **Decision:** -
 
 ---
@@ -1100,9 +1100,9 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-36 | Learning the test by heart | If we keep adjusting until our own test questions score well, the score stops meaning anything. Some questions must stay locked away. | Q-085 |
 | RISK-37 | The app's answer influences the person checking it | Themes that look reasonable are easy to accept. Marking has to happen before looking. | Q-083 |
 | RISK-38 | One score can look good and still mislead | Accuracy is high when most answers are "no link". F1 does not show whether themes were missed or invented. | Q-085 |
-| RISK-39 | Similar tools already exist | A map with quotes is no longer special by itself. What must set us apart is disagreement that is really found, and scores anyone can check. | Q-091 |
+| RISK-39 | Similar tools already exist | A map with quotes is no longer special by itself. What must set us apart is disagreement that is really found, and scores anyone can check. **Handled:** the plan now has extra tests for this in P10, P11 and P16 (DEC-039). | Q-091 |
 | RISK-40 | Test questions that copy the paper's words | They make word search look better than it is. Questions must be written in our own words, before looking at the passages. | Q-091 |
-| RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. | Q-092 |
+| RISK-41 | Code without a licence | Some similar projects on GitHub have no licence. We may learn from them, but not copy their code. **Handled:** the licence of each project is listed in [S00-similar-work](sections/S00-similar-work.md). Check it again before reusing anything. | Q-092 |
 
 ---
 
@@ -1154,3 +1154,7 @@ While that research was running:
 After the findings, when I asked whether to accept the additions and finish P00:
 
 > Okay, so most of these are researchers probably. Now I understand many of the parts are similar, but the thing is, the project as a whole that we have is not. And so, from what I can see in P00 plan, is that we just need to. I think our project idea is going to be the same. We just need to better research the internal parts, correct? We just need to get the internal parts better. just answer yes or no
+
+My question was: "Do you accept the suggested plan additions, so I can mark P00 as finished?"
+
+> Accept and finish P00
