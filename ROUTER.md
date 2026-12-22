@@ -4,7 +4,7 @@ Read this first in every session. It only points to files. It does not repeat th
 
 **The project:** Evidence Atlas turns a research question into a map of what the papers say, with the evidence for every point. There is no app code yet. We are planning and proving the base.
 
-**What to do now:** open the board in [PLAN.md](architecture_log/PLAN.md). The first step without a tick is the current one. Then read "Waiting for you" in [DECISIONS.md](architecture_log/DECISIONS.md).
+**What to do now:** read ["Next session starts here"](architecture_log/PLAN.md#next-session-starts-here) in PLAN.md. If it is gone, use the board there: the first step without a tick is the current one. Then read "Waiting for you" in [DECISIONS.md](architecture_log/DECISIONS.md).
 
 ## Which file to open
 

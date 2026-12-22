@@ -10,6 +10,8 @@
 
 ## 1. How we research one step
 
+**First, whole systems (DEC-048).** Before we study single steps, we study papers that built something close to Evidence Atlas, and follow their method from start to end. For every step of their method we note whether it uses embeddings, another method, or an AI model call (DEC-049).
+
 1. **Study widely.** Read papers, GitHub projects and official documentation on every topic of the step.
 2. **Write it down at the bottom of this file**, in the section of the step: what works, what fails, for whom, how sure we are, and what we did not read. Always with links.
 3. **Make a short list.** At most 3 to 5 options go on to the test, each with a reason. The others are listed with why they were left out.
@@ -192,6 +194,7 @@ Tools named above: [litsearchr](https://github.com/elizagrames/litsearchr), [Key
 | 2026-12-22 | Created, with a first look at keywords and AI instructions |
 | 2026-12-22 | All research moved into this one file (DEC-045): the foundation, similar work (P00) and the reality check (P02) |
 | 2026-12-22 | First research on the main frameworks: search (P08), second ranking (P09), checker (P11) and themes (P15). The number of AI calls in P02 corrected. |
+| 2026-12-22 | Those suggestions were not accepted. Research now starts from whole systems close to ours (DEC-048), and not every step may use a model call (DEC-049). |
 
 ---
 
@@ -668,7 +671,7 @@ One project of 50 papers uses about a third of a day's OpenAlex allowance, mostl
 
 **Step:** [P08](PLAN.md) · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
 
-**Final decision:** none yet (OPEN-13)
+**Final decision:** none yet. The suggestion was not accepted (OPEN-13). These findings are background only (DEC-048, DEC-049).
 
 ### The short answer
 
@@ -731,7 +734,7 @@ Fairly sure about "both". Not sure about the model. No test covers our field, fu
 
 **Step:** [P09](PLAN.md) · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
 
-**Final decision:** none yet (OPEN-13)
+**Final decision:** none yet. The suggestion was not accepted (OPEN-13). These findings are background only (DEC-048, DEC-049).
 
 ### The short answer
 
@@ -772,7 +775,7 @@ Tests of ranking models on full papers in our field. We did not find any.
 
 **Step:** [P11](PLAN.md), also P12.4 and P12.6 · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
 
-**Final decision:** an explanation is required (DEC-046). The rest is not decided (OPEN-14).
+**Final decision:** an explanation is required (DEC-046). The rest of the suggestion was not accepted (OPEN-14). These findings are background only (DEC-048, DEC-049).
 
 ### The short answer
 
@@ -857,7 +860,7 @@ Checking one claim at a time makes one project cost **about 430 to 540 calls**, 
 
 **Step:** [P15](PLAN.md) · **Status:** Research written, not tested by us · **Last updated:** 2026-12-22
 
-**Final decision:** none yet (OPEN-15)
+**Final decision:** none yet. The suggestion was not accepted (OPEN-15). These findings are background only (DEC-048, DEC-049).
 
 ### The short answer
 

@@ -109,6 +109,8 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-097 | Requirement | The AI must explain its judgement | S07 (also S10, S11) | Answered | DEC-046 |
 | Q-098 | Requirement | Open papers may be used in full | S02 (also S13) | Answered | DEC-047 |
 | Q-099 | Requirement | Start the real research on the main frameworks | S00 (also S05, S07, S25) | Discussing | - |
+| Q-100 | Requirement | Study whole systems close to ours, not separate pieces | S00 | Answered | DEC-048 |
+| Q-101 | Requirement | Not a model call for everything: use embeddings and retrieval strategies | S05 (also S10) | Answered | DEC-049 |
 
 ---
 
@@ -303,7 +305,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "What is the framework that we're using for it to identify the main themes?"
 - **What I understood:** Which method or framework finds the main themes.
 - **Status:** Discussing
-- **Answer:** Suggested, not decided: label every claim, then let an AI group the labels into themes, the way HICode works. It is tested against three other ways, BERTopic included. See [P15](RESEARCH.md#findings-p15-themes) and OPEN-15.
+- **Answer:** Suggested, not decided: label every claim, then let an AI group the labels into themes, the way HICode works. It is tested against three other ways, BERTopic included. See [P15](RESEARCH.md#findings-p15-themes). This suggestion was not accepted (OPEN-15). We first study whole systems (DEC-048).
 - **Decision:** -
 
 #### Q-021: Protocol for finding themes
@@ -312,7 +314,7 @@ A requirement can be agreed while **how** we build it is still open. That is why
 - **In your words:** "Then what will be the protocol for it to identify the main Main themes."
 - **What I understood:** The exact rules and steps the app must follow when it picks themes.
 - **Status:** Discussing
-- **Answer:** A first five-step version is suggested in [P15](RESEARCH.md#findings-p15-themes). You approve every theme. Not decided yet (OPEN-15).
+- **Answer:** A first five-step version is suggested in [P15](RESEARCH.md#findings-p15-themes). You approve every theme. This suggestion was not accepted (OPEN-15). We first study whole systems (DEC-048).
 - **Decision:** -
 
 #### Q-022: Validating the themes
@@ -1051,8 +1053,26 @@ You asked for these in their own section, because everything else is built on th
 - **In your words:** "can we start answering some real research qs, directing the main frameworks"
 - **What I understood:** Research the questions that decide the main frameworks now, before the smaller steps.
 - **Status:** Discussing
-- **Answer:** First round done for finding the evidence (P08, P09), checking it (P11) and themes (P15). Findings are in [RESEARCH.md](RESEARCH.md#findings-p08-search-in-papers). Suggestions wait in OPEN-13 to OPEN-15.
+- **Answer:** First round done for finding the evidence (P08, P09), checking it (P11) and themes (P15). Findings are in [RESEARCH.md](RESEARCH.md#findings-p08-search-in-papers). The suggestions (OPEN-13 to OPEN-15) were **not accepted**. The research continues in another way, see Q-100 and Q-101.
 - **Decision:** -
+
+#### Q-100: Study whole systems close to ours, not separate pieces
+- **Type:** Requirement
+- **Section:** S00
+- **In your words:** "this is not gonna work, researching in fargmented segements, we need to find papers that have implemented close to this and see their methodology"
+- **What I understood:** Stop researching search, checker and themes one by one. Find papers that really built something close to Evidence Atlas, and study their whole method.
+- **Status:** Answered
+- **Answer:** Yes. This is the first job of the next session, see [PLAN.md](PLAN.md#next-session-starts-here).
+- **Decision:** DEC-048
+
+#### Q-101: Not a model call for everything
+- **Type:** Requirement
+- **Section:** S05 (also S10)
+- **In your words:** "we cant use model calls for everything, we need to showcase retrival by embedding and startegies as well"
+- **What I understood:** Finding evidence should be done by embeddings and retrieval strategies, and the project should show this clearly. AI model calls are kept for jobs that need them, such as explaining a judgement (DEC-046).
+- **Status:** Answered
+- **Answer:** Yes. For each system we study, we note which steps use embeddings or other methods, and which use a model call.
+- **Decision:** DEC-049
 
 ---
 
@@ -1244,3 +1264,9 @@ After moving all research into one file, I asked again: "Do you accept the open-
 
 > no i dont think decision model is ok, because the model also has to give some explanation, and i dont know about the first one open liscnece, like if its open source then thats fine, we are not reproducing the whole paper anyways
 > log these for p02 and then can we start answering some real research qs, directing the main frameworks
+
+After the first research on the main frameworks, I asked: "Do you accept these three frameworks as the ones we test?"
+
+> ok no this is not gonna work, researching in fargmented segements, we need to find papers that have implemented close to this and see their methodology
+> we cant use model calls for everything, we need to showcase retrival by embedding and startegies as well
+> so we will take off in the next session now

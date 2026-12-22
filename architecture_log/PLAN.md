@@ -6,6 +6,19 @@ This is the working list. It says what we confirm, in which order, and what "con
 
 ---
 
+## Next session starts here
+
+You did not accept the three suggested frameworks (OPEN-13 to OPEN-15). New direction:
+
+1. **Find papers that built something close to Evidence Atlas**, and study their whole method, not separate pieces (DEC-048). Start with the closest matches from [P00](RESEARCH.md#findings-p00-similar-work), then search for more.
+2. **For each one, write down** every step from question to result, and whether it uses embeddings, another method, or an AI model call. Also how they tested it, and what failed.
+3. **Look closely at retrieval:** which embeddings, and which strategies. We cannot use a model call for everything (DEC-049).
+4. **Then suggest one complete method for us**, and wait for your yes.
+
+Still needed from you: Google's daily limit (ASK-52).
+
+---
+
 ## 1. Main objective (approved, DEC-036)
 
 > **Given a research question, Evidence Atlas shows what the papers really say, for and against, with every point traceable to its exact quote, and says so when it does not know.**
@@ -31,7 +44,8 @@ The app screens come after both are proven in the terminal (DEC-031).
 6. **Keep some questions locked away.** We tune on one set and use the locked set only in P19.
 7. **You mark the answer before you see the app's answer.** Otherwise the app's answer influences yours.
 8. **Each step has an end:** at most 3 to 5 candidates in a test, and one round. A second round is allowed only when the first gives no clear answer (DEC-044). If two are nearly equal, the simpler one wins.
-9. **Research before testing** (DEC-043). We first study a step widely, then choose which options to test. The topics are in [RESEARCH.md](RESEARCH.md).
+9. **Research before testing** (DEC-043). We first study a step widely, then choose which options to test. The topics are in [RESEARCH.md](RESEARCH.md). Whole systems close to ours come first, then the single steps (DEC-048).
+10. **An AI model call only where it is needed** (DEC-049). Retrieval uses embeddings and retrieval strategies.
 
 **Why measure at every step, and not only at the end?** Mistakes add up. If five steps in a row are each right 90% of the time, the final result can be right only about 59% of the time, and a single final score would not show which step to fix.
 
