@@ -1,6 +1,6 @@
 # Research plan: what we study before we test
 
-**Status:** The need for it is agreed (DEC-043). The topic list is proposed (OPEN-10) · **Last updated:** 2026-12-22
+**Status:** Agreed (DEC-043, DEC-044) · **Last updated:** 2026-12-22
 
 [PLAN.md](PLAN.md) says what we test and in which order. This file says what we must **find out first**, so we test the best options and not only the ones we happen to know.
 
@@ -149,9 +149,9 @@ The same method applies. These lists grow when a step starts.
 
 ---
 
-## 5. What this changes in the plan (OPEN-10)
+## 5. What this changes in the plan (agreed, DEC-044)
 
-1. **AI protocols are needed earlier than P12.** P04 already uses an AI model, and so does P05. My suggestion: research P12.1 to P12.5 and P12.10 right after P03, and write a simple first protocol for every job P04 needs. P12 then compares models and improves the protocols.
+1. **AI protocols are needed earlier than P12.** P04 already uses an AI model, and so does P05. We research P12.1 to P12.5 and P12.10 right after P03, and we write a simple first protocol for every job P04 needs. P12 then compares models and improves the protocols.
 2. **Study widely, test narrowly.** The limit of 3 to 5 options stays, but only for the **test**. A second round is allowed when the first one gives no clear answer.
 3. **Nothing else moves.** P02 is next.
 

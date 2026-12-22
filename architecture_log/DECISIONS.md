@@ -51,6 +51,7 @@ These come from what you have told me directly.
 | DEC-041 | 2026-12-22 | **We test first in information systems and human-computer interaction.** *(was OPEN-02)* | S01, S22 |
 | DEC-042 | 2026-12-22 | **Claims and themes replace the "codes" of the old project.** There is no separate layer of codes. *(ASK-49)* | S06, S25 |
 | DEC-043 | 2026-12-22 | **The research goes deep, not short.** Every part is studied before it is tested, including the best keywords, keyword pairs, keyword expansion, AI protocols and instructions. *(Q-094, ASK-45)* | S00, S03, S11 |
+| DEC-044 | 2026-12-22 | **The research topics in [RESEARCH.md](RESEARCH.md) are accepted, and each step is researched before it is tested.** Topics P12.1 to P12.5 and P12.10 (AI protocols) are studied right after P03. The limit of 3 to 5 options is only for tests, and a second round is allowed when the first gives no clear answer. *(Q-094, Q-095, was OPEN-10)* | S00, S11 |
 
 ## Waiting for you
 
@@ -67,7 +68,7 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 | OPEN-07 | Do you approve the 20 steps and their order in [PLAN.md](PLAN.md)? | Yes, with a look at the order again after P04. **Approved, see DEC-035** | S00, S24 |
 | OPEN-08 | Do you approve the main objective in [PLAN.md](PLAN.md), part 1? | Yes. **Approved, see DEC-036** | S01 |
 | OPEN-09 | Do you accept the suggested additions to the plan in [S00-similar-work](sections/S00-similar-work.md), part 4, and is P00 finished? | Yes. The order of the steps stays the same. **Approved, see DEC-039** | S00, S05 |
-| OPEN-10 | Do you accept the research topics in [RESEARCH.md](RESEARCH.md), and studying AI protocols right after P03 instead of at P12? | Yes. P04 and P05 already use an AI model, so they need first protocols. | S00, S11 |
+| OPEN-10 | Do you accept the research topics in [RESEARCH.md](RESEARCH.md), and studying AI protocols right after P03 instead of at P12? | Yes. P04 and P05 already use an AI model, so they need first protocols. **Approved, see DEC-044** | S00, S11 |
 
 ## Places where our own documents disagree
 
@@ -83,7 +84,7 @@ We must settle these, so they do not become hidden mistakes.
 
 ## Notes to remember
 
-- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039 and DEC-043 do not change the product, only how we work. DEC-040 and DEC-041 were added to the spec. DEC-042 needs no change there, because the spec never used codes. Where something is agreed but its details are open, the spec says so.
+- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-039, DEC-043 and DEC-044 do not change the product, only how we work. DEC-040 and DEC-041 were added to the spec. DEC-042 needs no change there, because the spec never used codes. Where something is agreed but its details are open, the spec says so.
 - **If we reuse the old checking code, fix this first.** `utils/nli_verifier.py` reads the checking model's three scores in the wrong order: it takes the "neutral" score as "supports", and "supports" as "neutral". The [model's documentation](https://github.com/UKPLab/sentence-transformers/blob/master/docs/cross_encoder/pretrained_models.md) gives the order as contradiction, entailment, neutral. Past groundedness results are therefore unreliable. Not fixed, because the old code is not carried over. See B-44 in [UNDERSTANDING.md](../UNDERSTANDING.md).
 
 ## Form for a full entry

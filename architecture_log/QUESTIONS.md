@@ -103,7 +103,8 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-091 | Requirement | Research papers with similar frameworks first | S00 (also S05) | Answered | DEC-037, DEC-039 |
 | Q-092 | Requirement | Search GitHub projects too | S00 (also S05) | Answered | DEC-038, DEC-039 |
 | Q-093 | Question | Does the project idea stay the same? | S00 (also S01) | Answered | - |
-| Q-094 | Requirement | Deep research on every internal part | S00 (also S03, S05, S11) | Discussing | DEC-043 |
+| Q-094 | Requirement | Deep research on every internal part | S00 (also S03, S05, S11) | Answered | DEC-043, DEC-044 |
+| Q-095 | Question | Should the research come first? | S00 | Answered | DEC-044 |
 
 ---
 
@@ -1000,9 +1001,18 @@ You asked for these in their own section, because everything else is built on th
 - **Section:** S00 (also S03, S05, S11)
 - **In your words:** "we need to get you know how to get the best keywords, keyword pairing, keyword expnasion, llm protocols, instructions and evrything"
 - **What I understood:** The plan said what to test, but not what to study first. Every internal part needs proper research, above all keywords and AI instructions.
-- **Status:** Discussing
-- **Answer:** Added [RESEARCH.md](RESEARCH.md), with research topics for every step, and a "Research first" line in each step of the plan. The topic list waits for you in OPEN-10.
-- **Decision:** DEC-043
+- **Status:** Answered
+- **Answer:** Added [RESEARCH.md](RESEARCH.md), with research topics for every step, and a "Research first" line in each step of the plan. The topic list was accepted (DEC-044).
+- **Decision:** DEC-043, DEC-044
+
+#### Q-095: Should the research come first?
+- **Type:** Question
+- **Section:** S00
+- **In your words:** "yes accept this and should we do the research first?"
+- **What I understood:** Whether to research before testing anything.
+- **Status:** Answered
+- **Answer:** Yes. Each step starts with its research, and testing comes after. We research one step at a time, because the result of one step changes the questions of the next. P02 comes first: it shows which free AI services and papers we can really use, and that limits every later choice.
+- **Decision:** DEC-044
 
 ---
 
@@ -1174,3 +1184,7 @@ I then gave four suggestions for P01: keep Version 1 small (1), test first in in
 
 > yes i agree with 1, 2, 4 but we do need to go for research as well
 > and in the plan.md i dont see as a comprehensive research thing, like see, we need to get you know how to get the best keywords, keyword pairing, keyword expnasion, llm protocols, instructions and evrything
+
+I had added the research topics and suggested studying AI protocols right after P03. My question was: "Do you accept the research topics and this one change, so I can start P02?"
+
+> yes accept this and should we do the research first?

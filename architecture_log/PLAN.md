@@ -30,7 +30,7 @@ The app screens come after both are proven in the terminal (DEC-031).
 5. **Write the pass mark before running the test**, never after seeing the score.
 6. **Keep some questions locked away.** We tune on one set and use the locked set only in P19.
 7. **You mark the answer before you see the app's answer.** Otherwise the app's answer influences yours.
-8. **Each step has an end:** at most 3 to 5 candidates and one round. If two are nearly equal, the simpler one wins.
+8. **Each step has an end:** at most 3 to 5 candidates in a test, and one round. A second round is allowed only when the first gives no clear answer (DEC-044). If two are nearly equal, the simpler one wins.
 9. **Research before testing** (DEC-043). We first study a step widely, then choose which options to test. The topics are in [RESEARCH.md](RESEARCH.md).
 
 **Why measure at every step, and not only at the end?** Mistakes add up. If five steps in a row are each right 90% of the time, the final result can be right only about 59% of the time, and a single final score would not show which step to fix.
@@ -95,7 +95,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Added:** count full texts and summaries separately. *(DEC-039)*
 - **Why so early:** if most papers offer only a summary, or the free calls run out, the design must change. This is cheap to learn now and expensive later.
 - **Done when:** we have real counts, and a yes or no on whether the plan still fits
-- **Closes:** Q-094, OPEN-10 (both before P02 starts) · ASK-50 · RISK-33
+- **Closes:** ASK-50 · RISK-33
 
 **P03. Answer key and scoring rules**
 - **Research first:** how experts mark evidence and themes, how many questions we need, which review papers and public tests to use. [Topics](RESEARCH.md#4-all-other-steps)
@@ -107,7 +107,7 @@ Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are 
 - **Closes:** Q-022, Q-084, Q-085 · ASK-28, ASK-44, ASK-47, ASK-48 · RISK-01, RISK-30, RISK-31, RISK-32, RISK-36, RISK-37, RISK-38, RISK-40
 
 **P04. Simple version of the whole chain**
-- **Research first:** the plainest respected choice for each step, and a first protocol for each AI job. [Topics](RESEARCH.md#4-all-other-steps)
+- **Research first:** the plainest respected choice for each step. Also the AI protocol topics P12.1 to P12.5 and P12.10, then a simple first protocol for each AI job *(DEC-044)*. [Topics](RESEARCH.md#4-all-other-steps)
 - **Build:** the plainest choice at every step. You type a question in the terminal and get themes and evidence back.
 - **Added:** run RSCE, the closest open project, on one of its own biomedical topics as an extra comparison. It needs a free Gemini key. *(DEC-039)*
 - **Why:** it gives the first real scores, and shows which step is weakest
@@ -275,3 +275,4 @@ Not started until P20 is done. Everything stays logged, so nothing gets lost.
 | 2026-12-22 | P00 now covers GitHub projects (DEC-038). Findings written, changes to later steps suggested in OPEN-09. |
 | 2026-12-22 | P00 finished. The additions are written into P02 to P16, marked DEC-039. |
 | 2026-12-22 | P01 finished (DEC-040 to DEC-043). "Research first" added to every step, with the topics in RESEARCH.md. Studying AI protocols earlier is proposed in OPEN-10. |
+| 2026-12-22 | OPEN-10 accepted (DEC-044): AI protocols are studied before P04. P02 started with its research. |

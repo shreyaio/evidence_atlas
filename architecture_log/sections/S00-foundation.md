@@ -4,7 +4,7 @@
 
 This section comes before all others. It answers three things: is the old framework good enough, where do we build, and what must we research before choosing our tools?
 
-**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-094 · **Decisions:** DEC-027 to DEC-031, DEC-033, DEC-035, DEC-037 to DEC-039, DEC-043
+**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-095 · **Decisions:** DEC-027 to DEC-031, DEC-033, DEC-035, DEC-037 to DEC-039, DEC-043, DEC-044
 
 **Similar papers and GitHub projects:** see [S00-similar-work](S00-similar-work.md)
 
