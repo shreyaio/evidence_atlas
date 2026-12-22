@@ -87,6 +87,19 @@ A requirement can be agreed while **how** we build it is still open. That is why
 | Q-075 | Requirement | What we can reuse | S00 (also S24) | Answered | DEC-029 |
 | Q-076 | Question | How to proceed | S00 (also S24) | Answered | - |
 | Q-077 | Requirement | Update the files for the move | S00 | Answered | DEC-027 |
+| Q-078 | Requirement | Main objective | S01 | Discussing | - |
+| Q-079 | Requirement | A plan in priority order | S00 (also S24) | Discussing | - |
+| Q-080 | Requirement | Base before frontend | S00 (also S24) | Answered | DEC-031 |
+| Q-081 | Requirement | The main functions | S01 (also S15, S16) | Answered | DEC-034 |
+| Q-082 | Requirement | Parts of the base to look at | S00 (also S04 to S06, S10, S11, S25) | Discussing | - |
+| Q-083 | Requirement | Validate in the command prompt | S22 (also S20) | New | DEC-031 |
+| Q-084 | Requirement | Details: correct, and in the correct order | S22 (also S05, S16) | New | DEC-032 |
+| Q-085 | Requirement | Evaluation strategy and scores | S22 | Discussing | DEC-032 |
+| Q-086 | Question | Is this a good strategy, or is there a more crucial problem? | S00 | Answered | - |
+| Q-087 | Question | Which questions belong to which step | S00 | Answered | - |
+| Q-088 | Requirement | Documentation protocol | S00 | Answered | DEC-033 |
+| Q-089 | Idea | Router file | S00 | Answered | DEC-033 |
+| Q-090 | Requirement | Final architecture document | S24 (also S00) | New | DEC-033 |
 
 ---
 
@@ -830,6 +843,125 @@ You asked for these in their own section, because everything else is built on th
 - **Answer:** Done. The list of files is in the [log README](README.md#moving-to-the-new-repository).
 - **Decision:** DEC-027
 
+## Batch 5: the plan, the base and the documentation (2026-12-22)
+
+#### Q-078: Main objective
+- **Type:** Requirement
+- **Section:** S01
+- **In your words:** "we need to finalise our main objective of the project"
+- **What I understood:** One clear objective that every later choice is measured against.
+- **Status:** Discussing
+- **Answer:** A proposal is in [PLAN.md](PLAN.md), part 1. It waits for your yes (OPEN-08).
+- **Decision:** -
+
+#### Q-079: A plan in priority order
+- **Type:** Requirement
+- **Section:** S00 (also S24)
+- **In your words:** "i need you to divide this landscape into priority ranked sections, they can be many like even 10-20"
+- **What I understood:** Divide the work into ranked steps, each confirmed before we move on.
+- **Status:** Discussing
+- **Answer:** Twenty steps in four stages, in [PLAN.md](PLAN.md). They wait for your yes (OPEN-07).
+- **Decision:** -
+
+#### Q-080: Base before frontend
+- **Type:** Requirement
+- **Section:** S00 (also S24)
+- **In your words:** "we do not need to start frontend directly, we need to first confirm that our retrieval is actually good and finalise on the base framework"
+- **What I understood:** No screens until finding evidence is proven to work well.
+- **Status:** Answered
+- **Answer:** The screens come after step P20.
+- **Decision:** DEC-031
+
+#### Q-081: The main functions
+- **Type:** Requirement
+- **Section:** S01 (also S15, S16)
+- **In your words:** "the main functions that is the mind map and the details tab , is it retrieving correct information"
+- **What I understood:** The mind map and the details tab are the two main functions, and both must show correct information.
+- **Status:** Answered
+- **Answer:** What "correct" means for each is in [PLAN.md](PLAN.md), part 1.
+- **Decision:** DEC-034
+
+#### Q-082: Parts of the base to look at
+- **Type:** Requirement
+- **Section:** S00 (also S04 to S06, S10, S11, S25)
+- **In your words:** "we will be looking at sentence transformers, protocols, llm models, chunkings, retrieval, clustering, codes"
+- **What I understood:** These parts must each be researched and confirmed. "Reconstructions", also mentioned, is taken as rebuilding the text around a passage.
+- **Status:** Discussing
+- **Answer:** Sentence transformers: P08. Protocols and AI models: P12. Chunking and reconstruction: P07. Retrieval: P05 to P10. Clustering: P15. Codes: P13, see also ASK-49.
+- **Decision:** -
+
+#### Q-083: Validate in the command prompt
+- **Type:** Requirement
+- **Section:** S22 (also S20)
+- **In your words:** "we need to validate in Command prompt, like if i as a researcher enter query is it actually able to identify main themes properly"
+- **What I understood:** You type a question in the terminal, and see and judge the themes yourself.
+- **Status:** New
+- **Answer:** not yet. Planned in P04.
+- **Decision:** DEC-031
+
+#### Q-084: Details: correct, and in the correct order
+- **Type:** Requirement
+- **Section:** S22 (also S05, S16)
+- **In your words:** "the details as well we will have to check that its is retriveing correct and in correct order"
+- **What I understood:** Test both whether the right evidence is found, and whether it is in the right order.
+- **Status:** New
+- **Answer:** not yet. Planned in P08 and P09. What "correct order" means is ASK-47.
+- **Decision:** DEC-032
+
+#### Q-085: Evaluation strategy and scores
+- **Type:** Requirement
+- **Section:** S22
+- **In your words:** "we will definelty validate everything calculate accuracy, precision, recall, F1"
+- **What I understood:** Measure with these four scores, and think through the way we evaluate.
+- **Status:** Discussing
+- **Answer:** Each score is explained in [PLAN.md](PLAN.md), part 5. I propose measuring at every step, not only at the end, and adding a score for order (nDCG).
+- **Decision:** DEC-032
+
+#### Q-086: Is this a good strategy, or is there a more crucial problem?
+- **Type:** Question
+- **Section:** S00
+- **In your words:** "do you think what i said is actually good or is there a better strategy or more crucial problem"
+- **What I understood:** An honest opinion on your approach.
+- **Status:** Answered
+- **Answer:** Base first, in the terminal, is right. Two changes: score every step instead of only the end, and build a simple version of the whole chain before improving any one part. The more crucial problem is the answer key: nobody has yet marked what "correct" is, so no tool can be proven good. After that come finding opposing evidence, and whether enough full texts and free AI calls are available.
+- **Decision:** -
+
+#### Q-087: Which questions belong to which step
+- **Type:** Question
+- **Section:** S00
+- **In your words:** "how are we gonna approach the different sections and qs (and what are the qs there are some in the qs, sections, decisions)"
+- **What I understood:** Connect every open item in the log to a step.
+- **Status:** Answered
+- **Answer:** Each step in [PLAN.md](PLAN.md) has a "Closes" line. Items for later are listed in part 6.
+- **Decision:** -
+
+#### Q-088: Documentation protocol
+- **Type:** Requirement
+- **Section:** S00
+- **In your words:** "build a documenation protocol system like how are we gonna update each new confirmation and in format and in which document and cross of items from our already lists"
+- **What I understood:** Fixed rules for what gets updated, where, in which format, and how items are crossed off.
+- **Status:** Answered
+- **Answer:** Written in the [log README](README.md#documentation-protocol).
+- **Decision:** DEC-033
+
+#### Q-089: Router file
+- **Type:** Idea
+- **Section:** S00
+- **In your words:** "maybe you craete a router.md which basically helps cluade keep track of the files and the information"
+- **What I understood:** One file that tells Claude where everything is.
+- **Status:** Answered
+- **Answer:** Created as [ROUTER.md](../ROUTER.md). Claude Code opens a file named `CLAUDE.md` by itself, not `ROUTER.md`, so a one-line `CLAUDE.md` loads the router.
+- **Decision:** DEC-033
+
+#### Q-090: Final architecture document
+- **Type:** Requirement
+- **Section:** S24 (also S00)
+- **In your words:** "we need to confirm everything and then finalise architecture doc"
+- **What I understood:** The architecture document is final only after every part is confirmed.
+- **Status:** New
+- **Answer:** not yet. It grows one confirmed part at a time and is finished in P20.
+- **Decision:** DEC-033
+
 ---
 
 ## My questions for you
@@ -884,6 +1016,10 @@ Logged only. No need to answer now. The ones marked "Yes" shape the rest, so the
 | ASK-44 | Who builds the test set | Someone must mark which papers and passages are right for each test question. Is that you alone, or can a second person help? How much time can you give it? | Q-074 | Yes | Waiting |
 | ASK-45 | Size of the research | A short round that is enough to choose tools, or a deep one that could also become a research paper? | Q-074 | Yes | Waiting |
 | ASK-46 | The new repository | What will it be called, and will it be public from the first day? If it is public, this log, with your own words in it, is public too. | Q-072, Q-077 | Yes | Answered: it is called `evidence_atlas`, and it is public |
+| ASK-47 | Correct order | In the details tab, what should come first: the passage closest to the question, the strongest evidence, or for and against side by side? | Q-084 | Yes | Waiting |
+| ASK-48 | Marking before looking | Are you willing to write down the themes and evidence you expect before you see the app's answer? | Q-083, Q-085 | Yes | Waiting |
+| ASK-49 | Codes | In the old project, "codes" were short labels on passages. The spec uses claims and themes instead. Do these replace codes, or do you want codes as a separate layer? | Q-082 | Yes | Waiting |
+| ASK-50 | Where the tests run | On your own computer, or in Claude's cloud session? On 2026-12-22 the cloud session could not reach OpenAlex, DOAJ, Hugging Face, Groq or OpenRouter. You would have to allow them first. | Q-083 | Yes | Waiting |
 
 ---
 
@@ -927,6 +1063,10 @@ My own thoughts on what could go wrong. Each one needs an answer when we design 
 | RISK-32 | A small test set can mislead | With few questions, or only one person marking them, a tool can win by luck. | Q-074 |
 | RISK-33 | Services change or shut down | All three AI models set in the old project have been retired. Models must be easy to swap. | Q-070, Q-075 |
 | RISK-34 | Copying old mistakes | If we copy old code, its hidden defects come along. We carry over ideas and write new code. | Q-072, Q-075 |
+| RISK-35 | Mistakes add up along the chain | A small loss at each step becomes a large loss at the end, and a single final score hides where it began. | Q-085 |
+| RISK-36 | Learning the test by heart | If we keep adjusting until our own test questions score well, the score stops meaning anything. Some questions must stay locked away. | Q-085 |
+| RISK-37 | The app's answer influences the person checking it | Themes that look reasonable are easy to accept. Marking has to happen before looking. | Q-083 |
+| RISK-38 | One score can look good and still mislead | Accuracy is high when most answers are "no link". F1 does not show whether themes were missed or invented. | Q-085 |
 
 ---
 
@@ -959,3 +1099,8 @@ My question was: "Do you approve the carry-over list and the research plan?"
 > I created the new repo, move the files there: the repo is at : https://github.com/shreyaio/evidence_atlas
 >
 > dont add in main branch, create new branch and add there
+
+### Batch 5 (2026-12-22)
+
+> ok so before starting this, we need to develop a plan of how are we gonna look at things and confirm them like the order, priority wise, we need to finalise our main objective of the project and also about, then we already have what this project will do a full spec of it so should we start researching on the base framework first, like retrieval strategies and that too for each phase, like chunking start, reconstrions, all of the base model framework  first, serving its main function, so we also need to indentify what will be the main functions that is the mind map and the details tab , is it retrieving correct information, we do not need to start frontend directly, we need to first confirm that our retrieval is actually good and finalise on the base framework for these, so we will be looking at sentence transformers, protocols, llm models, chunkings, retrieval, clustering, codes, like we need to validate in Command prompt, like if i as a researcher enter query is it actually able to identify main themes properly, then i will have to even validate that so we need to think about eval strategies as well, then the details as well we will have to check that its is retriveing correct and in correct order, once that is done we will definelty validate everything calculate accuracy, precision, recall, F1, so i have gone in much detail, so i need you to plan this out for me, how are we gonna approach the different sections and qs (and what are the qs there are some in the qs, sections, decisions), so yeah and i have only talked about base do you think what i said is actually good or is there a better strategy or more crucial problem, so i need you to divide this landscape into priority ranked sections, they can be many like even 10-20, but we need to confirm everything and then finalise architecture doc, so i will also need you to build a documenation protocol system like how are we gonna update each new confirmation and in format and in which document and cross of items from our already lists.
+> so that cluade sollows this and is aware of eveything maybe you craete a router.md which basically helps cluade keep track of the files and the information

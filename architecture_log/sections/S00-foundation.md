@@ -4,7 +4,7 @@
 
 This section comes before all others. It answers three things: is the old framework good enough, where do we build, and what must we research before choosing our tools?
 
-**Questions:** Q-070 to Q-077 · **Decisions:** DEC-027 to DEC-030
+**Questions:** Q-070 to Q-077, Q-079, Q-080, Q-082, Q-086 to Q-090 · **Decisions:** DEC-027 to DEC-031, DEC-033
 
 ---
 
@@ -87,6 +87,8 @@ This was a **first look, not full research**. Most points come from summaries of
 
 ## 5. How to proceed
 
+> The detailed steps are now proposed in [PLAN.md](../PLAN.md) (OPEN-07). It keeps R1 to R8 and says where each one belongs.
+
 1. ~~Create the new repository and copy the files listed in the [log README](../README.md#moving-to-the-new-repository).~~ Done on 2026-12-22.
 2. Settle S01 (what is in Version 1). The carry-over list and the research plan are already approved (DEC-029, DEC-030).
 3. Do R1, then R2 to R5. These decide the base.
@@ -96,7 +98,7 @@ This was a **first look, not full research**. Most points come from summaries of
 
 ## Still open
 - ASK-43 to ASK-45
-- What score is good enough for each test?
+- What score is good enough for each test? To be agreed in P03, before any test runs.
 
 ## Sources
 1. OpenAlex: [semantic search](https://developers.openalex.org/guides/semantic-search), [announcements](https://blog.openalex.org)
@@ -119,3 +121,4 @@ This was a **first look, not full research**. Most points come from summaries of
 | 2026-12-22 | Created: first answer on the old framework, first look at the evidence, research plan |
 | 2026-12-22 | Carry-over list and research plan approved |
 | 2026-12-22 | Files moved to the new repository |
+| 2026-12-22 | Linked to the new plan. The base comes before the screens (DEC-031). |

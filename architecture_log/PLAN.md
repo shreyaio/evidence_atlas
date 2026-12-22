@@ -1,0 +1,236 @@
+# Plan: proving the base before building the app
+
+**Status:** Proposed, waiting for your yes (OPEN-07) · **Last updated:** 2026-12-22
+
+This is the working list. It says what we confirm, in which order, and what "confirmed" means. How each result gets written down is in the [documentation protocol](README.md#documentation-protocol).
+
+---
+
+## 1. Main objective (proposed, OPEN-08)
+
+> **Given a research question, Evidence Atlas shows what the papers really say, for and against, with every point traceable to its exact quote, and says so when it does not know.**
+
+Two main functions deliver this (DEC-034):
+
+| Function | The question it answers | It is correct when |
+|---|---|---|
+| **Mind map** | What are the main themes, and how are they related? | The themes are right, no important one is missing, and no link is invented |
+| **Details tab** | What is the evidence for this point? | The right passages come back, best first, for and against, and each quote really backs the point |
+
+The app screens come after both are proven in the terminal (DEC-031).
+
+---
+
+## 2. How we work
+
+1. **The answer key comes first.** We cannot call a result correct until a person has written down what correct is.
+2. **A simple version of the whole chain comes second.** Every later change must beat it.
+3. **One change at a time**, so we know what caused the difference.
+4. **Test each step twice:** once with perfect input, once with what the step before it really produced. This shows which step made the mistake.
+5. **Write the pass mark before running the test**, never after seeing the score.
+6. **Keep some questions locked away.** We tune on one set and use the locked set only in P19.
+7. **You mark the answer before you see the app's answer.** Otherwise the app's answer influences yours.
+8. **Each step has an end:** at most 3 to 5 candidates and one round. If two are nearly equal, the simpler one wins.
+
+**Why measure at every step, and not only at the end?** Mistakes add up. If five steps in a row are each right 90% of the time, the final result can be right only about 59% of the time, and a single final score would not show which step to fix.
+
+---
+
+## 3. The board
+
+Tick a box only when the step's decision is **Agreed** by you. `R1` to `R8` are the approved research steps in [S00](sections/S00-foundation.md).
+
+| Done | Step | What we confirm | Section | Research | Result |
+|---|---|---|---|---|---|
+| | **Stage 1: agree and check the ground** | | | | |
+| [ ] | P01 | Main objective, first field, size of Version 1 | S01 | - | - |
+| [ ] | P02 | Reality check: papers, full texts, free AI limits | S02, S10 | - | - |
+| [ ] | P03 | Answer key and scoring rules | S22 | R1 | - |
+| [ ] | P04 | Simple version of the whole chain, in the terminal | S20 | - | - |
+| | **Stage 2: find the right evidence (base of the details tab)** | | | | |
+| [ ] | P05 | Finding papers | S02, S03 | R2 | - |
+| [ ] | P06 | Reading papers | S04 | R3 | - |
+| [ ] | P07 | Splitting into passages, and rebuilding the context | S04 | R3 | - |
+| [ ] | P08 | Search by meaning and by words | S05 | R4 | - |
+| [ ] | P09 | Second ranking: the correct order | S05 | R4 | - |
+| [ ] | P10 | Finding opposing evidence | S05 | R5 | - |
+| [ ] | P11 | The checker: does the quote back the claim? | S07 | R5 | - |
+| | **Stage 3: make sense of it (base of the mind map)** | | | | |
+| [ ] | P12 | AI models and their written protocols | S10, S11 | - | - |
+| [ ] | P13 | Finding the claims | S06 | - | - |
+| [ ] | P14 | The five labels | S07 | - | - |
+| [ ] | P15 | Main themes | S25 | R6 | - |
+| [ ] | P16 | Relationships between themes | S08 | - | - |
+| | **Stage 4: put it together and lock it** | | | | |
+| [ ] | P17 | One shared base, or two lanes? | S05, S20 | R7 | - |
+| [ ] | P18 | Written answers, and "I don't know" | S12, S14 | - | - |
+| [ ] | P19 | Final exam on the locked questions, plus attack tests | S13, S22 | - | - |
+| [ ] | P20 | Framework, storage and the final architecture document | S08, S19, S20, S21 | R8 | - |
+
+**If time is short, protect these four:** P03 (without it nothing can be proven), P10 (our strongest idea and the hardest to get right), P11 (honesty depends on it) and P15 (the map depends on it).
+
+---
+
+## 4. The steps
+
+"Closes" lists the logged items a step must answer before its box is ticked.
+
+### Stage 1: agree and check the ground
+
+**P01. Main objective, first field, size of Version 1**
+- **Settle:** the sentence in part 1, which field we test in, and how deep the research goes
+- **Done when:** you have agreed to all three
+- **Closes:** Q-078 · OPEN-01, OPEN-02, OPEN-08 · ASK-45, ASK-49
+
+**P02. Reality check**
+- **Find out:** for about 50 papers in our field, how many give full text and how many only a summary. How many AI calls each free service really allows per day. How many calls one project needs with everything asked for since the first estimate of 45.
+- **Why so early:** if most papers offer only a summary, or the free calls run out, the design must change. This is cheap to learn now and expensive later.
+- **Done when:** we have real counts, and a yes or no on whether the plan still fits
+- **Closes:** ASK-50 · RISK-33
+
+**P03. Answer key and scoring rules**
+- **Build:** our own questions, with the right papers, passages, claims and themes marked by a person. Some questions are locked away until P19.
+- **To save your time:** use published review papers as a start. Their reference list shows the right papers, and their headings show themes chosen by experts. We still check these by hand.
+- **Public tests beside it:** LitSearch for finding papers, SciFact for checking claims. SciFact uses biomedical papers, so a good score there does not prove it works in our field.
+- **Done when:** the marking rules are written, a first topic is marked, and the pass marks are agreed
+- **Closes:** Q-022, Q-084, Q-085 · ASK-28, ASK-44, ASK-47, ASK-48 · RISK-01, RISK-30, RISK-31, RISK-32, RISK-36, RISK-37, RISK-38
+
+**P04. Simple version of the whole chain**
+- **Build:** the plainest choice at every step. You type a question in the terminal and get themes and evidence back.
+- **Why:** it gives the first real scores, and shows which step is weakest
+- **Done when:** it runs from start to finish on one marked topic, and every step has a first score
+- **Closes:** Q-083 · RISK-35
+
+> **Checkpoint:** after P04 we look at the scores together. The weakest step may move up the list.
+
+### Stage 2: find the right evidence
+
+**P05. Finding papers**
+- **Compare:** word search, meaning search, and both, in OpenAlex and DOAJ. With and without scope and keywords.
+- **Measure:** how many of the right papers were found (recall), and how many found papers were right (precision)
+- **Closes:** Q-001 to Q-009 (the form on screen comes later) · ASK-01, ASK-02, ASK-04 to ASK-11 · RISK-04
+
+**P06. Reading papers**
+- **Compare:** OpenAlex's ready-parsed text, GROBID, and PyMuPDF as the simple option
+- **Measure:** share of text recovered, sections found correctly, page numbers correct
+- **Closes:** Q-057 · ASK-36 · RISK-23
+
+**P07. Splitting into passages (chunking), and rebuilding the context (reconstruction)**
+- **Compare:** fixed size, whole sentences, grouped paragraphs, and by section. Then: return only the passage, or also the text around it.
+- **Measure:** how often the marked evidence is found, with everything else unchanged
+- **Closes:** S04 "passage size and splitting method"
+
+**P08. Search by meaning and by words**
+- **Compare:** small sentence-transformer models that run without a GPU, such as all-MiniLM, bge-small and e5-small, plus newer ones available at that time. Then word search alone, meaning search alone, and both merged.
+- **Measure:** recall in the first 20 results, speed and memory
+- **Closes:** S05 "which model to use" and "merging the two"
+
+**P09. Second ranking: the correct order**
+- **Compare:** no second ranking, and two or three small ranking models
+- **Measure:** is the best evidence at the top (nDCG in the first 10), and is the extra time worth it
+- **Closes:** S05 "a second, more careful ranking"
+
+**P10. Finding opposing evidence**
+- **Compare:** a normal search, a search for the opposite of the claim, and both
+- **Measure:** how many of the marked opposing passages were found
+- **Closes:** S05 "two separate searches"
+
+**P11. The checker**
+- **Compare:** small checking models (NLI) that run without a GPU, and an AI model doing the same job
+- **Measure:** precision, recall and F1, separately for "supports", "goes against" and "neither"
+- **First test:** a few sentences with obvious answers, to prove the scores are read in the right order. This is the old mistake B-44.
+- **Closes:** Q-071 · S07 "the separate checker" · RISK-08
+
+### Stage 3: make sense of it
+
+**P12. AI models and their written protocols**
+- **Write:** a protocol for each AI task: rules, do's, don'ts and example scenarios
+- **Compare:** several free AI models on the same tasks, with the same protocol
+- **Measure:** correct answers, answers in the right form, and calls used
+- **Closes:** Q-040, Q-048 · RISK-09
+
+**P13. Finding the claims**
+- **Compare:** one AI call per group of passages, and one per paper
+- **Measure:** claims found, claims missed, claims invented, and conditions kept, such as "only in small teams"
+- **Closes:** S06
+
+**P14. The five labels**
+- **Write:** exact rules for each label, counting papers and not passages
+- **Measure:** agreement with your labels, shown for each label separately
+- **Closes:** S07 "exact rules for the five labels"
+
+**P15. Main themes**
+- **Compare:** the old grouping method (BERTopic), a simpler grouping method, and an AI model that proposes themes from the claims
+- **Measure:** themes found, missed and extra, compared with the marked ones. Run it several times to see if the themes stay the same.
+- **Closes:** Q-020, Q-021, Q-023 to Q-026 · ASK-17, ASK-18, ASK-24 · RISK-02, RISK-03
+
+**P16. Relationships between themes**
+- **Test:** pairs that are linked **and** pairs that are not. "No link" must be a possible answer.
+- **Measure:** invented links and missed links, counted separately
+- **Closes:** Q-019, Q-029 to Q-032 · ASK-25 · RISK-05, RISK-06, RISK-07
+
+### Stage 4: put it together and lock it
+
+**P17. One shared base, or two lanes?**
+- **Compare:** the same questions with and without the graph
+- **Expected, but not proven:** one shared base, with the map and the details tab as two arms
+- **Closes:** Q-041, Q-042 · RISK-16
+
+**P18. Written answers, and "I don't know"**
+- **Measure:** sentences backed by their quote, both sides shown, and how often it correctly refuses when the papers hold no answer
+- **Closes:** Q-043 (its content, not its look) · S12, S14
+
+**P19. Final exam**
+- **Run:** the full chain on the locked questions, once. Add papers with hidden orders, and instructions that try to hide evidence.
+- **Done when:** the scores and the failures are written down, good or bad
+- **Closes:** S13, S22
+
+**P20. Framework, storage and the final architecture document**
+- **Settle:** Pydantic AI or LangGraph, Neo4j or Postgres, sign-in or single user
+- **Why last:** these do not change whether the right evidence is found. Plain scripts are enough until here.
+- **Done when:** `ARCHITECTURE.md` is complete and you approve it. Then the screens begin.
+- **Closes:** Q-014, Q-047, Q-074, Q-082, Q-090 · OPEN-03, OPEN-04 · ASK-15, ASK-22
+
+---
+
+## 5. The scores, in plain words
+
+Example: a person marked **10** themes. The app shows **8**, and **6** of them are right.
+
+| Score | What it asks | In the example | Used for |
+|---|---|---|---|
+| **Precision** | Of what it showed, how much was right? | 6 of 8 = 75% | All steps that pick something |
+| **Recall** | Of what it should have found, how much did it find? | 6 of 10 = 60% | All steps that search |
+| **F1** | One number that is only high when both are high | 67% | Comparing options |
+| **Accuracy** | How many decisions were right in total? | Not possible here | Only where every item gets a label (P11, P14) |
+| **nDCG** | Is the best evidence at the top? | - | Correct order (P09) |
+| **Agreement** | Do two people, or two runs, give the same result? | - | Themes and labels (P14, P15) |
+
+**Two warnings:**
+- **Accuracy can mislead.** If 90 of 100 theme pairs have no link, an app that always says "no link" scores 90% and is useless. So we never report it alone.
+- **F1 hides which mistake was made.** Missing a theme and inventing one are different problems, so precision and recall are always shown beside it.
+
+For themes, somebody must decide whether "remote work and focus" and "concentration at home" are the same theme. The rule for that is part of P03.
+
+---
+
+## 6. After the base
+
+Not started until P20 is done. Everything stays logged, so nothing gets lost.
+
+| Topic | Sections | Items waiting |
+|---|---|---|
+| Approving the search and papers, live view | S03, S16 | Q-010 to Q-013, Q-015 to Q-018 · ASK-03, ASK-12, ASK-13, ASK-14, ASK-16 · RISK-15 |
+| The map on screen, editing and forks | S15 | Q-027, Q-028, Q-033 to Q-035 · ASK-23, ASK-26, ASK-27 · RISK-17, RISK-24, RISK-28 |
+| Custom relationships | S09 | Q-044 to Q-046 · ASK-29 · RISK-10, RISK-14 |
+| Own instructions, and learning from corrections | S11, S26 | Q-036 to Q-038, Q-049 to Q-056 · ASK-19, ASK-20, ASK-30 to ASK-32, ASK-34, ASK-35 · RISK-11 to RISK-13, RISK-18 to RISK-22, RISK-29 |
+| Notes, likes and screens | S16, S17 | Q-058 to Q-064 · ASK-37 to ASK-39 |
+| Exports | S18 | Q-065 to Q-069 · ASK-33, ASK-40 to ASK-42 · RISK-25, RISK-26, RISK-27 |
+| Privacy, putting it online, README | S21, S23, S24 | - |
+
+**Not tied to a step:** ASK-43 (were old results used anywhere?) can be answered at any time. RISK-34 (copying old mistakes) applies to every step.
+
+## Change history
+| Date | Change |
+|---|---|
+| 2026-12-22 | Created as a proposal, from batch 5 |

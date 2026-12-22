@@ -11,7 +11,7 @@ S25 and S26 were added after your second batch of questions. They have the highe
 | Section | Name | Group | Status |
 |---|---|---|---|
 | S00 | [Foundation](sections/S00-foundation.md) | Start | In discussion |
-| S01 | Product scope | Start | Not started |
+| S01 | Product scope | Start | In discussion |
 | S02 | Paper sources and connections | A | Not started |
 | S03 | Understanding the question and choosing papers | A | Collecting questions |
 | S04 | Reading papers and splitting them up | A | Collecting questions |
@@ -36,7 +36,7 @@ S25 and S26 were added after your second batch of questions. They have the highe
 | S21 | Accounts, privacy and keys | E | Not started |
 | S22 | Testing and the public trust page | F | Collecting questions |
 | S23 | Putting it online and running it | F | Not started |
-| S24 | Reusing or dropping old code, and build order | F | Not started |
+| S24 | Reusing or dropping old code, and build order | F | Collecting questions |
 
 ## How the parts connect
 
@@ -70,6 +70,7 @@ The base for everything else: the framework, the tools and the new repository. D
 - Which better methods exist, and which work for us *(Q-071, Q-074)*
 - What we carry over from the old project *(Q-075)*
 - Moving to a new repository *(Q-072, Q-077)*
+- The plan in priority order, and the base before the screens *(Q-079, Q-080, Q-082)*
 
 **Connects to:** S05, S20, S22, S24
 
@@ -77,6 +78,7 @@ The base for everything else: the framework, the tools and the new repository. D
 What we build, for whom, and what we leave out.
 
 **To settle:**
+- The main objective *(Q-078)*, for the two main functions: mind map and details tab *(Q-081)*
 - What is in Version 1, Version 2 and later
 - Who the first users are
 - What "general, for any field" means in practice
@@ -431,6 +433,8 @@ Proves the themes with real numbers.
 **To settle:**
 - Test sets: public ones, such as SciFact (claims matched with evidence), and our own
 - Measuring search, claims, labels, answers and "I don't know"
+- Which scores we use, and the correct order of evidence *(Q-084, Q-085)*
+- Checking the themes in the terminal *(Q-083)*
 - Our own experiments on themes: are they right, and is anything missed? *(Q-022, Q-023)*
 - Testing that unrelated themes stay separate *(Q-032)*
 - Attack tests: hidden orders, and instructions that try to hide evidence
@@ -459,7 +463,8 @@ What we carry over, and in which order we build.
 **To settle:**
 - Keep or drop: a first list is in Part A of [UNDERSTANDING.md](../UNDERSTANDING.md) *(Q-075)*. No old code moves over (DEC-027).
 - Folder structure of the new project
-- Build order, with something usable at each stage
+- Build order, with something usable at each stage *(Q-079)*
+- The final architecture document *(Q-090)*
 - The README and how the project is presented on GitHub
 
 **Connects to:** All
@@ -488,6 +493,8 @@ What we carry over, and in which order we build.
 For the extra features: *Read these first* belongs to S03, *Shaky ground* to S07, *Gaps* to S05, and *What changed?* to S02 and S20.
 
 ## Suggested order of work
+
+> **A newer, more detailed order is proposed in [PLAN.md](PLAN.md)** (OPEN-07). If you approve it, it replaces this list. The main differences: a simple version of the whole chain is built early, and the framework test (R8) moves to the end.
 
 1. **S00** foundation: the move to the new repository is done. The carry-over list and the research plan are approved.
 2. **S01** scope, and the sign-in question from **S21**

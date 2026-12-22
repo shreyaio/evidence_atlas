@@ -1,17 +1,20 @@
 # Architecture log
 
-This folder records how we design Evidence Atlas: every question, every decision, and every change of mind.
+This folder records how we design Evidence Atlas: every question, every decision, and every change of mind. For a map of all files, see [ROUTER.md](../ROUTER.md).
 
 | File | What it holds |
 |---|---|
+| [PLAN.md](PLAN.md) | The steps in priority order, what is done, and how we score |
 | [QUESTIONS.md](QUESTIONS.md) | Every question you ask, in your own words, with its status |
 | [DECISIONS.md](DECISIONS.md) | What we agreed, why, and what it replaced. Also the choices still waiting for you. |
 | [SECTIONS.md](SECTIONS.md) | The project divided into sections, and what each must settle |
 | `sections/` | One detailed file per section, created when we start on it, from [the template](sections/_TEMPLATE.md) |
+| `experiments/` | One file per test, from [the template](experiments/_TEMPLATE.md) |
+| `../ARCHITECTURE.md` | Only confirmed parts. Created when the first part is confirmed. |
 
 The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SPEC.md). That file says **what** we build. This folder says **how**.
 
-**New here? Read in this order:** the spec, then [S00](sections/S00-foundation.md), then [DECISIONS.md](DECISIONS.md).
+**New here? Read in this order:** the spec, then [PLAN.md](PLAN.md), then [S00](sections/S00-foundation.md), then [DECISIONS.md](DECISIONS.md).
 
 ## Rules for keeping it up to date
 
@@ -23,6 +26,54 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 6. **Every change updates all affected files in the same commit**: the question, the decision, the section, and the product spec if the product changes.
 7. **Simple language.** A technical term is explained the first time it appears in a file.
 
+## Documentation protocol
+
+### From a test to a confirmed part
+
+1. **Plan the test.** Create `experiments/EXP-001-short-name.md` from the template. Fill in "Before running", including the pass mark.
+2. **Run it.** Fill in "After running", with failures too.
+3. **Propose.** Add a row under "Waiting for you" in `DECISIONS.md` (`OPEN-xx`), linking to the test.
+4. **You say yes, no or change.** Nothing below happens without a yes.
+5. **Cross off**, all in one commit:
+
+| Where | What to change |
+|---|---|
+| `DECISIONS.md` | Add the `DEC-xxx` row under "Agreed". In the `OPEN` row, add "**Approved, see DEC-xxx**" |
+| `PLAN.md` | Change `[ ]` to `[x]`, and link the test and decision under "Result" |
+| `QUESTIONS.md` | Overview and entry: status "Answered", with the answer and decision. Same for each `ASK` it settles. For a `RISK`, add how it is handled |
+| `SECTIONS.md` | Update the section's status |
+| `sections/Sxx` | Update it if it exists, and add a line to its change history |
+| `../ARCHITECTURE.md` | Add or update the part, in the format below |
+| `../EVIDENCE_ATLAS_SPEC.md` | Only if the product itself changes |
+
+Before ticking a step, check that every item on its "Closes" line is answered, or parked with a reason.
+
+### Where other things go
+
+| What happened | Where it goes |
+|---|---|
+| You ask or suggest something | `QUESTIONS.md`: a new `Q`, plus your message word for word |
+| You state a rule or requirement | The same, plus a `DEC` row |
+| Claude needs something from you | `QUESTIONS.md`: a new `ASK` |
+| A possible problem is noticed | `QUESTIONS.md`: a new `RISK` |
+| A decision changes | The old one becomes "Replaced by DEC-xxx". Reopen the step in `PLAN.md` and update `ARCHITECTURE.md` |
+| A test fails or shows nothing | Its file stays, marked Finished. The step stays open |
+| A file is added or moved | `ROUTER.md` |
+
+A new `Q`, `ASK` or `RISK` also gets a place in `PLAN.md`: on a step's "Closes" line, or in part 6.
+
+### Format of one confirmed part in ARCHITECTURE.md
+
+```
+## Part name (Pxx)
+- Confirmed: date, DEC-xxx, EXP-xxx
+- What we use: tool, version and settings
+- What goes in, what comes out:
+- Score: on which questions, compared with the simple version
+- What we rejected, and why:
+- Known limits:
+```
+
 ## How one section gets finished
 
 1. Collect all questions for the section.
@@ -33,7 +84,7 @@ The product itself is described in [EVIDENCE_ATLAS_SPEC.md](../EVIDENCE_ATLAS_SP
 
 ## Numbering
 
-`S05` section · `Q-001` your question · `DEC-001` decision · `OPEN-01` a choice waiting for you · `ASK-01` a question from me to you · `RISK-01` a problem to watch
+`S05` section · `Q-001` your question · `DEC-001` decision · `OPEN-01` a choice waiting for you · `ASK-01` a question from me to you · `RISK-01` a problem to watch · `P01` step in the plan · `R1` research step in S00 · `EXP-001` test · `B-44` mistake in the old project
 
 ## Moving to the new repository
 

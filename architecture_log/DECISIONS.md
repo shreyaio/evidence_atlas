@@ -38,6 +38,10 @@ These come from what you have told me directly.
 | DEC-028 | 2026-12-22 | **We research retrieval before choosing its design.** The tools named in earlier plans are candidates only. *(Q-071, Q-074)* | S00, S05, S22 |
 | DEC-029 | 2026-12-22 | **The carry-over list is approved** ([UNDERSTANDING.md](../UNDERSTANDING.md), Part A): keep the ideas, write new code. Tools marked "test first" or "open" still need their test or decision. *(Q-075, was OPEN-05)* | S00, S24 |
 | DEC-030 | 2026-12-22 | **The research plan is approved** (R1 to R8 in [S00](sections/S00-foundation.md)), starting with the test set (R1). *(Q-074, was OPEN-06)* | S00, S05, S22 |
+| DEC-031 | 2026-12-22 | **The base comes before the screens.** We first prove in the terminal that finding evidence and themes works well. No frontend until then. *(Q-080, Q-083)* | S00, S20, S22, S24 |
+| DEC-032 | 2026-12-22 | **We measure the base** with accuracy, precision, recall and F1, and check that evidence comes back in the correct order. The researcher also validates the results personally. Extra scores may be added. *(Q-084, Q-085)* | S05, S22, S25 |
+| DEC-033 | 2026-12-22 | **Every confirmation follows a fixed documentation protocol**, with a router file for Claude. The architecture document is final only when every part is confirmed. *(Q-088 to Q-090)* | S00, S24 |
+| DEC-034 | 2026-12-22 | **The two main functions are the mind map and the details tab.** Both must show correct information. *(Q-081)* | S01, S15, S16 |
 
 ## Waiting for you
 
@@ -51,6 +55,8 @@ My smaller questions are in [QUESTIONS.md](QUESTIONS.md), numbered `ASK-01` onwa
 | OPEN-04 | Do people need to sign in, or is Version 1 for one person on their own machine? | Decide early, because it changes how keys and data are stored | S21 |
 | OPEN-05 | Do you approve the carry-over list in [UNDERSTANDING.md](../UNDERSTANDING.md), Part A? | Yes: keep the ideas, write new code. **Approved, see DEC-029** | S00, S24 |
 | OPEN-06 | Do you approve the research plan (R1 to R8) in [S00](sections/S00-foundation.md)? | Yes, starting with the test set (R1). **Approved, see DEC-030** | S00 |
+| OPEN-07 | Do you approve the 20 steps and their order in [PLAN.md](PLAN.md)? | Yes, with a look at the order again after P04 | S00, S24 |
+| OPEN-08 | Do you approve the main objective in [PLAN.md](PLAN.md), part 1? | Yes | S01 |
 
 ## Places where our own documents disagree
 
@@ -66,7 +72,7 @@ We must settle these, so they do not become hidden mistakes.
 
 ## Notes to remember
 
-- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 and DEC-030 do not change the product. Where something is agreed but its details are open, the spec says so.
+- **The product spec was brought up to date on 2026-12-22** with DEC-008 to DEC-028. DEC-029 to DEC-034 do not change the product, only how we work. Where something is agreed but its details are open, the spec says so.
 - **If we reuse the old checking code, fix this first.** `utils/nli_verifier.py` reads the checking model's three scores in the wrong order: it takes the "neutral" score as "supports", and "supports" as "neutral". The [model's documentation](https://github.com/UKPLab/sentence-transformers/blob/master/docs/cross_encoder/pretrained_models.md) gives the order as contradiction, entailment, neutral. Past groundedness results are therefore unreliable. Not fixed, because the old code is not carried over. See B-44 in [UNDERSTANDING.md](../UNDERSTANDING.md).
 
 ## Form for a full entry
